@@ -192,10 +192,10 @@ async function resolveComparison(text) {
     return {key:book.key,chapter,start,end};
 }
 function openReadingTable(leftSeed, rightSeed, savedNote = '') {
-    openArea('Mesa de leitura'); area.dataset.view='reading-table';
+    openArea('Estudo lado a lado'); area.dataset.view='reading-table';
     restoreNavigation();
-    const first=leftSeed || {key:'salmos',chapter:23,start:1,end:4};
-    const second=rightSeed || {key:'joao',chapter:10,start:11,end:16};
+    const first=leftSeed || {key:'salmos',chapter:23,start:1,end:1};
+    const second=rightSeed || {key:'joao',chapter:10,start:11,end:11};
     const form=document.createElement('form');form.className='comparison-form';
     const inputs=[['Primeira passagem',referenceText(first)],['Segunda passagem',referenceText(second)]].map(([name,value])=>{
         const label=document.createElement('label');label.className='studio-field';
@@ -211,7 +211,16 @@ function openReadingTable(leftSeed, rightSeed, savedNote = '') {
     const changeReferences=document.createElement('summary'); changeReferences.textContent='Alterar referências';
     passageControls.append(changeReferences,form);
     const theme = document.createElement('p'); theme.className = 'comparison-theme';
-    let pair;
+    const suggestions = group(document.createDocumentFragment());
+    for (const [label,left,right] of devotionalPairs) {
+        suggestions.append(action(label, () => {
+            inputs[0].value = referenceText(left);
+            inputs[1].value = referenceText(right);
+            compare();
+        }));
+    }
+    suggestions.setAttribute('aria-label','Comparações sugeridas');
+    let pair, noteKey;
     const savePair=action('Guardar comparação',()=>{
         if (!pair) return;
         const item={left:pair[0],right:pair[1],note:notes.value.trim()};
@@ -244,6 +253,7 @@ function openReadingTable(leftSeed, rightSeed, savedNote = '') {
             if(ticket!==request||!cards.isConnected||!area.open)return;
             for(const ref of refs){
                 const card=document.createElement('article');card.className='area-card';
+                card.prepend(biblicalArt.frame(biblicalArt.book(ref.key), true));
                 appendTitle(card,referenceText(ref));
                 const excerpt=document.createElement('div');excerpt.className='comparison-text';
                 for(const [n,text] of bible[ref.key][ref.chapter-1]){
@@ -253,15 +263,22 @@ function openReadingTable(leftSeed, rightSeed, savedNote = '') {
                 card.append(excerpt,action('Abrir na Bíblia',()=>goToBible(ref.key,ref.chapter,ref.start)));
                 cards.append(card);
             }
-            const labels = refs.map(reference => reference.key + '/' + reference.chapter);
-            theme.textContent = labels.includes('salmos/23') && labels.includes('joao/10') ? 'Tema · cuidado' : '';
+            const match = devotionalPairs.find(([,left,right]) =>
+                comparisonKey({left,right}) === comparisonKey({left:refs[0],right:refs[1]}) ||
+                comparisonKey({left,right}) === comparisonKey({left:refs[1],right:refs[0]}));
+            theme.textContent = match?.[3] || '';
             theme.hidden = !theme.textContent;
+            const key = comparisonKey({left:refs[0],right:refs[1]});
+            if (noteKey !== key) {
+                notes.value = journey.comparisons.find(item=>comparisonKey(item)===key)?.note || '';
+                noteKey = key;
+            }
             pair=refs;savePair.disabled=false;status.textContent='';
         }catch(error){if(ticket===request)status.textContent=error.message||'Não foi possível abrir a passagem.';}
     }
     form.addEventListener('submit',compare);
     theme.hidden = true;
-    areaBody.append(theme,passageControls,status,cards,noteLabel,savePair,stored);
+    areaBody.append(suggestions,theme,passageControls,status,cards,noteLabel,savePair,stored);
     showSaved();compare();
 }
 

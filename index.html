@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta name="biblioteca-version" content="4.9">
+<meta name="biblioteca-version" content="5.0">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#193c32">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/icon-192.png"><link rel="icon" href="./assets/icon-192.png"><title>Biblioteca de Estudos Bíblicos</title>
 <link rel="stylesheet" href="./assets/app.css">
@@ -32,7 +32,7 @@
 <details class="study-tools" id="personal"><summary>Meu estudo</summary><div class="tool-actions"><button id="export">Exportar backup</button><button id="import-button" type="button">Importar backup</button><input id="import" type="file" accept=".json,application/json" hidden><button id="text-size">Aumentar texto</button></div><progress id="reading-progress" aria-label="Capítulos lidos"></progress><p id="reading-summary"></p><p class="feedback" id="personal-status" role="status"></p><div id="favorites" class="tool-actions"></div></details>
 <details class="study-tools" id="global-search" open><summary>Estudos bíblicos</summary><label for="global-query">Referência ou tema</label><form id="search-form"><input id="global-query" type="search" placeholder="Ex.: Mateus 6 ou esperança"><button>Buscar</button></form><label>Resultados <select id="search-domain"><option value="all">Todos</option><option value="bible">Bíblia</option><option value="study">Estudos</option><option value="prayer">Orações</option></select></label><p class="feedback" id="global-status" role="status"></p><div id="global-results"></div>
 <div class="study-quick"><button type="button" data-study-destination="books">Livros</button><button type="button" data-study-destination="trails">Roteiros</button><button type="button" data-study-destination="prayers">Orações</button></div>
-<div class="study-topics" aria-label="Temas de estudo"><button type="button" data-study-query="oração" data-topic="prayer">Oração</button><button type="button" data-study-query="esperança" data-topic="hope">Esperança</button><button type="button" data-study-query="perdão" data-topic="grace">Perdão</button></div></details><div class="study-featured study-quick"><button type="button" id="open-reading-table"><strong>Mesa de leitura</strong><span>Compare e guarde duas passagens</span></button><button type="button" data-study-destination="summary"><strong>Resumo do capítulo</strong><span>Capítulos do livro selecionado</span></button><button type="button" data-study-destination="prayers"><strong>Ouvir oração</strong><span>Orações do livro selecionado</span></button></div>
+<div class="study-topics" aria-label="Temas de estudo"><button type="button" data-study-query="oração" data-topic="prayer">Oração</button><button type="button" data-study-query="esperança" data-topic="hope">Esperança</button><button type="button" data-study-query="perdão" data-topic="grace">Perdão</button></div></details><div class="study-featured study-quick"><button type="button" id="open-bible-map"><strong>Mapa bíblico</strong><span>Explore as viagens de Paulo</span></button><button type="button" id="open-reading-table"><strong>Estudo lado a lado</strong><span>Compare e guarde duas passagens</span></button><button type="button" data-study-destination="summary"><strong>Resumo do capítulo</strong><span>Capítulos do livro selecionado</span></button><button type="button" data-study-destination="prayers"><strong>Ouvir oração</strong><span>Orações do livro selecionado</span></button></div>
 <details class="study-tools" id="routes"><summary>Roteiros temáticos</summary><div id="routes-content"></div></details>
 <article class="study" id="book-content"></article>
 <nav class="book-step" id="book-step" aria-label="Livros vizinhos"></nav>
@@ -105,6 +105,7 @@
 <script src="./assets/leitura.js" defer></script>
 <script src="./assets/estudio.js" defer></script>
 <script src="./assets/jornada.js" defer></script>
+<script src="./assets/roteiros.js" defer></script>
 <dialog id="app-picker" aria-labelledby="picker-title">
 <header class="area-head"><span class="area-brand">✦ Biblioteca Bíblica</span><h2 id="picker-title"></h2><form method="dialog"><button type="submit" aria-label="Fechar opções">×</button></form></header>
 <div class="picker-body"><input type="search" id="picker-search" aria-label="Buscar opção" placeholder="Buscar opção…" hidden>

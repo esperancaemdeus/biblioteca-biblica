@@ -95,7 +95,7 @@
         controls.append(install, check);
         const changes = element('details', '', 'update-changes');
         const list = element('ul');
-        for (const entry of ['66 capas bíblicas exclusivas', 'Orações ilustradas e cartões', 'Tema Jardim de Amendoeiras', 'Opção para reduzir animações']) {
+        for (const entry of ['Mapa interativo das viagens de Paulo', 'Estudo lado a lado com sugestões', 'Devocional do dia com histórico e reflexões']) {
             list.append(element('li', entry));
         }
         changes.append(element('summary', 'O que mudou'), list);

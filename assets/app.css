@@ -559,3 +559,41 @@ body>.update-notice{
  z-index:-1;pointer-events:none
 }
 [data-bible-theme=almond] .reader-brand{background-size:60px auto}
+
+/* Mapas, comparação ilustrada e devocional. */
+#app-area:is([data-view=bible-map],[data-view=devotional]){max-height:calc(100dvh - 20px)}
+.journey-devotional,#area-body .journey-devotional{
+ width:100%;margin:0 0 10px;padding:13px;color:#fff5dd;background:#214836;
+ border:1px solid #bd9b55;border-radius:12px;font:700 1.14rem Georgia,serif
+}
+.paul-map{position:relative;isolation:isolate;overflow:hidden;border:1px solid #ae8e59;border-radius:14px;margin:12px 0 6px}
+.paul-map canvas{display:block;width:100%;height:auto}
+.paul-map-pins{position:absolute;inset:0;pointer-events:none}
+#app-area .paul-pin{
+ position:absolute;transform:translate(-50%,-50%);width:33px;height:33px;min-width:0;min-height:0;
+ pointer-events:auto;overflow:hidden;padding:0;border:0;background:none;color:transparent;font-size:0
+}
+#app-area .paul-pin[aria-pressed=true],#app-area .paul-pin:focus-visible{
+ z-index:2;width:max-content;max-width:115px;height:auto;min-height:28px;overflow:visible;
+ transform:translate(-58%,-130%);border:1px solid #ad7835;background:#ffecd2;color:#243d2b;
+ padding:3px 6px;font:700 .75rem/1.15 Georgia,serif;text-align:center
+}
+#app-area .paul-pin:focus-visible{outline:2px solid #643d23}
+.map-legend{margin:6px 0 10px;font-size:.79rem}
+.map-stop h3{margin:.25rem 0;font:700 1.4rem Georgia,serif}
+.map-stop p{margin:.35rem 0}
+.map-stops{margin:.5rem 0;padding-inline-start:1.65rem}
+.map-stops button{margin:3px 0;text-align:left}
+#app-area .map-journeys button[aria-pressed=true],#app-area .map-stops button[aria-pressed=true]{font-weight:700}
+.daily-cover{position:relative;isolation:isolate;margin:12px 0 14px;border:1px solid #b49557;border-radius:14px;overflow:hidden}
+.daily-cover :is(.biblical-art,img){display:block;width:100%;height:clamp(175px,48vw,275px);object-fit:cover}
+.daily-cover>span:last-child{
+ position:absolute;inset:auto 12px 11px;margin:auto;width:max-content;max-width:calc(100% - 24px);
+ padding:7px 14px;color:#fff4d5;background:#16382c;border:1px solid #dbb76b;border-radius:8px;
+ font:700 clamp(1.05rem,5vw,1.45rem) Georgia,serif
+}
+#app-area[data-view=devotional] blockquote{margin:8px 0 13px;padding-inline-start:11px;border-inline-start:2px solid #b48c44;font:1.13rem/1.47 Georgia,serif}
+#app-area[data-view=devotional] textarea{display:block;width:100%;margin:6px 0;resize:vertical}
+#app-area .comparison-grid .biblical-art{height:123px;margin-bottom:9px;border-radius:10px}
+@media(max-width:580px){#app-area .comparison-grid{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:581px){#app-area .comparison-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}

@@ -1,6 +1,6 @@
 const j = id => document.getElementById(id);
 const journeyKey = 'biblioteca-jornada-v4';
-let journey = {marks: {}, days: {}, comparisons: [], theme: 'sepia', spacing: 'normal'};
+let journey = {marks: {}, days: {}, comparisons: [], devotions: {}, theme: 'sepia', spacing: 'normal'};
 try { mergeJourneyBackup(JSON.parse(localStorage.getItem(journeyKey))); } catch {}
 function persistJourney() { try { localStorage.setItem(journeyKey, JSON.stringify(journey)); } catch {} }
 function readJourneyBackup() { return {...journey, lastRead, fontStep, voice:voiceInput.value, rate:rateInput.value}; }
@@ -15,6 +15,10 @@ function mergeJourneyBackup(input) {
         if (/^[a-z]+-[1-7]$/.test(key) && value === true) journey.days[key] = true;
     }
     mergeComparisons(input.comparisons);
+    for (const [date, reflection] of Object.entries(input.devotions || {}).slice(0, 1000)) {
+        if (/^\d{4}-\d{2}-\d{2}$/.test(date) && typeof reflection === 'string' &&
+            !Object.hasOwn(journey.devotions, date)) journey.devotions[date] = reflection.slice(0, 2000);
+    }
     if (['light','sepia','dark','almond'].includes(input.theme)) journey.theme = input.theme;
     if (typeof input.reducedMotion === 'boolean') journey.reducedMotion = input.reducedMotion;
     if (['normal','amplo'].includes(input.spacing)) journey.spacing = input.spacing;
@@ -54,9 +58,9 @@ function restoreNavigation() {
         if (navigation.parentNode !== cardDialog) cardDialog.append(navigation);
         return;
     }
-    if (area.open && ['journey','settings','chapter-study','reading-table','notebook'].includes(area.dataset.view)) {
+    if (area.open && ['journey','settings','chapter-study','reading-table','notebook','bible-map','devotional'].includes(area.dataset.view)) {
         if (navigation.parentNode !== area) area.append(navigation);
-        setArea(area.dataset.view === 'notebook' ? 'journey' : ['journey','settings'].includes(area.dataset.view) ? area.dataset.view : 'study');
+        setArea(['notebook','devotional'].includes(area.dataset.view) ? 'journey' : ['journey','settings'].includes(area.dataset.view) ? area.dataset.view : 'study');
         return;
     }
     if (reader.open) reader.querySelector('.reader-shell').append(navigation);
@@ -255,6 +259,9 @@ function renderJourney() {
     appendTitle(resume, book ? 'Continuar leitura' : 'Começar leitura','span');
     appendTitle(resume, book ? book.label + ' ' + place.chapter + ' · Versículo ' + place.verse : 'Abra a Bíblia no seu ritmo','strong');
     areaBody.append(resume);
+    const devotional = action('Devocional do dia', () => openDevotional());
+    devotional.className = 'journey-devotional';
+    areaBody.append(devotional);
     const quick = group(areaBody);
     quick.classList.add('journey-quick');
     quick.append(action('Ler a Bíblia', () => { area.close(); if (!reader.open) resumeBible(); }),
