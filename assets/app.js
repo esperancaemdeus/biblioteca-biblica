@@ -183,7 +183,7 @@ function queueUpdate() {
 }
 async function openRoute(options = {}) {
     const request = ++requestNumber;
-    const [key, sectionId, chapterId] = location.hash.slice(1).split('/');
+    const [key, sectionId, chapterId, verseId] = location.hash.slice(1).split('/');
     if (key === 'study' && selected) return;
     const book = bookByKey.get(key) || bookByKey.get(saved.book) || books[0];
     if (!book) return;
@@ -203,14 +203,15 @@ async function openRoute(options = {}) {
         byId('load-status').textContent = '';
     }
     if (location.hash && key !== book.key) history.replaceState(null, '', route(book.key));
-    if (sectionId === 'biblia') { openBible(book, Number(chapterId) || 1); return; }
+    if (sectionId === 'biblia') { openBible(book, Number(chapterId) || 1, Number(verseId) || 1); return; }
     const section = sections.find(item => item.id === sectionId);
     const chapter = section && /^\d+$/.test(chapterId || '') && byId('capitulo-' + chapterId);
     if (chapter?.hidden) {
         const input = section.querySelector('input[type=search]');
         if (input) { input.value = ''; input.dispatchEvent(new Event('input')); }
     }
-    const focus = chapter || section || byId('book-title');
+    const specificPrayer = section?.id === 'oracoes' && /^oracao-\d+$/.test(chapterId || '') && byId(chapterId);
+    const focus = chapter || specificPrayer || section || byId('book-title');
     if (options.focus) focus.focus({preventScroll: true});
     if (section) {
         focus.scrollIntoView({behavior: 'instant', block: 'start'});
@@ -339,7 +340,7 @@ function wireChapterCard(book, section, card) {
         save();
     });
     note.append(summary, input);
-    tools.append(action('Ler Bíblia', () => openBible(book, Number(number))),
+    tools.append(action('Compartilhar resumo', () => openShare(book.label + ' ' + number + ' · Resumo', paragraph.textContent)), action('Ler Bíblia', () => openBible(book, Number(number))),
         audioButton('Ouvir resumo', book.label + ' ' + number + ' · Resumo', () => [paragraph.textContent]),
         read, star, note);
     main.append(tools);
@@ -366,7 +367,7 @@ byId('text-size').addEventListener('click', () => {
     refreshPersonal();
 });
 byId('export').addEventListener('click', () => {
-    const blob = new Blob([JSON.stringify({version: 1, data: saved}, null, 2)], {type: 'application/json'});
+    const blob = new Blob([JSON.stringify({version: 1, data: saved, jornada: readJourneyBackup()}, null, 2)], {type: 'application/json'});
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
@@ -400,6 +401,7 @@ byId('import').addEventListener('change', async event => {
         }
         if (!saved.last && validChapter(backup.data.last)) saved.last = backup.data.last;
         if (backup.data.largeText === true) saved.largeText = true;
+        mergeJourneyBackup(backup.jornada);
         save();
         if (selected) renderBook(selected);
         status.textContent = 'Backup importado. Anotações existentes foram preservadas.';
@@ -418,6 +420,7 @@ async function makeIndex() {
             const book = books[i];
             await loadBook(book);
             const doc = new DOMParser().parseFromString(book.content, 'text/html');
+            let prayerNumber = 0;
             results[i] = Array.from(doc.querySelectorAll('.psalm-card, .prayer-card, .passage-ref'), element => {
                 const section = element.closest('section').id;
                 const n = element.querySelector('.psalm-num')?.textContent.trim();
@@ -425,7 +428,9 @@ async function makeIndex() {
                     element.classList.contains('passage-ref') ? element.textContent.trim() :
                     book.label + ' · ' + (element.querySelector('h3')?.textContent || 'Oração');
                 const text = n ? element.querySelector('p').textContent : element.textContent;
-                return {title, text, href: route(book.key, section, n), terms: normalize(title + ' ' + text)};
+                const isPrayer = element.classList.contains('prayer-card');
+                const destination = isPrayer ? 'oracao-' + ++prayerNumber : n;
+                return {title, text, kind: isPrayer ? 'prayer' : 'study', href: route(book.key, section, destination), terms: normalize(title + ' ' + text)};
             });
         }
     }
@@ -442,13 +447,26 @@ byId('search-form').addEventListener('submit', async event => {
     if (!query) { status.textContent = 'Digite uma referência ou tema.'; return; }
     status.textContent = 'Buscando nos estudos…';
     try {
-        searchIndex ??= makeIndex().catch(error => { searchIndex = undefined; throw error; });
-        const index = await searchIndex;
+        const domain = byId('search-domain').value;
+        const direct = await findBibleReference(query, books);
+        if (serial !== searchRequest) return;
+        if (direct && (domain === 'all' || domain === 'bible')) {
+            output.append(createLink(direct.title, direct.href));
+            status.textContent = 'Referência bíblica encontrada.';
+            return;
+        }
+        if (domain !== 'bible') searchIndex ??= makeIndex().catch(error => { searchIndex = undefined; throw error; });
+        const [index, bibleHits] = await Promise.all([
+            domain === 'bible' ? [] : searchIndex,
+            domain === 'all' || domain === 'bible' ? findBibleText(query, books) : []
+        ]);
         if (serial !== searchRequest) return;
         const words = query.split(/\s+/);
-        const exact = index.find(row => normalize(row.title) === query);
-        const hits = index.filter(row => row !== exact && words.every(word => row.terms.includes(word)));
+        const filtered = index.filter(row => domain === 'all' || row.kind === domain);
+        const exact = filtered.find(row => normalize(row.title) === query);
+        const hits = filtered.filter(row => row !== exact && words.every(word => row.terms.includes(word)));
         if (exact) hits.unshift(exact);
+        hits.unshift(...bibleHits);
         status.textContent = hits.length ? hits.length + ' resultado(s)' + (hits.length > 35 ? ' · mostrando os primeiros 35' : '') : 'Nenhum resultado.';
         for (const row of hits.slice(0, 35)) {
             const link = createLink(row.title, row.href);

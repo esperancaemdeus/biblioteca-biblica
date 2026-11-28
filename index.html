@@ -26,7 +26,7 @@
 <nav class="section-nav" aria-label="Seções do livro"><div class="section-links" id="section-links"></div></nav>
 <p class="feedback" id="load-status" role="status"></p><p class="feedback" id="offline-status" role="status"></p>
 <details class="study-tools" id="personal"><summary>Meu estudo</summary><div class="tool-actions"><button id="export">Exportar backup</button><button id="import-button" type="button">Importar backup</button><input id="import" type="file" accept=".json,application/json" hidden><button id="text-size">Aumentar texto</button></div><progress id="reading-progress" aria-label="Capítulos lidos"></progress><p id="reading-summary"></p><p class="feedback" id="personal-status" role="status"></p><div id="favorites" class="tool-actions"></div></details>
-<details class="study-tools" id="global-search"><summary>Buscar em todos os estudos</summary><label for="global-query">Referência ou tema</label><form id="search-form"><input id="global-query" type="search" placeholder="Ex.: Mateus 6 ou esperança"><button>Buscar</button></form><p class="feedback" id="global-status" role="status"></p><div id="global-results"></div></details>
+<details class="study-tools" id="global-search"><summary>Buscar em todos os estudos</summary><label for="global-query">Referência ou tema</label><form id="search-form"><input id="global-query" type="search" placeholder="Ex.: Mateus 6 ou esperança"><button>Buscar</button></form><label>Resultados <select id="search-domain"><option value="all">Todos</option><option value="bible">Bíblia</option><option value="study">Estudos</option><option value="prayer">Orações</option></select></label><p class="feedback" id="global-status" role="status"></p><div id="global-results"></div></details>
 <details class="study-tools" id="routes"><summary>Roteiros temáticos</summary><div id="routes-content"></div></details>
 <article class="study" id="book-content"></article>
 <nav class="book-step" id="book-step" aria-label="Livros vizinhos"></nav>
@@ -35,6 +35,9 @@
 </main>
 </div>
 <dialog id="install-help"><h2>Instalar Biblioteca Bíblica</h2><p>Android: no Chrome, abra o menu ⋮ e escolha Instalar aplicativo ou Adicionar à tela inicial.</p><p>iPhone: no Safari, toque em Compartilhar e depois em Adicionar à Tela de Início.</p><p>Em navegadores sem instalação, você pode continuar usando o site.</p><form method="dialog"><button>Fechar</button></form></dialog>
+<nav id="app-nav" aria-label="Áreas da biblioteca"><button data-area="bible">Bíblia</button><button data-area="study">Estudos</button><button data-area="journey">Jornada</button><button data-area="settings">Ajustes</button></nav>
+<dialog id="app-area"><header class="area-head"><h2 id="area-title"></h2><form method="dialog"><button>Fechar</button></form></header><div id="area-body"></div></dialog>
+<dialog id="share-card"><header class="area-head"><h2 id="share-title">Compartilhar</h2><form method="dialog"><button>Fechar</button></form></header><div class="v4-controls"><label>Fundo <select id="card-theme"><option value="biblia">Bíblia aberta</option><option value="luz">Lamparina</option><option value="verde">Verde floresta</option><option value="marfim">Marfim</option></select></label><label>Formato <select id="card-format"><option value="square">Quadrado</option><option value="story">Vertical</option></select></label></div><canvas id="card-canvas" aria-label="Prévia do cartão"></canvas><div class="v4-controls"><button id="card-prev">←</button><span id="card-page"></span><button id="card-next">→</button><button id="card-download">Baixar PNG</button><button id="card-share">Compartilhar imagem</button><button id="card-text">Compartilhar texto</button><button id="card-audio">Gravar áudio</button></div><p id="card-status" role="status"></p></dialog>
 <aside id="audio-dock" class="audio-dock" hidden aria-label="Narração">
 <div class="audio-mini">
 <button type="button" id="audio-pause" class="audio-toggle" aria-label="Reproduzir">▶</button>
@@ -44,7 +47,7 @@
 <section id="audio-panel" class="audio-panel" hidden aria-label="Controles de reprodução">
 <div id="audio-verses" hidden><label for="audio-seek">Posição no capítulo</label><input type="range" id="audio-seek" min="1" max="1" value="1"><div class="audio-transport"><button type="button" id="audio-prev">← Versículo</button><button type="button" id="audio-next">Versículo →</button></div></div>
 <div class="audio-controls"><label>Velocidade <select id="audio-rate"><option value="0.75">0,75×</option><option value="0.9">0,9×</option><option value="1" selected>1×</option><option value="1.15">1,15×</option><option value="1.3">1,3×</option></select></label>
-<label>Voz <select id="audio-voice"><option value="">Português do aparelho</option></select></label><button type="button" id="audio-stop">Parar</button></div>
+<label>Voz <select id="audio-voice"><option value="">Português do aparelho</option></select></label><label>Temporizador <select id="audio-timer"><option value="">Desligado</option><option value="end">Fim do capítulo</option><option value="5">5 minutos</option><option value="10">10 minutos</option><option value="20">20 minutos</option></select></label><button type="button" id="audio-stop">Parar</button></div>
 </section></aside>
 <dialog id="bible-reader" aria-labelledby="bible-heading">
 <div class="reader-shell">
@@ -52,7 +55,7 @@
 <div class="reader-fields"><label>Livro <select id="bible-book"></select></label><label>Capítulo <select id="bible-chapter"></select></label></div></header>
 <div class="reader-page" id="reader-page" tabindex="0" aria-label="Página do capítulo"><article class="reader-paper">
 <p id="reader-testament" class="reader-testament"></p><h2 id="bible-heading">Bíblia</h2><div class="reader-ornament" aria-hidden="true">✦</div>
-<p id="bible-status" role="status"></p>
+<p id="bible-status" role="status"></p><div class="v4-controls reader-shortcuts"><button id="linked-study" type="button">Estudo deste capítulo</button><button id="reader-search" type="button">Buscar</button><button id="reader-settings" type="button">Ajustes</button></div>
 <div id="bible-verses" aria-label="Texto do capítulo"></div>
 <div class="reader-actions"><button id="bible-back" type="button">← Capítulo</button><button id="bible-next" type="button">Capítulo →</button><button id="bible-copy" type="button">Copiar versículo</button><button id="bible-study" type="button">Abrir estudo</button></div>
 <p class="bible-credit">Bíblia Livre (BLIVRE), edição Textus Receptus 2018.2.0. © Diego Santos, Mario Sérgio e Marco Teles. <a href="https://github.com/blivre/BibliaLivre/releases/tag/2018.2.0" target="_blank" rel="noopener">Fonte</a> · <a href="https://creativecommons.org/licenses/by/3.0/br/" target="_blank" rel="noopener">CC BY 3.0 Brasil</a></p>
@@ -60,6 +63,7 @@
 <div id="reader-audio"></div>
 </div></dialog>
 <script src="./assets/leitura.js" defer></script>
+<script src="./assets/jornada.js" defer></script>
 <script src="./assets/app.js" defer></script>
 </body>
 </html>

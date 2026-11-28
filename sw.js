@@ -1,10 +1,10 @@
-const version = '3';
+const version = '4';
 const scope = new URL(self.registration.scope);
 const prefix = 'biblioteca-biblica:' + scope.pathname + ':';
 const cacheName = prefix + version;
 const absolute = path => new URL(path, scope).href;
 const shell = ['./', './index.html', './catalogo.json', './manifest.webmanifest',
-    './assets/app.css', './assets/app.js', './assets/leitura.js', './biblia.json', './assets/hero.webp', './assets/prayer.webp',
+    './assets/app.css', './assets/app.js', './assets/leitura.js', './assets/jornada.js', './biblia.json', './assets/hero.webp', './assets/prayer.webp',
     './assets/icon-192.png', './assets/icon-512.png'];
 self.addEventListener('install', event => {
     event.waitUntil((async () => {

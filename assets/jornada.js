@@ -1,0 +1,589 @@
+const j = id => document.getElementById(id);
+const journeyKey = 'biblioteca-jornada-v4';
+let journey = {marks: {}, days: {}, theme: 'sepia', spacing: 'normal'};
+try { mergeJourneyBackup(JSON.parse(localStorage.getItem(journeyKey))); } catch {}
+function persistJourney() { try { localStorage.setItem(journeyKey, JSON.stringify(journey)); } catch {} }
+function readJourneyBackup() { return {...journey, lastRead, fontStep, voice:voiceInput.value, rate:rateInput.value}; }
+function mergeJourneyBackup(input) {
+    if (!input || typeof input !== 'object') return;
+    for (const [key, value] of Object.entries(input.marks || {})) {
+        if (/^[a-z0-9]+\/\d+\/\d+$/.test(key) && value && typeof value === 'object' && !Object.hasOwn(journey.marks, key)) {
+            journey.marks[key] = {highlight: value.highlight === true, note: typeof value.note === 'string' ? value.note.slice(0, 12000) : ''};
+        }
+    }
+    for (const [key, value] of Object.entries(input.days || {})) {
+        if (/^[a-z]+-[1-7]$/.test(key) && value === true) journey.days[key] = true;
+    }
+    if (['light','sepia','dark'].includes(input.theme)) journey.theme = input.theme;
+    if (['normal','amplo'].includes(input.spacing)) journey.spacing = input.spacing;
+    if (['oracao','perdao','perseveranca'].includes(input.plan)) journey.plan = input.plan;
+    if (!lastRead && input.lastRead && /^[a-z0-9]+$/.test(input.lastRead.book) &&
+        Number.isInteger(input.lastRead.chapter) && Number.isInteger(input.lastRead.verse)) {
+        lastRead = input.lastRead;
+        try { localStorage.setItem('biblioteca-biblia-v1', JSON.stringify(lastRead)); } catch {}
+    }
+    if (Number.isInteger(input.fontStep) && sizes[input.fontStep]) {
+        fontStep = input.fontStep; reflectFont();
+        try { localStorage.setItem('biblioteca-letra-v3', String(fontStep)); } catch {}
+    }
+    if (Array.from(rateInput.options).some(option => option.value === input.rate)) rateInput.value = input.rate;
+    if (Array.from(voiceInput.options).some(option => option.value === input.voice)) voiceInput.value = input.voice;
+    if (input.rate || input.voice) saveAudioPreferences();
+    persistJourney();
+    applyAppearance();
+}
+function applyAppearance() {
+    document.documentElement.dataset.bibleTheme = journey.theme;
+    document.documentElement.dataset.bibleSpacing = journey.spacing;
+}
+applyAppearance();
+const area = j('app-area'), areaBody = j('area-body'), navigation = j('app-nav');
+const navHome = navigation.parentNode;
+function setArea(name) {
+    for (const button of navigation.querySelectorAll('button')) {
+        if (button.dataset.area === name) button.setAttribute('aria-current','page');
+        else button.removeAttribute('aria-current');
+    }
+}
+setArea('study');
+reader.addEventListener('close', () => {
+    navHome.insertBefore(navigation, area);
+    setArea('study');
+});
+const readerObserver = new MutationObserver(() => {
+    if (reader.open && navigation.parentNode !== reader.querySelector('.reader-shell')) {
+        reader.querySelector('.reader-shell').append(navigation);
+        setArea('bible');
+    }
+});
+readerObserver.observe(reader, {attributes:true, attributeFilter:['open']});
+area.addEventListener('close', () => setArea(reader.open ? 'bible' : 'study'));
+function activeBook() { return selected || books[0]; }
+function resumeBible() {
+    const previous = lastRead && bookByKey.get(lastRead.book);
+    const book = previous || activeBook();
+    if (book) openBible(book, previous ? lastRead.chapter : 1, previous ? lastRead.verse : 1);
+}
+function goStudy(search = false) {
+    if (area.open) area.close();
+    if (reader.open) reader.close();
+    setArea('study');
+    if (search) {
+        j('global-search').open = true;
+        j('global-query').focus();
+        j('global-search').scrollIntoView({block:'start'});
+    }
+}
+function openArea(title) {
+    j('area-title').textContent = title;
+    areaBody.replaceChildren();
+    if (!area.open) area.showModal();
+}
+function appendTitle(parent, title, tag = 'h3') {
+    const h = document.createElement(tag);
+    h.textContent = title;
+    parent.append(h);
+}
+function group(parent) {
+    const div = document.createElement('div');
+    div.className = 'v4-controls';
+    parent.append(div);
+    return div;
+}
+function preference(parent, title, options, value, update) {
+    const label = document.createElement('label');
+    label.textContent = title + ' ';
+    const select = document.createElement('select');
+    select.replaceChildren(...options.map(([key,text]) => new Option(text,key)));
+    select.value = value;
+    select.addEventListener('change', () => update(select.value));
+    label.append(select);
+    parent.append(label);
+}
+function settings() {
+    openArea('Ajustes');
+    setArea('settings');
+    appendTitle(areaBody, 'Aparência');
+    const appearance = group(areaBody);
+    preference(appearance, 'Tema', [['light','Claro'],['sepia','Sépia'],['dark','Escuro']], journey.theme, value => {
+        journey.theme = value; applyAppearance(); persistJourney();
+    });
+    preference(appearance, 'Espaçamento', [['normal','Normal'],['amplo','Amplo']], journey.spacing, value => {
+        journey.spacing = value; applyAppearance(); persistJourney();
+    });
+    preference(appearance, 'Letra', sizes.map((_,i) => [String(i), ['Normal','Grande','Extra grande'][i]]), String(fontStep), value => {
+        fontStep = Number(value); reflectFont();
+        try { localStorage.setItem('biblioteca-letra-v3', value); } catch {}
+    });
+    appendTitle(areaBody, 'Narração');
+    const sound = group(areaBody);
+    const voiceStatus = document.createElement('p');
+    function updateVoiceStatus() {
+        const voice = preferredVoice();
+        voiceStatus.textContent = voice ? (voice.localService ? 'Voz local informada pelo aparelho.' : 'Esta voz pode precisar de internet.') :
+            'A disponibilidade offline da voz padrão depende do aparelho.';
+    }
+    preference(sound, 'Voz', Array.from(voiceInput.options, o => [o.value,o.textContent]), voiceInput.value, value => {
+        voiceInput.value = value; saveAudioPreferences(); updateVoiceStatus();
+    });
+    preference(sound, 'Velocidade', Array.from(rateInput.options, o => [o.value,o.textContent]), rateInput.value, value => {
+        rateInput.value = value; saveAudioPreferences();
+    });
+    updateVoiceStatus();
+    areaBody.append(voiceStatus);
+    appendTitle(areaBody, 'Offline e backup');
+    const status = document.createElement('p');
+    status.textContent = j('offline-status').textContent || 'Preparação offline ainda não confirmada neste navegador.';
+    const watch = new MutationObserver(() => { status.textContent = j('offline-status').textContent; });
+    watch.observe(j('offline-status'), {childList:true});
+    area.addEventListener('close', () => watch.disconnect(), {once:true});
+    areaBody.append(status);
+    group(areaBody).append(action('Exportar backup', () => j('export').click()), action('Importar backup', () => {
+        area.close();
+        goStudy();
+        j('personal').open = true;
+        j('import-button').click();
+    }));
+}
+function preferredVoice() {
+    return voices.find(item => item.voiceURI === voiceInput.value) ||
+        voices.find(item => /^pt[-_]BR$/i.test(item.lang) && item.localService) ||
+        voices.find(item => /^pt[-_]BR$/i.test(item.lang)) || voices[0];
+}
+const plans = {
+    oracao: ['Oração', [
+        ['mateus',6,'Que parte da oração ensinada por Jesus você gostaria de praticar hoje?'],
+        ['salmos',63,'Que palavras expressam sua sede de Deus?'],
+        ['jonas',2,'O que você pode dizer a Deus quando se sente sem saída?'],
+        ['daniel',9,'Por quem você pode interceder esta semana?'],
+        ['lucas',18,'Em que situação você precisa persistir em oração?'],
+        ['filipenses',4,'Que preocupação você quer apresentar a Deus com gratidão?'],
+        ['tiago',5,'Como você pode orar com alguém que precise de apoio?']
+    ]],
+    perdao: ['Perdão', [
+        ['mateus',18,'O que a parábola revela sobre receber e oferecer perdão?'],
+        ['lucas',15,'Que gesto de acolhimento mais chama sua atenção?'],
+        ['genesis',45,'Como José recebe os irmãos que o feriram?'],
+        ['salmos',51,'O que diferencia arrependimento de uma desculpa superficial?'],
+        ['efesios',4,'Que palavra ou atitude pode ajudar a reparar um vínculo?'],
+        ['colossenses',3,'Como a paciência e a compaixão ajudam a perdoar?'],
+        ['filemom',1,'Que passo de reconciliação seria possível e responsável?']
+    ]],
+    perseveranca: ['Perseverança', [
+        ['tiago',1,'O que pode amadurecer em você durante uma dificuldade?'],
+        ['romanos',5,'Como a perseverança se relaciona com a esperança?'],
+        ['hebreus',12,'Que peso você precisa deixar para seguir em frente?'],
+        ['salmos',27,'Como esperar sem abandonar a confiança?'],
+        ['galatas',6,'Que bem você pode continuar fazendo esta semana?'],
+        ['2timoteo',4,'Que compromisso vale conservar até o fim?'],
+        ['apocalipse',2,'Que encorajamento você encontra nas mensagens às igrejas?']
+    ]]
+};
+function bibleLink(key, chapter, verse) { return '#' + key + '/biblia/' + chapter + (verse ? '/' + verse : ''); }
+function goToBible(key, chapter, verse) {
+    if (area.open) area.close();
+    const target = bibleLink(key, chapter, verse);
+    if (location.hash === target) openBible(bookByKey.get(key), chapter, verse);
+    else location.hash = target;
+}
+function renderJourney() {
+    openArea('Minha jornada');
+    setArea('journey');
+    if (lastRead && bookByKey.has(lastRead.book)) {
+        const place = lastRead;
+        areaBody.append(action('Continuar · ' + bookByKey.get(place.book).label + ' ' + place.chapter + ':' + place.verse,
+            () => goToBible(place.book, place.chapter, place.verse)));
+    } else areaBody.append(action('Começar leitura', () => { area.close(); resumeBible(); }));
+    appendTitle(areaBody,'Roteiros de 7 dias');
+    const controls = group(areaBody);
+    preference(controls,'Plano', Object.entries(plans).map(([key,[label]]) => [key,label]), journey.plan || 'oracao', value => {
+        journey.plan = value; persistJourney(); renderJourney();
+    });
+    const plan = journey.plan || 'oracao';
+    const days = plans[plan][1];
+    const done = days.filter((_, i) => journey.days[plan + '-' + (i+1)]).length;
+    const summary = document.createElement('p');
+    summary.textContent = done === 7 ? 'Plano concluído · 7 de 7 dias' : done + ' de 7 dias concluídos · próximo dia: ' +
+        (days.findIndex((_,i) => !journey.days[plan + '-' + (i+1)]) + 1);
+    areaBody.append(summary);
+    const list = document.createElement('ol');
+    for (const [i,[key,chapter,question]] of days.entries()) {
+        const item = document.createElement('li');
+        const check = document.createElement('input');
+        check.type = 'checkbox';
+        check.checked = !!journey.days[plan + '-' + (i+1)];
+        check.setAttribute('aria-label','Dia ' + (i+1) + ' concluído');
+        check.addEventListener('change', () => {
+            journey.days[plan + '-' + (i+1)] = check.checked; persistJourney(); renderJourney();
+        });
+        item.append(check, action(bookByKey.get(key).label + ' ' + chapter, () => goToBible(key,chapter)), document.createTextNode(' ' + question));
+        list.append(item);
+    }
+    areaBody.append(list);
+    appendTitle(areaBody,'Caderno bíblico');
+    let count = 0;
+    for (const [reference,data] of Object.entries(journey.marks)) {
+        if (!data.note && !data.highlight) continue;
+        const [key,chapter,verse] = reference.split('/');
+        const book = bookByKey.get(key);
+        if (!book) continue;
+        count++;
+        const item = document.createElement('div');
+        item.className = 'v4-note';
+        item.append(action((data.highlight ? '★ ' : '') + book.label + ' ' + chapter + ':' + verse, () => goToBible(key,+chapter,+verse)));
+        if (data.note) {
+            const note = document.createElement('p'); note.textContent = data.note; item.append(note);
+        }
+        areaBody.append(item);
+    }
+    if (!count) areaBody.append('Toque em um versículo para destacar ou escrever uma nota.');
+    if (saved.favorites.length) {
+        appendTitle(areaBody,'Capítulos guardados');
+        for (const href of saved.favorites) {
+            const [key,,n] = href.slice(1).split('/');
+            areaBody.append(action((bookByKey.get(key)?.label || key) + ' ' + n, () => {
+                goStudy(); if (location.hash === href) openRoute({focus:true}); else location.hash = href;
+            }));
+        }
+    }
+}
+async function linkedStudy() {
+    if (!displayedBook || !displayedVerses.length) return;
+    const book = displayedBook, chapter = displayedChapter, verse = currentVerse;
+    openArea('Estudo · ' + book.label + ' ' + chapter);
+    const container = areaBody;
+    const notice = document.createElement('p');
+    notice.textContent = 'Carregando estudo…'; container.append(notice);
+    try { await loadBook(book); }
+    catch { notice.textContent = 'Estudo indisponível. Tente novamente online.'; return; }
+    if (!notice.isConnected || !area.open) return;
+    notice.remove();
+    const doc = document.createElement('div');
+    doc.innerHTML = book.content;
+    const card = Array.from(doc.querySelectorAll('.psalm-card')).find(c => Number(c.querySelector('.psalm-num')?.textContent) === chapter);
+    const prayer = doc.querySelector('#oracoes');
+    const passages = doc.querySelector('#passagens');
+    if (card) {
+        appendTitle(container,'Resumo do capítulo');
+        const p = document.createElement('p'); p.textContent = card.querySelector('p')?.textContent; container.append(p);
+    }
+    const chapterReference = normalize(book.label) + ' ' + chapter + ':';
+    const matchingPassages = Array.from(passages?.querySelectorAll('.passage-ref') || [])
+        .filter(ref => normalize(ref.textContent).includes(chapterReference));
+    if (matchingPassages.length) {
+        appendTitle(container,'Passagens deste capítulo');
+        for (const ref of matchingPassages) {
+            const item = document.createElement('p');
+            const excerpt = ref.nextElementSibling?.matches('.verse') ? ref.nextElementSibling.textContent.trim() : '';
+            item.textContent = ref.textContent.trim() + (excerpt ? ' · ' + excerpt : '');
+            container.append(item);
+        }
+    }
+    const prayers = Array.from(prayer?.querySelectorAll('.prayer-card') || []);
+    const matchingPrayers = prayers.filter(item => normalize(item.querySelector('.inspiration')?.textContent || '').includes(chapterReference));
+    if (matchingPrayers.length) {
+        appendTitle(container,'Orações inspiradas neste capítulo');
+        const prayerLinks = group(container);
+        for (const item of matchingPrayers) {
+            const label = item.querySelector('h3')?.textContent || 'Abrir oração';
+            prayerLinks.append(action(label, () => {
+                const target = '#' + book.key + '/oracoes/oracao-' + (prayers.indexOf(item) + 1);
+                goStudy();
+                if (location.hash === target) openRoute({focus:true}); else location.hash = target;
+            }));
+        }
+    }
+    const controls = group(container);
+    controls.append(action('Voltar ao versículo', () => { area.close(); highlightVerse(verse,true); }));
+    for (const [section,label] of [[passages,'Passagens do livro'],[prayer,'Orações do livro']]) {
+        if (section) controls.append(action(label, () => {
+            goStudy(); location.hash = '#' + book.key + '/' + section.id;
+        }));
+    }
+}
+navigation.addEventListener('click', event => {
+    const target = event.target.closest('[data-area]')?.dataset.area;
+    if (target === 'bible') { if (area.open) area.close(); if (!reader.open) resumeBible(); }
+    if (target === 'study') goStudy();
+    if (target === 'journey') renderJourney();
+    if (target === 'settings') settings();
+});
+j('reader-settings').addEventListener('click', settings);
+j('reader-search').addEventListener('click', () => goStudy(true));
+j('linked-study').addEventListener('click', linkedStudy);
+function markKey(book, chapter, verse) { return book.key + '/' + chapter + '/' + verse; }
+function applyVerseMark(row, book, chapter, verse) {
+    row.classList.toggle('verse-marked', !!journey.marks[markKey(book, chapter, verse)]?.highlight);
+}
+function showVerseActions(row, number, value) {
+    const existing = j('bible-verses').querySelector('.verse-actions');
+    if (existing?.parentNode === row) { existing.remove(); return; }
+    existing?.remove();
+    const book = displayedBook, chapter = displayedChapter;
+    const key = markKey(book,chapter,number);
+    const title = book.label + ' ' + chapter + ':' + number + ' · BLIVRE';
+    const record = journey.marks[key] || {highlight:false,note:''};
+    const controls = group(row);
+    controls.classList.add('verse-actions');
+    const highlight = action(record.highlight ? 'Remover destaque' : 'Destacar', () => {
+        record.highlight = !record.highlight;
+        journey.marks[key] = record; persistJourney(); applyVerseMark(row,book,chapter,number);
+        highlight.textContent = record.highlight ? 'Remover destaque' : 'Destacar';
+    });
+    controls.append(action('Ouvir', () => speakFrom(number)), highlight, action('Anotar', () => {
+        openArea('Anotação · ' + title);
+        const field = document.createElement('textarea'); field.setAttribute('aria-label','Sua anotação');
+        field.maxLength = 12000; field.rows = 7; field.value = record.note;
+        areaBody.append(field, action('Salvar anotação', () => {
+            record.note = field.value.trim(); journey.marks[key] = record; persistJourney(); area.close();
+        }));
+        field.focus();
+    }), action('Copiar', async () => { await copyPlain(value + ' — ' + title, j('bible-status')); }),
+    action('Compartilhar', () => openShare(title,value)));
+}
+async function findBibleReference(raw, directory) {
+    const match = raw.match(/^(.+?)\s+(\d+)(?:\s*[:.]\s*(\d+))?$/);
+    if (!match) return;
+    const book = directory.find(item => normalize(item.label) === match[1]);
+    const chapter = Number(match[2]), verse = Number(match[3]) || 1;
+    if (!book || chapter < 1 || chapter > book.chapters) return;
+    const payload = await fetchBible();
+    if (!payload[book.key][chapter-1].some(([n]) => n === verse)) return;
+    return {title: book.label + ' ' + chapter + (match[3] ? ':' + verse : ''), href:bibleLink(book.key,chapter,verse)};
+}
+async function findBibleText(query, directory) {
+    const payload = await fetchBible();
+    const words = query.split(/\s+/);
+    const found = [];
+    for (const book of directory) {
+        for (const [index, chapter] of payload[book.key].entries()) {
+            for (const [verse,text] of chapter) {
+                const normalized = normalize(text);
+                if (!words.every(term => normalized.includes(term))) continue;
+                found.push({title:book.label + ' ' + (index+1) + ':' + verse + ' · Bíblia',text,href:bibleLink(book.key,index+1,verse)});
+                if (found.length >= 20) return found;
+            }
+        }
+    }
+    return found;
+}
+let playbackTimer;
+function clearPlaybackTimer() { clearTimeout(playbackTimer); playbackTimer = undefined; }
+j('audio-timer').addEventListener('change', event => {
+    clearPlaybackTimer();
+    const minutes = Number(event.target.value);
+    if (minutes) playbackTimer = setTimeout(() => {
+        stopAudio(false);
+        event.target.value = '';
+        audioStatus.textContent = 'Narração encerrada pelo temporizador.';
+    }, minutes * 60000);
+});
+
+const cardDialog = j('share-card');
+const cardCanvas = j('card-canvas');
+let cardContent, cardPages = [], cardIndex = 0, cardRevision = 0;
+let recording, recordPending = false, recordingPreview;
+const cardBackgrounds = {
+    biblia: ['#153729','#fff9ed','./assets/hero.webp'],
+    luz: ['#291b10','#fff4d8','./assets/prayer.webp'],
+    verde: ['#173a30','#fff8e8',''],
+    marfim: ['#f6eee0','#24372e','']
+};
+async function copyPlain(value, status) {
+    try {
+        await navigator.clipboard.writeText(value);
+        status.textContent = 'Texto copiado.';
+    } catch {
+        const field = document.createElement('textarea');
+        field.value = value; field.readOnly = true;
+        status.replaceChildren('Selecione ou copie o texto abaixo.',field);
+        field.select();
+    }
+}
+function openShare(title, content) {
+    if (!content.trim()) return;
+    cardContent = {title, content};
+    cardIndex = 0;
+    j('card-status').textContent = '';
+    j('card-audio').textContent = 'Gravar áudio';
+    if (!cardDialog.open) cardDialog.showModal();
+    prepareCard();
+}
+function wrapCardText(text, maxWidth, measure) {
+    const lines = [];
+    for (const paragraph of text.trim().split(/\n+/)) {
+        let line = '';
+        for (const word of paragraph.trim().split(/\s+/).filter(Boolean)) {
+            if (measure(word) > maxWidth) {
+                if (line) lines.push(line);
+                line = '';
+                for (const char of Array.from(word)) {
+                    if (line && measure(line + char) > maxWidth) { lines.push(line); line = ''; }
+                    line += char;
+                }
+                continue;
+            }
+            const next = line ? line + ' ' + word : word;
+            if (line && measure(next) > maxWidth) { lines.push(line); line = word; }
+            else line = next;
+        }
+        if (line) lines.push(line);
+        lines.push('');
+    }
+    lines.pop();
+    return lines;
+}
+let cardPaint;
+async function prepareCard() {
+    if (!cardContent) return;
+    const version = ++cardRevision;
+    cardFile = undefined;
+    const W = 1080;
+    const H = j('card-format').value === 'story' ? 1920 : 1080;
+    const [background,ink,url] = cardBackgrounds[j('card-theme').value];
+    let image;
+    if (url) {
+        const candidate = new Image();
+        candidate.src = url;
+        try { await candidate.decode(); image = candidate; } catch {}
+    }
+    if (version !== cardRevision || !cardDialog.open) return;
+    cardCanvas.width = W; cardCanvas.height = H;
+    const ctx = cardCanvas.getContext('2d');
+    if (!ctx) { j('card-status').textContent = 'A prévia de imagem não está disponível neste navegador.'; return; }
+    const measure = value => ctx.measureText(value).width;
+    const titleSize = 37;
+    ctx.font = '700 ' + titleSize + 'px Georgia';
+    const titles = wrapCardText(cardContent.title, W-192, measure);
+    const headingHeight = 210 + titles.length * 48;
+    let size;
+    let lines;
+    let capacity;
+    for (size of [58,52,46,40,35]) {
+        ctx.font = size + 'px Georgia';
+        lines = wrapCardText(cardContent.content,W-192,measure);
+        capacity = Math.max(1, Math.floor((H-headingHeight-120)/(size*1.38)));
+        if (lines.length <= capacity) break;
+    }
+    cardPages = [];
+    for (let i=0;i<lines.length;i+=capacity) cardPages.push(lines.slice(i,i+capacity));
+    cardIndex = Math.min(cardIndex,cardPages.length-1);
+    cardPaint = () => {
+        ctx.fillStyle = background;
+        ctx.fillRect(0,0,W,H);
+        if (image) {
+            const scale = Math.max(W/image.width,H/image.height);
+            ctx.drawImage(image,(W-image.width*scale)/2,(H-image.height*scale)/2,image.width*scale,image.height*scale);
+            ctx.fillStyle = 'rgba(10,20,14,.73)';ctx.fillRect(0,0,W,H);
+        }
+        ctx.strokeStyle = '#a78a50';ctx.lineWidth = 3;ctx.strokeRect(40,40,W-80,H-80);
+        ctx.textAlign = 'center';ctx.fillStyle = ink;
+        ctx.font = '700 30px system-ui';ctx.fillText('BIBLIOTECA BÍBLICA',W/2,128);
+        ctx.font = '700 37px Georgia';titles.forEach((title,i) => ctx.fillText(title,W/2,192+i*48));
+        ctx.font = size + 'px Georgia';
+        cardPages[cardIndex].forEach((line,i) => ctx.fillText(line,W/2,headingHeight+i*size*1.38));
+        if (cardPages.length>1) {
+            ctx.font = '26px system-ui';ctx.fillText((cardIndex+1)+' / '+cardPages.length,W/2,H-76);
+        }
+        j('card-page').textContent = (cardIndex+1)+' / '+cardPages.length;
+        j('card-prev').disabled = cardIndex === 0;
+        j('card-next').disabled = cardIndex + 1 === cardPages.length;
+    };
+    cardPaint();
+}
+for (const id of ['card-theme','card-format']) j(id).addEventListener('change',() => {cardIndex=0;prepareCard();});
+j('card-prev').addEventListener('click',() => {if (cardIndex>0){cardIndex--;cardPaint?.();}});
+j('card-next').addEventListener('click',() => {if (cardIndex+1<cardPages.length){cardIndex++;cardPaint?.();}});
+function downloadFile(file) {
+    const url = URL.createObjectURL(file);
+    const link = document.createElement('a');
+    link.href = url; link.download = file.name; link.click();
+    setTimeout(() => URL.revokeObjectURL(url),1000);
+}
+let cardFile;
+// Warm the PNG before the share click so mobile browsers retain the user's activation.
+function makeCardFile() {
+    cardFile = undefined;
+    if (!cardPages.length || !cardPaint) return;
+    const version = cardRevision, page = cardIndex;
+    cardCanvas.toBlob(blob => {
+        if (blob && version === cardRevision && page === cardIndex) cardFile = new File([blob],'biblioteca-biblica-'+(page+1)+'.png',{type:'image/png'});
+    },'image/png');
+}
+const cardObserver = new MutationObserver(makeCardFile);
+cardObserver.observe(j('card-page'),{childList:true});
+async function shareFile(file) {
+    if (navigator.canShare?.({files:[file]})) {
+        try { await navigator.share({files:[file]}); return; }
+        catch (error) { if (error.name === 'AbortError') return; }
+    }
+    downloadFile(file);
+    j('card-status').textContent = 'Arquivo baixado. Você pode anexá-lo onde quiser.';
+}
+j('card-download').addEventListener('click',() => {
+    if (cardFile) downloadFile(cardFile);
+    else j('card-status').textContent = 'Aguarde a prévia do cartão.';
+});
+j('card-share').addEventListener('click',() => {
+    if (cardFile) return shareFile(cardFile);
+    j('card-status').textContent = 'Aguarde a prévia do cartão.';
+});
+j('card-text').addEventListener('click',async () => {
+    const value = cardContent.content + '\n\n— ' + cardContent.title;
+    if (navigator.share) {
+        try { await navigator.share({text:value}); return; }
+        catch (error) { if (error.name === 'AbortError') return; }
+    }
+    await copyPlain(value,j('card-status'));
+});
+j('card-audio').addEventListener('click',async () => {
+    if (recordPending) return;
+    if (recording?.state === 'recording') { recording.stop(); return; }
+    const status = j('card-status');
+    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+        status.textContent = 'Gravação de voz indisponível neste navegador.';
+        return;
+    }
+    recordPending = true;
+    let stream;
+    try {
+        stream = await navigator.mediaDevices.getUserMedia({audio:true});
+        if (!cardDialog.open) { stream.getTracks().forEach(track => track.stop()); return; }
+        const recorder = new MediaRecorder(stream);
+        const chunks = [];
+        recording = recorder;
+        recorder.addEventListener('dataavailable',event => { if (event.data.size) chunks.push(event.data); });
+        recorder.addEventListener('stop',() => {
+            stream.getTracks().forEach(track => track.stop());
+            if (recording === recorder) recording = undefined;
+            j('card-audio').textContent = 'Gravar áudio';
+            if (!cardDialog.open || !chunks.length) return;
+            const type = recorder.mimeType || chunks[0].type || 'audio/webm';
+            const extension = type.includes('mp4') ? 'm4a' : type.includes('ogg') ? 'ogg' : 'webm';
+            const file = new File(chunks,'biblioteca-biblica.'+extension,{type});
+            if (recordingPreview) URL.revokeObjectURL(recordingPreview);
+            recordingPreview = URL.createObjectURL(file);
+            const player = document.createElement('audio');
+            player.controls = true;
+            player.src = recordingPreview;
+            status.replaceChildren('Gravação pronta. ',player,action('Compartilhar áudio',() => shareFile(file)),
+                action('Baixar áudio',() => downloadFile(file)));
+        });
+        recorder.addEventListener('error',() => {
+            stream.getTracks().forEach(track => track.stop());
+            status.textContent = 'A gravação foi interrompida.';
+        });
+        recorder.start();
+        j('card-audio').textContent = 'Finalizar gravação';
+        status.textContent = 'Gravando sua voz. Leia o texto e toque em Finalizar gravação.';
+    } catch {
+        stream?.getTracks().forEach(track => track.stop());
+        status.textContent = 'Não foi possível acessar o microfone. Confira a permissão do navegador.';
+    } finally { recordPending = false; }
+});
+cardDialog.addEventListener('close',() => {
+    if (recording?.state === 'recording') recording.stop();
+    if (recordingPreview) URL.revokeObjectURL(recordingPreview);
+    recordingPreview = undefined;
+    cardRevision++; cardFile = undefined;
+});

@@ -114,14 +114,13 @@ function playChunk() {
         const title = narration.title;
         stopAudio(false);
         if (!reader.open) audioStatus.textContent = 'Narração concluída · ' + title;
+        if (readerEl('audio-timer').value === 'end') { readerEl('audio-timer').value = ''; clearPlaybackTimer(); }
         return;
     }
     const ticket = ++speechTicket;
     const {title, onVerse} = narration;
     const utterance = new SpeechSynthesisUtterance(current.text);
-    const voice = voices.find(item => item.voiceURI === voiceInput.value) ||
-        voices.find(item => /^pt[-_]BR$/i.test(item.lang) && item.localService) ||
-        voices.find(item => /^pt[-_]BR$/i.test(item.lang)) || voices[0];
+    const voice = preferredVoice();
     if (voice) utterance.voice = voice;
     utterance.lang = voice?.lang || 'pt-BR';
     utterance.rate = Number(rateInput.value) || 1;
@@ -180,9 +179,18 @@ function enhanceAudio(book, studySections) {
         };
         heading.after(audioButton('Ouvir seção', title, copy));
     }
-    for (const prayer of document.querySelectorAll('#book-content .prayer-card')) {
+    for (const section of studySections) {
+        const heading = section.querySelector('h2');
+        if (!heading || section.querySelector('.prayer-card') || section.querySelector('.psalm-grid')) continue;
+        const text = () => Array.from(section.querySelectorAll('p, blockquote')).filter(el => !el.querySelector('p')).map(el => el.textContent.trim()).filter(Boolean).join('\n\n');
+        heading.after(action('Compartilhar mensagem', () => openShare(heading.textContent, text())));
+    }
+    for (const [index,prayer] of Array.from(document.querySelectorAll('#book-content .prayer-card')).entries()) {
+        prayer.id = 'oracao-' + (index + 1);
+        prayer.tabIndex = -1;
         const heading = prayer.querySelector('h3');
         const title = heading?.textContent.trim() || 'Oração';
+        prayer.append(action('Compartilhar oração', () => openShare(title, Array.from(prayer.querySelectorAll('p')).filter(p => !p.classList.contains('inspiration')).map(p => p.textContent).join('\n\n'))));
         prayer.append(audioButton('Ouvir oração', title, () => Array.from(prayer.querySelectorAll('p'))
             .filter(paragraph => !paragraph.classList.contains('inspiration'))
             .map(paragraph => paragraph.textContent)));
@@ -285,9 +293,10 @@ async function openBible(book, chapter = 1, verse = 1) {
             play.className = 'verse-reading';
             play.setAttribute('aria-label', 'Ouvir a partir do versículo ' + number + ': ' + value);
             play.append(label, document.createTextNode(value));
-            play.addEventListener('click', () => speakFrom(number));
+            play.addEventListener('click', () => { highlightVerse(number); showVerseActions(row, number, value); });
             row.append(play);
             verseRows.set(number, row);
+            applyVerseMark(row, book, target, number);
             body.append(row);
         }
         text.append(body);
