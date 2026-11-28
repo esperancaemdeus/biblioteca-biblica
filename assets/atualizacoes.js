@@ -95,7 +95,7 @@
         controls.append(install, check);
         const changes = element('details', '', 'update-changes');
         const list = element('ul');
-        for (const entry of ['Mapa interativo das viagens de Paulo', 'Estudo lado a lado com sugestões', 'Devocional do dia com histórico e reflexões']) {
+        for (const entry of ['Seletor ilustrado de livros', 'Grade de capítulos', 'Marcações em cinco cores', 'Créditos em Sobre a Bíblia']) {
             list.append(element('li', entry));
         }
         changes.append(element('summary', 'O que mudou'), list);

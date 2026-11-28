@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta name="biblioteca-version" content="5.0">
+<meta name="biblioteca-version" content="5.1">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#193c32">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/icon-192.png"><link rel="icon" href="./assets/icon-192.png"><title>Biblioteca de Estudos Bíblicos</title>
 <link rel="stylesheet" href="./assets/app.css">
@@ -89,26 +89,29 @@
 </section></aside>
 <dialog id="bible-reader" aria-labelledby="bible-heading">
 <div class="reader-shell">
-<header class="reader-top"><div class="reader-brand"><form method="dialog"><button type="submit" aria-label="Voltar à Biblioteca">←</button></form><strong>Biblioteca Bíblica</strong><button id="reader-type" type="button" aria-label="Alterar tamanho da letra">Aa</button></div>
-<div class="reader-fields"><label>Livro <select id="bible-book"></select></label><label>Capítulo <select id="bible-chapter"></select></label></div></header>
+<header class="reader-top">
+<div class="reader-brand"><form method="dialog"><button type="submit" aria-label="Voltar à Biblioteca" data-reader-icon="left"></button></form><strong><span data-reader-icon="book" aria-hidden="true"></span>Biblioteca Bíblica</strong><button id="reader-menu" type="button" aria-label="Opções do leitor" data-reader-icon="more"></button></div>
+<div class="reader-tools">
+<div class="reader-fields"><label><span class="audio-sr">Livro</span><select id="bible-book"></select></label><label><span class="audio-sr">Capítulo</span><select id="bible-chapter"></select></label></div>
+<div class="reader-shortcuts"><button id="linked-study" type="button" aria-label="Estudo deste capítulo" data-reader-icon="study"></button><button id="reader-search" type="button" aria-label="Buscar na Bíblia" data-reader-icon="search"></button><button id="reader-settings" type="button" aria-label="Ajustes" data-reader-icon="settings"></button><button id="reader-type" type="button" aria-label="Alterar tamanho da letra">Aa</button></div>
+</div></header>
 <div class="reader-page" id="reader-page" tabindex="0" aria-label="Página do capítulo"><article class="reader-paper">
-<p id="reader-testament" class="reader-testament"></p><h2 id="bible-heading">Bíblia</h2><div class="reader-ornament" aria-hidden="true">✦</div>
-<p id="bible-status" role="status"></p><div class="v4-controls reader-shortcuts"><button id="linked-study" type="button">Estudo deste capítulo</button><button id="reader-search" type="button">Buscar</button><button id="reader-settings" type="button">Ajustes</button></div>
+<h2 id="bible-heading" class="audio-sr">Bíblia</h2><span id="reader-testament" hidden></span><p id="bible-status" class="audio-sr" role="status"></p>
 <div id="bible-verses" aria-label="Texto do capítulo"></div>
-<div class="reader-actions"><button id="bible-back" type="button">← Capítulo</button><button id="bible-next" type="button">Capítulo →</button><button id="bible-copy" type="button">Copiar versículo</button><button id="bible-study" type="button">Abrir estudo</button></div>
-<p class="bible-credit">Bíblia Livre (BLIVRE), edição Textus Receptus 2018.2.0. © Diego Santos, Mario Sérgio e Marco Teles. <a href="https://github.com/blivre/BibliaLivre/releases/tag/2018.2.0" target="_blank" rel="noopener">Fonte</a> · <a href="https://creativecommons.org/licenses/by/3.0/br/" target="_blank" rel="noopener">CC BY 3.0 Brasil</a></p>
 </article></div>
+<div class="reader-actions"><button id="bible-back" type="button" aria-label="Capítulo anterior" data-reader-icon="left"></button><button id="bible-study" type="button" aria-label="Abrir estudo" data-reader-icon="book"></button><button id="bible-next" type="button" aria-label="Próximo capítulo" data-reader-icon="right"></button><button id="bible-copy" type="button" hidden tabindex="-1">Copiar versículo</button></div>
 <div id="reader-audio"></div>
 <div id="reader-update-slot"></div>
 </div></dialog>
 <script src="./assets/ilustracoes.js" defer></script>
 <script src="./assets/leitura.js" defer></script>
 <script src="./assets/estudio.js" defer></script>
+<script src="./assets/leitor-visual.js" defer></script>
 <script src="./assets/jornada.js" defer></script>
 <script src="./assets/roteiros.js" defer></script>
 <dialog id="app-picker" aria-labelledby="picker-title">
 <header class="area-head"><span class="area-brand">✦ Biblioteca Bíblica</span><h2 id="picker-title"></h2><form method="dialog"><button type="submit" aria-label="Fechar opções">×</button></form></header>
-<div class="picker-body"><input type="search" id="picker-search" aria-label="Buscar opção" placeholder="Buscar opção…" hidden>
+<div class="picker-body"><input type="search" id="picker-search" aria-label="Buscar opção" placeholder="Buscar opção…" hidden><div id="picker-filters" role="group" aria-label="Testamentos" hidden></div>
 <div id="picker-options" role="listbox" aria-labelledby="picker-title"></div></div></dialog>
 <script src="./assets/app.js" defer></script>
 <script src="./assets/interface.js" defer></script>

@@ -1,11 +1,11 @@
-const version = '5.0';
+const version = '5.1';
 const scope = new URL(self.registration.scope);
 const prefix = 'biblioteca-biblica:' + scope.pathname + ':';
 const cacheName = prefix + version;
 const absolute = path => new URL(path, scope).href;
 const prepared = absolute("./.biblioteca-pacote");
 const shell = ['./', './index.html', './catalogo.json', './manifest.webmanifest',
-    './assets/app.css', './assets/app.js', './assets/leitura.js', './assets/jornada.js', './assets/estudio.js', './assets/roteiros.js', './assets/devocional-jardim.webp', './assets/interface.js', './assets/player-flutuante.js', './assets/atualizacoes.js', './assets/ilustracoes.js', './assets/jardim-amendoeiras.webp', './assets/voz-worker.js', './assets/voz-natural.mjs', './biblia.json', './assets/hero.webp', './assets/prayer.webp', './assets/cartao-floresta.webp', './assets/cartao-marfim.webp',
+    './assets/app.css', './assets/app.js', './assets/leitura.js', './assets/jornada.js', './assets/estudio.js', './assets/roteiros.js', './assets/devocional-jardim.webp', './assets/interface.js', './assets/leitor-visual.js', './assets/player-flutuante.js', './assets/atualizacoes.js', './assets/ilustracoes.js', './assets/jardim-amendoeiras.webp', './assets/voz-worker.js', './assets/voz-natural.mjs', './biblia.json', './assets/hero.webp', './assets/prayer.webp', './assets/cartao-floresta.webp', './assets/cartao-marfim.webp',
     './assets/icon-192.png', './assets/icon-512.png'];
 self.addEventListener('install', event => {
     event.waitUntil((async () => {

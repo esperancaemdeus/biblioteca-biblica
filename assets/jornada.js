@@ -8,7 +8,7 @@ function mergeJourneyBackup(input) {
     if (!input || typeof input !== 'object') return;
     for (const [key, value] of Object.entries(input.marks || {})) {
         if (/^[a-z0-9]+\/\d+\/\d+$/.test(key) && value && typeof value === 'object' && !Object.hasOwn(journey.marks, key)) {
-            journey.marks[key] = {highlight: value.highlight === true, note: typeof value.note === 'string' ? value.note.slice(0, 12000) : '', tags: cleanTags(value.tags)};
+            journey.marks[key] = {highlight: value.highlight === true, color: Object.hasOwn(verseColors,value.color) ? value.color : undefined, note: typeof value.note === 'string' ? value.note.slice(0, 12000) : '', tags: cleanTags(value.tags)};
         }
     }
     for (const [key, value] of Object.entries(input.days || {})) {
@@ -58,9 +58,9 @@ function restoreNavigation() {
         if (navigation.parentNode !== cardDialog) cardDialog.append(navigation);
         return;
     }
-    if (area.open && ['journey','settings','chapter-study','reading-table','notebook','bible-map','devotional'].includes(area.dataset.view)) {
+    if (area.open && ['journey','settings','chapter-study','reading-table','notebook','bible-map','devotional','bible-about'].includes(area.dataset.view)) {
         if (navigation.parentNode !== area) area.append(navigation);
-        setArea(['notebook','devotional'].includes(area.dataset.view) ? 'journey' : ['journey','settings'].includes(area.dataset.view) ? area.dataset.view : 'study');
+        setArea(['notebook','devotional'].includes(area.dataset.view) ? 'journey' : area.dataset.view === 'bible-about' ? 'settings' : ['journey','settings'].includes(area.dataset.view) ? area.dataset.view : 'study');
         return;
     }
     if (reader.open) reader.querySelector('.reader-shell').append(navigation);
@@ -195,6 +195,8 @@ function settings() {
         j('audio-preview').click();
     }));
     window.bibliotecaUpdates?.mount(areaCard('Atualizações'), areaCard('Leitura offline'));
+    const about = areaCard('Sobre a Bíblia');
+    about.append(action('Edição, créditos e licença', openBibleAbout));
     const storage = areaCard('Dados e backup');
     group(storage).append(action('Exportar backup', () => j('export').click()), action('Importar backup', () => {
         area.close();
@@ -397,8 +399,43 @@ j('reader-settings').addEventListener('click', settings);
 j('reader-search').addEventListener('click', () => { goStudy(true); j('global-query').focus(); });
 j('linked-study').addEventListener('click', linkedStudy);
 function markKey(book, chapter, verse) { return book.key + '/' + chapter + '/' + verse; }
+function openBibleAbout() {
+    openArea('Sobre a Bíblia');
+    area.dataset.view = 'bible-about';
+    restoreNavigation();
+    const rows = document.createElement('div');
+    rows.className = 'bible-about-list';
+    for (const [title,icon,value,url] of [
+        ['Edição bíblica','book','Tradução utilizada no leitor da Biblioteca Bíblica.'],
+        ['Bíblia Livre (BLIVRE)','layers','Versão em português.'],
+        ['Textus Receptus 2018.2.0','source','Identificação da edição distribuída neste aplicativo.'],
+        ['Créditos e licença','note','© Diego Santos, Mario Sérgio e Marco Teles. Distribuída sob CC BY 3.0 Brasil.'],
+        ['Fonte do texto','book',null,'https://github.com/blivre/BibliaLivre/releases/tag/2018.2.0'],
+        ['CC BY 3.0 Brasil','source',null,'https://creativecommons.org/licenses/by/3.0/br/']
+    ]) {
+        const row = document.createElement(url ? 'a' : 'summary');
+        row.textContent = title;
+        setReaderIcon(row,icon);
+        const chevron = document.createElement('span');
+        setReaderIcon(chevron,'right');
+        row.append(chevron);
+        if (url) {
+            row.href = url;row.target = '_blank';row.rel = 'noopener';
+            rows.append(row);
+        } else {
+            const details = document.createElement('details');
+            details.append(row);
+            appendTitle(details,value,'p');
+            rows.append(details);
+        }
+    }
+    areaBody.append(rows,action('Voltar aos Ajustes',settings));
+}
 function applyVerseMark(row, book, chapter, verse) {
-    row.classList.toggle('verse-marked', !!journey.marks[markKey(book, chapter, verse)]?.highlight);
+    const mark = journey.marks[markKey(book, chapter, verse)];
+    row.classList.toggle('verse-marked', !!mark?.highlight);
+    if (mark?.highlight && Object.hasOwn(verseColors,mark.color)) row.dataset.verseColor = mark.color;
+    else delete row.dataset.verseColor;
 }
 function showVerseActions(row, number, value) {
     const existing = j('bible-verses').querySelector('.verse-actions');
@@ -407,18 +444,49 @@ function showVerseActions(row, number, value) {
     const book = displayedBook, chapter = displayedChapter;
     const key = markKey(book,chapter,number);
     const title = book.label + ' ' + chapter + ':' + number + ' · BLIVRE';
-    const record = journey.marks[key] || {highlight:false,note:''};
+    const record = journey.marks[key] || {highlight:false,note:'',tags:[]};
     const controls = group(row);
     controls.classList.add('verse-actions');
-    const highlight = action(record.highlight ? 'Remover destaque' : 'Destacar', () => {
-        record.highlight = !record.highlight;
-        journey.marks[key] = record; persistJourney(); applyVerseMark(row,book,chapter,number);
-        highlight.textContent = record.highlight ? 'Remover destaque' : 'Destacar';
+    const toolbar = document.createElement('div');
+    toolbar.className = 'verse-tools';
+    const palette = document.createElement('div');
+    palette.className = 'verse-colors';
+    palette.id = 'verse-colors-active';
+    palette.hidden = true;
+    palette.setAttribute('role','group');
+    palette.setAttribute('aria-label','Cores do destaque');
+    const marker = readerIconAction('Destacar versículo','marker',()=>{
+        palette.hidden = !palette.hidden;
+        marker.setAttribute('aria-expanded',String(!palette.hidden));
     });
-    controls.append(action('Ouvir', () => speakFrom(number)), highlight, action('Anotar', () => {
-        openVerseNote(book,chapter,number,record);
-    }), action('Copiar', async () => { await copyPlain(value + ' — ' + title, j('bible-status')); }),
-    action('Compartilhar', () => openShare(title,value)));
+    marker.setAttribute('aria-expanded','false');
+    marker.setAttribute('aria-controls',palette.id);
+    const remove = readerIconAction('Remover destaque','remove',()=>setColor(null));
+    function reflect() {
+        for (const button of palette.querySelectorAll('[data-color]')) {
+            button.setAttribute('aria-pressed',String(record.highlight && button.dataset.color === (record.color || 'green')));
+        }
+        remove.disabled = !record.highlight;
+    }
+    function setColor(color) {
+        record.highlight = !!color;
+        if (color) record.color = color;
+        else delete record.color;
+        journey.marks[key] = record;
+        persistJourney();applyVerseMark(row,book,chapter,number);reflect();
+        if (!color) marker.focus({preventScroll:true});
+    }
+    for (const [key,label] of Object.entries(verseColors)) {
+        const dot = action('',()=>setColor(key));
+        dot.title = label;dot.setAttribute('aria-label',label);dot.dataset.color = key;
+        palette.append(dot);
+    }
+    palette.append(remove);reflect();
+    toolbar.append(readerIconAction('Ouvir','sound',()=>speakFrom(number)),marker,
+        readerIconAction('Anotar','note',()=>openVerseNote(book,chapter,number,record)),
+        readerIconAction('Copiar','copy',()=>copyPlain(value + ' — ' + title,j('bible-status'))),
+        readerIconAction('Compartilhar','share',()=>openShare(title,value)));
+    controls.append(toolbar,palette);
 }
 async function findBibleReference(raw, directory) {
     const match = raw.match(/^(.+?)\s+(\d+)(?:\s*[:.]\s*(\d+))?$/);
