@@ -46,18 +46,16 @@ function setArea(name) {
     }
 }
 setArea('study');
-reader.addEventListener('close', () => {
-    navHome.insertBefore(navigation, area);
-    setArea('study');
-});
-const readerObserver = new MutationObserver(() => {
-    if (reader.open && navigation.parentNode !== reader.querySelector('.reader-shell')) {
-        reader.querySelector('.reader-shell').append(navigation);
-        setArea('bible');
-    }
-});
+function restoreNavigation() {
+    if (area.open && ['journey','settings'].includes(area.dataset.view)) return;
+    if (reader.open) reader.querySelector('.reader-shell').append(navigation);
+    else navHome.insertBefore(navigation, area);
+    setArea(reader.open ? 'bible' : 'study');
+}
+reader.addEventListener('close', restoreNavigation);
+const readerObserver = new MutationObserver(restoreNavigation);
 readerObserver.observe(reader, {attributes:true, attributeFilter:['open']});
-area.addEventListener('close', () => setArea(reader.open ? 'bible' : 'study'));
+area.addEventListener('close', restoreNavigation);
 function activeBook() { return selected || books[0]; }
 function resumeBible() {
     const previous = lastRead && bookByKey.get(lastRead.book);
@@ -69,12 +67,13 @@ function goStudy(search = false) {
     if (reader.open) reader.close();
     setArea('study');
     if (search) {
+        j('study').classList.add('study-dashboard');
         j('global-search').open = true;
-        j('global-query').focus();
-        j('global-search').scrollIntoView({block:'start'});
+        scrollTo({top:0,behavior:'instant'});
     }
 }
 function openArea(title) {
+    area.dataset.view = '';
     j('area-title').textContent = title;
     areaBody.replaceChildren();
     if (!area.open) area.showModal();
@@ -100,14 +99,32 @@ function preference(parent, title, options, value, update) {
     label.append(select);
     parent.append(label);
 }
+function areaCard(title) {
+    const section = document.createElement('section');
+    section.className = 'area-card';
+    appendTitle(section,title);
+    areaBody.append(section);
+    return section;
+}
 function settings() {
     openArea('Ajustes');
     setArea('settings');
-    appendTitle(areaBody, 'Aparência');
-    const appearance = group(areaBody);
-    preference(appearance, 'Tema', [['light','Claro'],['sepia','Sépia'],['dark','Escuro']], journey.theme, value => {
-        journey.theme = value; applyAppearance(); persistJourney();
-    });
+    area.dataset.view = 'settings';
+    area.append(navigation);
+    const visual = areaCard('Aparência');
+    const appearance = group(visual);
+    const themeOptions = [['light','Claro'],['sepia','Sépia'],['dark','Escuro']];
+    const themes = group(appearance);
+    themes.className = 'appearance-themes';
+    for (const [key,label] of themeOptions) {
+        const item = action(label, () => {
+            journey.theme = key; applyAppearance(); persistJourney();
+            for (const button of themes.children) button.setAttribute('aria-pressed',String(button === item));
+        });
+        item.setAttribute('aria-pressed', String(key === journey.theme));
+        item.dataset.themeChoice = key;
+        themes.append(item);
+    }
     preference(appearance, 'Espaçamento', [['normal','Normal'],['amplo','Amplo']], journey.spacing, value => {
         journey.spacing = value; applyAppearance(); persistJourney();
     });
@@ -115,8 +132,8 @@ function settings() {
         fontStep = Number(value); reflectFont();
         try { localStorage.setItem('biblioteca-letra-v3', value); } catch {}
     });
-    appendTitle(areaBody, 'Narração');
-    const sound = group(areaBody);
+    const audio = areaCard('Narração');
+    const sound = group(audio);
     const voiceStatus = document.createElement('p');
     function updateVoiceStatus() {
         const voice = preferredVoice();
@@ -130,15 +147,15 @@ function settings() {
         rateInput.value = value; saveAudioPreferences();
     });
     updateVoiceStatus();
-    areaBody.append(voiceStatus);
-    appendTitle(areaBody, 'Offline e backup');
+    audio.append(voiceStatus);
+    const storage = areaCard('Dados e backup');
     const status = document.createElement('p');
     status.textContent = j('offline-status').textContent || 'Preparação offline ainda não confirmada neste navegador.';
     const watch = new MutationObserver(() => { status.textContent = j('offline-status').textContent; });
     watch.observe(j('offline-status'), {childList:true});
     area.addEventListener('close', () => watch.disconnect(), {once:true});
-    areaBody.append(status);
-    group(areaBody).append(action('Exportar backup', () => j('export').click()), action('Importar backup', () => {
+    storage.append(status);
+    group(storage).append(action('Exportar backup', () => j('export').click()), action('Importar backup', () => {
         area.close();
         goStudy();
         j('personal').open = true;
@@ -189,13 +206,20 @@ function goToBible(key, chapter, verse) {
 function renderJourney() {
     openArea('Minha jornada');
     setArea('journey');
-    if (lastRead && bookByKey.has(lastRead.book)) {
-        const place = lastRead;
-        areaBody.append(action('Continuar · ' + bookByKey.get(place.book).label + ' ' + place.chapter + ':' + place.verse,
-            () => goToBible(place.book, place.chapter, place.verse)));
-    } else areaBody.append(action('Começar leitura', () => { area.close(); resumeBible(); }));
-    appendTitle(areaBody,'Roteiros de 7 dias');
-    const controls = group(areaBody);
+    area.dataset.view = 'journey';
+    area.append(navigation);
+    const place = lastRead;
+    const book = place && bookByKey.get(place.book);
+    const resume = action('', () => {
+        if (book) goToBible(place.book, place.chapter, place.verse);
+        else { area.close(); resumeBible(); }
+    });
+    resume.className = 'journey-resume';
+    appendTitle(resume, book ? 'Continuar leitura' : 'Começar leitura','span');
+    appendTitle(resume, book ? book.label + ' ' + place.chapter + ' · Versículo ' + place.verse : 'Abra a Bíblia no seu ritmo','strong');
+    areaBody.append(resume);
+    const planCard = areaCard('Leitura de 7 dias');
+    const controls = group(planCard);
     preference(controls,'Plano', Object.entries(plans).map(([key,[label]]) => [key,label]), journey.plan || 'oracao', value => {
         journey.plan = value; persistJourney(); renderJourney();
     });
@@ -205,9 +229,18 @@ function renderJourney() {
     const summary = document.createElement('p');
     summary.textContent = done === 7 ? 'Plano concluído · 7 de 7 dias' : done + ' de 7 dias concluídos · próximo dia: ' +
         (days.findIndex((_,i) => !journey.days[plan + '-' + (i+1)]) + 1);
-    areaBody.append(summary);
+    planCard.append(summary);
+    const markers = document.createElement('div'); markers.className = 'journey-markers';
+    const details = document.createElement('details');
+    const disclosure = document.createElement('summary'); disclosure.textContent = 'Ver leituras do plano';
+    details.append(disclosure);
+    planCard.append(markers,details);
     const list = document.createElement('ol');
     for (const [i,[key,chapter,question]] of days.entries()) {
+        const marker = action(String(i + 1), () => { details.open = true; list.children[i].querySelector('button').focus(); });
+        marker.setAttribute('aria-label','Dia ' + (i + 1) + (journey.days[plan + '-' + (i+1)] ? ' concluído' : ''));
+        if (journey.days[plan + '-' + (i+1)]) marker.dataset.complete = 'true';
+        markers.append(marker);
         const item = document.createElement('li');
         const check = document.createElement('input');
         check.type = 'checkbox';
@@ -215,12 +248,29 @@ function renderJourney() {
         check.setAttribute('aria-label','Dia ' + (i+1) + ' concluído');
         check.addEventListener('change', () => {
             journey.days[plan + '-' + (i+1)] = check.checked; persistJourney(); renderJourney();
+            areaBody.querySelector('details').open = true;
+            areaBody.querySelectorAll('input[type=checkbox]')[i].focus();
         });
         item.append(check, action(bookByKey.get(key).label + ' ' + chapter, () => goToBible(key,chapter)), document.createTextNode(' ' + question));
         list.append(item);
     }
-    areaBody.append(list);
-    appendTitle(areaBody,'Caderno bíblico');
+    details.append(list);
+    const notebook = areaCard('Meus versículos');
+    const tabs = group(notebook);
+    tabs.className = 'notebook-tabs';
+    const entries = document.createElement('div');
+    notebook.append(entries);
+    const filters = [['all','Todos'],['highlight','Destaques'],['note','Anotações']];
+    for (const [key,label] of filters) {
+        const tab = action(label, () => {
+            for (const button of tabs.children) button.setAttribute('aria-pressed',String(button === tab));
+            for (const item of entries.querySelectorAll('.v4-note')) item.hidden = key !== 'all' && item.dataset[key] !== 'true';
+            const empty = entries.querySelector('.notebook-empty');
+            empty.hidden = Array.from(entries.querySelectorAll('.v4-note')).some(item => !item.hidden);
+        });
+        tab.setAttribute('aria-pressed',String(key === 'all'));
+        tabs.append(tab);
+    }
     let count = 0;
     for (const [reference,data] of Object.entries(journey.marks)) {
         if (!data.note && !data.highlight) continue;
@@ -230,13 +280,18 @@ function renderJourney() {
         count++;
         const item = document.createElement('div');
         item.className = 'v4-note';
+        item.dataset.highlight = String(data.highlight);
+        item.dataset.note = String(!!data.note);
         item.append(action((data.highlight ? '★ ' : '') + book.label + ' ' + chapter + ':' + verse, () => goToBible(key,+chapter,+verse)));
         if (data.note) {
             const note = document.createElement('p'); note.textContent = data.note; item.append(note);
         }
-        areaBody.append(item);
+        entries.append(item);
     }
-    if (!count) areaBody.append('Toque em um versículo para destacar ou escrever uma nota.');
+    const empty = document.createElement('p');
+    empty.className = 'notebook-empty'; empty.hidden = count > 0;
+    empty.textContent = 'Toque em um versículo para destacar ou escrever uma nota.';
+    entries.append(empty);
     if (saved.favorites.length) {
         appendTitle(areaBody,'Capítulos guardados');
         for (const href of saved.favorites) {
@@ -304,12 +359,12 @@ async function linkedStudy() {
 navigation.addEventListener('click', event => {
     const target = event.target.closest('[data-area]')?.dataset.area;
     if (target === 'bible') { if (area.open) area.close(); if (!reader.open) resumeBible(); }
-    if (target === 'study') goStudy();
+    if (target === 'study') goStudy(true);
     if (target === 'journey') renderJourney();
     if (target === 'settings') settings();
 });
 j('reader-settings').addEventListener('click', settings);
-j('reader-search').addEventListener('click', () => goStudy(true));
+j('reader-search').addEventListener('click', () => { goStudy(true); j('global-query').focus(); });
 j('linked-study').addEventListener('click', linkedStudy);
 function markKey(book, chapter, verse) { return book.key + '/' + chapter + '/' + verse; }
 function applyVerseMark(row, book, chapter, verse) {
@@ -386,8 +441,8 @@ let recording, recordPending = false, recordingPreview;
 const cardBackgrounds = {
     biblia: ['#153729','#fff9ed','./assets/hero.webp'],
     luz: ['#291b10','#fff4d8','./assets/prayer.webp'],
-    verde: ['#173a30','#fff8e8',''],
-    marfim: ['#f6eee0','#24372e','']
+    verde: ['#173a30','#fff8e8','./assets/cartao-floresta.webp'],
+    marfim: ['#f6eee0','#24372e','./assets/cartao-marfim.webp']
 };
 async function copyPlain(value, status) {
     try {
@@ -440,7 +495,9 @@ async function prepareCard() {
     cardFile = undefined;
     const W = 1080;
     const H = j('card-format').value === 'story' ? 1920 : 1080;
-    const [background,ink,url] = cardBackgrounds[j('card-theme').value];
+    const theme = j('card-theme').value;
+    const [background,ink,url] = cardBackgrounds[theme];
+    for (const swatch of j('card-swatches').children) swatch.setAttribute('aria-pressed',String(swatch.dataset.theme === theme));
     let image;
     if (url) {
         const candidate = new Image();
@@ -448,6 +505,7 @@ async function prepareCard() {
         try { await candidate.decode(); image = candidate; } catch {}
     }
     if (version !== cardRevision || !cardDialog.open) return;
+    j('card-background-status').textContent = url && !image ? 'A imagem deste fundo não carregou. O cartão está usando a cor de reserva.' : '';
     cardCanvas.width = W; cardCanvas.height = H;
     const ctx = cardCanvas.getContext('2d');
     if (!ctx) { j('card-status').textContent = 'A prévia de imagem não está disponível neste navegador.'; return; }
@@ -474,7 +532,12 @@ async function prepareCard() {
         if (image) {
             const scale = Math.max(W/image.width,H/image.height);
             ctx.drawImage(image,(W-image.width*scale)/2,(H-image.height*scale)/2,image.width*scale,image.height*scale);
-            ctx.fillStyle = 'rgba(10,20,14,.73)';ctx.fillRect(0,0,W,H);
+            const wash = ctx.createLinearGradient(0,0,0,H);
+            const ivory = j('card-theme').value === 'marfim';
+            wash.addColorStop(0,ivory ? 'rgba(250,241,223,.18)' : 'rgba(7,20,13,.39)');
+            wash.addColorStop(.45,ivory ? 'rgba(252,243,226,.45)' : 'rgba(7,20,13,.58)');
+            wash.addColorStop(1,ivory ? 'rgba(249,239,216,.10)' : 'rgba(7,20,13,.23)');
+            ctx.fillStyle = wash; ctx.fillRect(0,0,W,H);
         }
         ctx.strokeStyle = '#a78a50';ctx.lineWidth = 3;ctx.strokeRect(40,40,W-80,H-80);
         ctx.textAlign = 'center';ctx.fillStyle = ink;
@@ -490,6 +553,22 @@ async function prepareCard() {
         j('card-next').disabled = cardIndex + 1 === cardPages.length;
     };
     cardPaint();
+}
+for (const option of j('card-theme').options) {
+    const swatch = document.createElement('button');
+    swatch.type = 'button';
+    swatch.textContent = option.textContent;
+    swatch.addEventListener('click', () => {
+        j('card-theme').value = option.value; cardIndex = 0; prepareCard();
+    });
+    const [color,,url] = cardBackgrounds[option.value];
+    const thumbnail = document.createElement('span');
+    thumbnail.style.backgroundColor = color;
+    if (url) thumbnail.style.backgroundImage = 'url("' + url + '")';
+    thumbnail.setAttribute('aria-hidden','true');
+    swatch.prepend(thumbnail);
+    swatch.dataset.theme = option.value;
+    j('card-swatches').append(swatch);
 }
 for (const id of ['card-theme','card-format']) j(id).addEventListener('change',() => {cardIndex=0;prepareCard();});
 j('card-prev').addEventListener('click',() => {if (cardIndex>0){cardIndex--;cardPaint?.();}});
@@ -586,4 +665,35 @@ cardDialog.addEventListener('close',() => {
     if (recordingPreview) URL.revokeObjectURL(recordingPreview);
     recordingPreview = undefined;
     cardRevision++; cardFile = undefined;
+});
+
+for (const shortcuts of document.querySelectorAll('.study-quick')) shortcuts.addEventListener('click', event => {
+    const target = event.target.closest('[data-study-destination]')?.dataset.studyDestination;
+    if (target === 'books') {
+        if (getComputedStyle(j('library-button')).display !== 'none') {
+            if (!j('library').classList.contains('open')) j('library-button').click();
+        } else j('book-search').focus();
+    }
+    if (target === 'trails') renderJourney();
+    if (target === 'prayers' && activeBook()) selectStudySection('oracoes');
+    if (target === 'summary' && activeBook()) {
+        const section = activeBook().sections.find(item => item.searchable);
+        if (section) selectStudySection(section.id);
+    }
+});
+document.querySelector('.study-topics').addEventListener('click', event => {
+    const button = event.target.closest('[data-study-query]');
+    if (!button) return;
+    j('global-query').value = button.dataset.studyQuery;
+    j('search-domain').value = button.dataset.topic === 'prayer' ? 'prayer' : 'all';
+    j('search-form').requestSubmit();
+});
+
+function selectStudySection(section) {
+    j('study').classList.remove('study-dashboard');
+    const anchor = '#' + activeBook().key + '/' + section;
+    if (location.hash === anchor) openRoute({focus:true}); else location.hash = anchor;
+}
+j('global-results').addEventListener('click', event => {
+    if (event.target.closest('a')) j('study').classList.remove('study-dashboard');
 });
