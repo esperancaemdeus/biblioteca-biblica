@@ -5,6 +5,13 @@ const audioHome = audioDock.parentNode;
 const speech = window.speechSynthesis;
 const audioStatus = readerEl('audio-status');
 const pauseButton = readerEl('audio-pause');
+const playTitle = readerEl('audio-title');
+const seek = readerEl('audio-seek');
+const progressBar = readerEl('audio-progress');
+const expand = readerEl('audio-expand');
+let currentVerse;
+let fontStep = 0;
+let panelOpen = false;
 const voiceInput = readerEl('audio-voice');
 const rateInput = readerEl('audio-rate');
 let narration;
@@ -23,6 +30,7 @@ let audioPreferences = {};
 try {
     lastRead = JSON.parse(localStorage.getItem('biblioteca-biblia-v1'));
     audioPreferences = JSON.parse(localStorage.getItem('biblioteca-audio-v1')) || {};
+    fontStep = Number(localStorage.getItem('biblioteca-letra-v3')) || 0;
 } catch {}
 if (Array.from(rateInput.options).some(option => option.value === audioPreferences.rate)) rateInput.value = audioPreferences.rate;
 
@@ -44,14 +52,27 @@ if (speech) {
     refreshVoices();
     speech.addEventListener('voiceschanged', refreshVoices);
 }
+function togglePanel(open) {
+    panelOpen = open;
+    readerEl('audio-panel').hidden = !open;
+    expand.setAttribute('aria-expanded', String(open));
+    expand.setAttribute('aria-label', open ? 'Recolher controles' : 'Expandir controles');
+    expand.textContent = open ? '⌄' : '⌃';
+}
+expand.addEventListener('click', () => togglePanel(!panelOpen));
+function playbackButton(playing) {
+    pauseButton.textContent = playing ? 'Ⅱ' : '▶';
+    pauseButton.setAttribute('aria-label', playing ? 'Pausar' : narration?.paused ? 'Continuar' : 'Reproduzir');
+    pauseButton.disabled = reader.open && !displayedVerses.length;
+}
 function stopAudio(hide = true) {
     speechTicket++;
-    narration?.onVerse?.(null);
     narration = undefined;
     speech?.cancel();
-    pauseButton.disabled = true;
-    pauseButton.textContent = 'Pausar';
-    audioDock.hidden = hide;
+    playbackButton(false);
+    audioDock.hidden = hide && !reader.open;
+    if (reader.open) updateVerseControls();
+    else if (hide) togglePanel(false);
 }
 function splitSpeech(text) {
     const words = text.replace(/\s+/g, ' ').trim().split(' ');
@@ -69,6 +90,7 @@ function splitSpeech(text) {
 }
 function startAudio(title, entries, onVerse) {
     stopAudio(false);
+    playTitle.textContent = title;
     if (!speech || typeof SpeechSynthesisUtterance === 'undefined') {
         audioStatus.textContent = 'Este navegador não disponibiliza narração. Tente Chrome, Edge ou Safari com uma voz em português.';
         return;
@@ -82,7 +104,7 @@ function startAudio(title, entries, onVerse) {
         return;
     }
     narration = {title, chunks, position: 0, paused: false, onVerse};
-    pauseButton.disabled = false;
+    playbackButton(true);
     playChunk();
 }
 function playChunk() {
@@ -91,7 +113,7 @@ function playChunk() {
     if (!current) {
         const title = narration.title;
         stopAudio(false);
-        audioStatus.textContent = 'Narração concluída · ' + title;
+        if (!reader.open) audioStatus.textContent = 'Narração concluída · ' + title;
         return;
     }
     const ticket = ++speechTicket;
@@ -103,7 +125,7 @@ function playChunk() {
     if (voice) utterance.voice = voice;
     utterance.lang = voice?.lang || 'pt-BR';
     utterance.rate = Number(rateInput.value) || 1;
-    audioStatus.textContent = 'Ouvindo ' + title + (current.verse ? ' · versículo ' + current.verse : '');
+    if (!current.verse) audioStatus.textContent = 'Em reprodução';
     onVerse?.(current.verse);
     utterance.onend = () => {
         if (ticket !== speechTicket || !narration) return;
@@ -120,16 +142,16 @@ function playChunk() {
     speech.speak(utterance);
 }
 pauseButton.addEventListener('click', () => {
-    if (!narration) return;
+    if (!narration) { if (reader.open && currentVerse) speakFrom(currentVerse); return; }
     if (narration.paused) {
         narration.paused = false;
-        pauseButton.textContent = 'Pausar';
+        playbackButton(true);
         playChunk();
     } else {
         narration.paused = true;
         speechTicket++;
         speech.cancel();
-        pauseButton.textContent = 'Continuar';
+        playbackButton(false);
         audioStatus.textContent = 'Pausado · ' + narration.title;
     }
 });
@@ -188,10 +210,16 @@ function wireBible(books, directory, getCurrent, showStudy) {
     });
 }
 function setReaderControls(disabled) {
-    for (const id of ['bible-speak', 'bible-copy', 'bible-study', 'bible-back', 'bible-next', 'bible-verse']) readerEl(id).disabled = disabled;
+    for (const id of ['audio-pause', 'bible-copy', 'bible-study', 'bible-back', 'bible-next', 'audio-seek', 'audio-prev', 'audio-next']) readerEl(id).disabled = disabled;
 }
 function scrollVerse(number) {
-    verseRows.get(number)?.scrollIntoView({block: 'nearest'});
+    const row = verseRows.get(number);
+    if (!row) return;
+    const page = readerEl('reader-page');
+    const bounds = page.getBoundingClientRect();
+    const verse = row.getBoundingClientRect();
+    if (verse.top < bounds.top + 12) page.scrollTop += verse.top - bounds.top - 12;
+    else if (verse.bottom > bounds.bottom - 12) page.scrollTop += Math.max(verse.top - bounds.top - 12, 0);
 }
 function rememberVerse(number) {
     if (!displayedBook) return;
@@ -202,7 +230,8 @@ function highlightVerse(number, follow = false) {
     for (const row of verseRows.values()) row.classList.remove('verse-selected');
     if (number !== null && verseRows.has(number)) {
         verseRows.get(number).classList.add('verse-selected');
-        readerEl('bible-verse').value = String(number);
+        currentVerse = number;
+        updateVerseControls();
         rememberVerse(number);
         if (follow) scrollVerse(number);
     }
@@ -211,6 +240,8 @@ async function openBible(book, chapter = 1, verse = 1) {
     if (!book) return;
     stopAudio();
     const ticket = ++readerTicket;
+    displayedVerses = [];
+    currentVerse = undefined;
     const target = Math.max(1, Math.min(book.chapters, Number(chapter) || 1));
     const chapterSelect = readerEl('bible-chapter');
     const title = book.label + ' ' + target;
@@ -218,6 +249,9 @@ async function openBible(book, chapter = 1, verse = 1) {
     chapterSelect.replaceChildren(...Array.from({length: book.chapters}, (_, i) => new Option(String(i + 1), String(i + 1))));
     chapterSelect.value = String(target);
     readerEl('bible-heading').textContent = title;
+    readerEl('reader-testament').textContent = book.testament === 'old' ? 'Antigo Testamento' : 'Novo Testamento';
+    playTitle.textContent = title;
+    audioStatus.textContent = 'Carregando…';
     const status = readerEl('bible-status');
     const text = readerEl('bible-verses');
     status.textContent = 'Carregando o capítulo…';
@@ -228,6 +262,10 @@ async function openBible(book, chapter = 1, verse = 1) {
         readerEl('reader-audio').append(audioDock);
         reader.showModal();
     }
+    audioDock.hidden = false;
+    readerEl('audio-verses').hidden = false;
+    progressBar.hidden = false;
+    readerEl('reader-page').scrollTop = 0;
     try {
         const bible = await fetchBible();
         if (ticket !== readerTicket || !reader.open) return;
@@ -236,15 +274,19 @@ async function openBible(book, chapter = 1, verse = 1) {
         displayedVerses = verses;
         displayedBook = book;
         displayedChapter = target;
-        const verseInput = readerEl('bible-verse');
-        verseInput.replaceChildren(...verses.map(([number]) => new Option(String(number), String(number))));
         const body = document.createDocumentFragment();
         for (const [number, value] of verses) {
             const row = document.createElement('p');
             const label = document.createElement('span');
             label.className = 'verse-number';
             label.textContent = number;
-            row.append(label, document.createTextNode(value));
+            const play = document.createElement('button');
+            play.type = 'button';
+            play.className = 'verse-reading';
+            play.setAttribute('aria-label', 'Ouvir a partir do versículo ' + number + ': ' + value);
+            play.append(label, document.createTextNode(value));
+            play.addEventListener('click', () => speakFrom(number));
+            row.append(play);
             verseRows.set(number, row);
             body.append(row);
         }
@@ -253,7 +295,8 @@ async function openBible(book, chapter = 1, verse = 1) {
         setReaderControls(false);
         readerEl('bible-back').disabled = target === 1;
         readerEl('bible-next').disabled = target === book.chapters;
-        highlightVerse(verseRows.has(Number(verse)) ? Number(verse) : verses[0][0], true);
+        const chosen = verseRows.has(Number(verse)) ? Number(verse) : verses[0][0];
+        highlightVerse(chosen, chosen !== verses[0][0]);
     } catch {
         if (ticket === readerTicket && reader.open) status.textContent = 'Não foi possível carregar a Bíblia. Abra online uma vez e tente novamente.';
     }
@@ -262,19 +305,49 @@ readerEl('bible-book').addEventListener('change', event => openBible(bookDirecto
 readerEl('bible-chapter').addEventListener('change', event => openBible(bookDirectory.get(readerEl('bible-book').value), Number(event.target.value)));
 readerEl('bible-back').addEventListener('click', () => openBible(displayedBook, displayedChapter - 1));
 readerEl('bible-next').addEventListener('click', () => openBible(displayedBook, displayedChapter + 1));
-readerEl('bible-verse').addEventListener('change', event => highlightVerse(Number(event.target.value), true));
-readerEl('bible-speak').addEventListener('click', () => {
-    const from = Number(readerEl('bible-verse').value);
+function speakFrom(number) {
+    if (!displayedVerses.length || !verseRows.has(number)) return;
+    highlightVerse(number);
     startAudio(displayedBook.label + ' ' + displayedChapter,
-        displayedVerses.filter(([verse]) => verse >= from).map(([verse,text]) => ({verse,text})),
-        verse => highlightVerse(verse, true));
+        displayedVerses.filter(([verse]) => verse >= number).map(([verse,text]) => ({verse,text})),
+        verse => { if (verse) highlightVerse(verse, verse !== currentVerse); });
+}
+function updateVerseControls() {
+    const index = displayedVerses.findIndex(([number]) => number === currentVerse);
+    if (index < 0) return;
+    seek.max = displayedVerses.length;
+    seek.value = index + 1;
+    seek.setAttribute('aria-valuetext', 'Versículo ' + currentVerse);
+    progressBar.max = displayedVerses.length;
+    progressBar.value = index + 1;
+    audioStatus.textContent = 'Versículo ' + currentVerse + ' de ' + displayedVerses.at(-1)[0];
+    readerEl('audio-prev').disabled = index === 0;
+    readerEl('audio-next').disabled = index === displayedVerses.length - 1;
+}
+function seekVerse(index) {
+    const number = displayedVerses[index]?.[0];
+    if (!number) return;
+    if (narration && !narration.paused) speakFrom(number);
+    else { stopAudio(false); highlightVerse(number, true); }
+}
+readerEl('audio-prev').addEventListener('click', () => seekVerse(Number(seek.value) - 2));
+readerEl('audio-next').addEventListener('click', () => seekVerse(Number(seek.value)));
+seek.addEventListener('change', () => seekVerse(Number(seek.value) - 1));
+const sizes = ['1.14rem', '1.32rem', '1.53rem'];
+if (!sizes[fontStep]) fontStep = 0;
+function reflectFont() { reader.style.setProperty('--bible-text-size', sizes[fontStep]); }
+reflectFont();
+readerEl('reader-type').addEventListener('click', () => {
+    fontStep = (fontStep + 1) % sizes.length;
+    reflectFont();
+    try { localStorage.setItem('biblioteca-letra-v3', String(fontStep)); } catch {}
 });
 readerEl('bible-study').addEventListener('click', () => {
     reader.close();
     changeStudy(displayedBook, displayedChapter);
 });
 readerEl('bible-copy').addEventListener('click', async () => {
-    const verse = Number(readerEl('bible-verse').value);
+    const verse = currentVerse;
     const value = displayedVerses.find(([number]) => number === verse)?.[1];
     if (!value) return;
     const reference = displayedBook.label + ' ' + displayedChapter + ':' + verse + ' · BLIVRE';
@@ -293,6 +366,8 @@ readerEl('bible-copy').addEventListener('click', async () => {
 reader.addEventListener('close', () => {
     readerTicket++;
     stopAudio();
+    readerEl('audio-verses').hidden = true;
+    progressBar.hidden = true;
     audioHome.insertBefore(audioDock, reader);
     if (location.hash.split('/')[1] === 'biblia' && displayedBook) history.replaceState(null, '', '#' + displayedBook.key);
 });
