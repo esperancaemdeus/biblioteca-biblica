@@ -655,13 +655,14 @@ function generateAudio() {
     resetGeneratedAudio();
     stopAudio(false);
     j('card-audio').disabled = true;
-    status.textContent = 'Preparando narração em português…';
-    const request = {text:cardContent.content, rate:rateInput.value};
+    status.textContent = exportVoice.value === 'leve' ? 'Preparando a voz leve…' :
+        'Preparando a voz brasileira. No primeiro uso, o download pode levar alguns minutos.';
+    const request = {text:cardContent.content, rate:rateInput.value, mode:exportVoice.value};
     try { voiceWorker ??= new Worker('./assets/voz-worker.js'); }
     catch { resetGeneratedAudio(); status.textContent = 'Não foi possível iniciar a narração.'; return; }
     const job = {};
     voiceJob = job;
-    function finish(error, bytes) {
+    function finish(error, bytes, voice) {
         if (job !== voiceJob) return;
         clearTimeout(job.timeout);
         voiceJob = undefined;
@@ -677,15 +678,28 @@ function generateAudio() {
         player.controls = true;
         player.preload = 'metadata';
         player.src = narrationPreview;
-        status.replaceChildren('Áudio narrado pronto. ',player,action('Compartilhar áudio',() => shareFile(file)),
+        status.replaceChildren('Áudio pronto · ' + voice + '. ',player,action('Compartilhar áudio',() => shareFile(file)),
             action('Baixar áudio',() => downloadFile(file)));
         player.play().catch(() => {});
     }
-    job.timeout = setTimeout(() => finish('O preparo demorou demais. Tente novamente com internet.'),60000);
-    voiceWorker.onmessage = ({data}) => finish(data.error,data.bytes);
+    function watch() {
+        clearTimeout(job.timeout);
+        job.timeout = setTimeout(() => finish('O preparo demorou demais. Tente novamente ou escolha Voz leve.'),120000);
+    }
+    watch();
+    voiceWorker.onmessage = ({data}) => {
+        if (data.progress) { if (voiceJob === job) {status.textContent = data.progress; watch();} }
+        else finish(data.error,data.bytes,data.voice);
+    };
     voiceWorker.onerror = () => finish('Não foi possível carregar a voz exportável. Confira a conexão.');
     voiceWorker.postMessage(request);
 }
+const exportVoice = document.createElement('select');
+exportVoice.replaceChildren(new Option('Voz brasileira natural','natural'),new Option('Voz leve · tom mais baixo','leve'));
+const exportVoiceLabel = document.createElement('label');
+exportVoiceLabel.textContent = 'Voz do áudio salvo ';
+exportVoiceLabel.append(exportVoice);
+j('card-audio').before(exportVoiceLabel);
 j('card-audio').addEventListener('click',generateAudio);
 j('audio-export').disabled = true;
 j('audio-export').addEventListener('click',() => {

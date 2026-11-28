@@ -41,13 +41,24 @@ self.addEventListener('message', async ({data}) => {
         self.postMessage({error:'Selecione um trecho de até 24.000 caracteres.'});
         return;
     }
+    if (data.mode !== 'leve') {
+        try {
+            const {synthesize} = await import('./voz-natural.mjs');
+            const bytes = await synthesize(data.text, Number(data.rate), progress => self.postMessage({progress}));
+            self.postMessage({bytes,voice:'Voz brasileira natural'},[bytes]);
+            return;
+        } catch {
+            self.postMessage({error:'A voz natural não carregou. Confira a conexão ou escolha Voz leve.'});
+            return;
+        }
+    }
     try {
         engine ??= loadEngine().catch(error => { engine = undefined; throw error; });
         const library = await engine;
-        const speed = Math.min(245, Math.max(110, Math.round(175 * (Number(data.rate) || 1))));
-        const bytes = library.speak(data.text, {rawdata:true,speed});
+        const speed = Math.min(245, Math.max(110, Math.round(156 * (Number(data.rate) || 1))));
+        const bytes = library.speak(data.text, {rawdata:true,speed,pitch:36,wordgap:2});
         if (!(bytes instanceof ArrayBuffer) || bytes.byteLength <= 44) throw Error('Áudio vazio');
-        self.postMessage({bytes}, [bytes]);
+        self.postMessage({bytes,voice:'Voz leve · tom mais baixo'}, [bytes]);
     } catch {
         self.postMessage({error:'Não foi possível gerar a narração. Confira a conexão e tente novamente.'});
     }
