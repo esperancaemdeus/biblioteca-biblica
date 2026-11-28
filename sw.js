@@ -1,10 +1,10 @@
-const version = '1';
+const version = '2';
 const scope = new URL(self.registration.scope);
 const prefix = 'biblioteca-biblica:' + scope.pathname + ':';
 const cacheName = prefix + version;
 const absolute = path => new URL(path, scope).href;
 const shell = ['./', './index.html', './catalogo.json', './manifest.webmanifest',
-    './assets/app.css', './assets/app.js', './assets/hero.webp', './assets/prayer.webp',
+    './assets/app.css', './assets/app.js', './assets/leitura.js', './biblia.json', './assets/hero.webp', './assets/prayer.webp',
     './assets/icon-192.png', './assets/icon-512.png'];
 self.addEventListener('install', event => {
     event.waitUntil((async () => {
@@ -30,7 +30,7 @@ self.addEventListener('fetch', event => {
     const url = new URL(request.url);
     if (request.method !== 'GET' || url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return;
     const relative = url.pathname.slice(scope.pathname.length);
-    const inApp = /^(?:index\.html|catalogo\.json|manifest\.webmanifest|assets\/[^/]+|livros\/[a-z0-9]+\.json)?$/.test(relative);
+    const inApp = /^(?:index\.html|biblia\.json|catalogo\.json|manifest\.webmanifest|assets\/[^/]+|livros\/[a-z0-9]+\.json)?$/.test(relative);
     if (!inApp) return;
     event.respondWith((async () => {
         const cache = await caches.open(cacheName);

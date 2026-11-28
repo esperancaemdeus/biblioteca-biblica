@@ -44,3 +44,26 @@ Documentação oficial do GitHub: [Configurar a fonte de publicação](https://d
 | `livros/` | Um JSON por estudo |
 | `manifest.webmanifest` | Nome, ícone e modo de abertura do aplicativo |
 | `sw.js` | Prepara e atualiza o cache offline |
+
+## Atualização Bíblia completa e narração • versão 2
+
+### Para quem já publicou a versão anterior
+
+Abra o repositório no GitHub e vá à aba **Code**. Extraia o pacote e abra a pasta `enviar-ao-github`. Use **Add file → Upload files** e arraste **os itens de dentro dessa pasta** para a área de envio. Assim, `index.html`, `biblia.json` e `sw.js` ficam na raiz. Confira também os caminhos `assets/app.js`, `assets/app.css` e `assets/leitura.js`. Clique em **Commit changes** na branch `main`. Os arquivos de mesmo nome serão atualizados. A pasta `livros`, as imagens, o manifesto e o restante do site já publicado continuam no repositório.
+
+Acompanhe o deploy pela aba **Actions**. Quando terminar, abra seu site online e aguarde o download da nova edição offline. Se já usa o aplicativo instalado, feche as abas e o aplicativo e abra novamente para permitir a troca do cache. Use o endereço que já compartilhou.
+
+A prévia que acompanha o pacote pode ser aberta com duplo clique. Ela usa a mesma interface e dados da edição atualizada. Deixe o HTML da prévia fora do repositório, pois ele é uma cópia autônoma para testar a atualização.
+
+### Usar a Bíblia e a narração
+
+- No topo do estudo, toque em **Abrir Bíblia**. Selecione livro, capítulo e versículo. Dentro dos cartões de capítulo, **Ler Bíblia** abre o texto correspondente. O leitor oferece botão para copiar o versículo com a referência e outro para voltar ao estudo.
+- Use **Ouvir capítulo** no leitor para começar a partir do versículo escolhido. O versículo em leitura é destacado. Nos estudos, há botões **Ouvir resumo**, **Ouvir oração** e **Ouvir seção**.
+- Durante a narração, escolha a voz e a velocidade e use **Pausar**, **Continuar** ou **Parar**. A alteração de voz ou velocidade passa a valer no trecho seguinte. Ao continuar após uma pausa, o app recomeça o trecho em que parou.
+- A voz em português é fornecida pelo navegador e pelo aparelho. Alguns aparelhos usam voz online. Para narrar sem internet, teste antes uma voz local instalada. A leitura dos textos offline funciona após o cache da versão 2 ficar pronto.
+- A posição no leitor e as preferências de voz são guardadas neste navegador. A atualização mantém as chaves já usadas pelos favoritos, anotações e progresso do site.
+- Teste sugerido após publicar: abra **Mateus 6**, escolha o versículo **9**, toque em **Ouvir capítulo** e confira o destaque. Em seguida, volte ao estudo e ouça uma oração.
+
+### Fonte do texto bíblico
+
+Bíblia Livre (BLIVRE), edição Textus Receptus 2018.2.0, de fevereiro de 2018. © Diego Santos, Mario Sérgio e Marco Teles. Licença [Creative Commons Atribuição 3.0 Brasil](https://creativecommons.org/licenses/by/3.0/br/). O arquivo de origem em formato verso por linha veio da [publicação dos autores](https://github.com/blivre/BibliaLivre/releases/tag/2018.2.0). O texto foi convertido para JSON, preservando a numeração e a redação do arquivo de origem. A Bíblia do leitor e o material de estudo têm apresentações distintas.

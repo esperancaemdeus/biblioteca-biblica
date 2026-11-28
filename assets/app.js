@@ -134,6 +134,7 @@ function renderBook(book) {
         const chapterCards = section.querySelectorAll('.psalm-card');
         for (const card of chapterCards) wireChapterCard(book, chapterSection.id, card);
     }
+    enhanceAudio(book, sections);
     const index = books.indexOf(book);
     const adjacent = byId('book-step');
     adjacent.replaceChildren();
@@ -202,6 +203,7 @@ async function openRoute(options = {}) {
         byId('load-status').textContent = '';
     }
     if (location.hash && key !== book.key) history.replaceState(null, '', route(book.key));
+    if (sectionId === 'biblia') { openBible(book, Number(chapterId) || 1); return; }
     const section = sections.find(item => item.id === sectionId);
     const chapter = section && /^\d+$/.test(chapterId || '') && byId('capitulo-' + chapterId);
     if (chapter?.hidden) {
@@ -337,7 +339,9 @@ function wireChapterCard(book, section, card) {
         save();
     });
     note.append(summary, input);
-    tools.append(read, star, note);
+    tools.append(action('Ler Bíblia', () => openBible(book, Number(number))),
+        audioButton('Ouvir resumo', book.label + ' ' + number + ' · Resumo', () => [paragraph.textContent]),
+        read, star, note);
     main.append(tools);
 }
 function refreshPersonal() {
@@ -518,6 +522,11 @@ if ('serviceWorker' in navigator && isSecureContext) {
         for (const book of books) bookByKey.set(book.key, book);
         renderLibrary();
         buildPaths();
+        wireBible(books, bookByKey, () => selected, (book, chapter) => {
+            const href = route(book.key, book.sections.find(section => section.searchable).id, chapter);
+            if (href !== location.hash) history.pushState(null, '', href);
+            openRoute({focus: true});
+        });
         refreshPersonal();
         await openRoute({instant: true});
     } catch {
