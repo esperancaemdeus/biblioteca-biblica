@@ -88,7 +88,10 @@ function splitSpeech(text) {
     if (chunk) result.push(chunk);
     return result;
 }
+let exportableNarration;
 function startAudio(title, entries, onVerse) {
+    exportableNarration = {title, text: entries.map(item => typeof item === 'string' ? item : item.text).join('\n')};
+    readerEl('audio-export').disabled = !exportableNarration.text.trim();
     stopAudio(false);
     playTitle.textContent = title;
     if (!speech || typeof SpeechSynthesisUtterance === 'undefined') {

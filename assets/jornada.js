@@ -67,7 +67,6 @@ function goStudy(search = false) {
     if (reader.open) reader.close();
     setArea('study');
     if (search) {
-        j('study').classList.add('study-dashboard');
         j('global-search').open = true;
         scrollTo({top:0,behavior:'instant'});
     }
@@ -146,8 +145,19 @@ function settings() {
     preference(sound, 'Velocidade', Array.from(rateInput.options, o => [o.value,o.textContent]), rateInput.value, value => {
         rateInput.value = value; saveAudioPreferences();
     });
+    preference(sound, 'Temporizador', Array.from(j('audio-timer').options,o=>[o.value,o.textContent]), j('audio-timer').value, value => {
+        j('audio-timer').value = value;
+        j('audio-timer').dispatchEvent(new Event('change'));
+    });
     updateVoiceStatus();
     audio.append(voiceStatus);
+    const exportAudio = areaCard('Áudio compartilhável');
+    const tip = document.createElement('p');
+    tip.textContent = 'Gere um WAV em português para escutar, baixar ou enviar. O texto é processado neste aparelho.';
+    exportAudio.append(tip, action('Testar áudio narrado', () => {
+        openShare('Teste de narração','Bem-vindo à Biblioteca Bíblica. Você pode ouvir e compartilhar este áudio.');
+        j('card-audio').click();
+    }));
     const storage = areaCard('Dados e backup');
     const status = document.createElement('p');
     status.textContent = j('offline-status').textContent || 'Preparação offline ainda não confirmada neste navegador.';
@@ -218,6 +228,10 @@ function renderJourney() {
     appendTitle(resume, book ? 'Continuar leitura' : 'Começar leitura','span');
     appendTitle(resume, book ? book.label + ' ' + place.chapter + ' · Versículo ' + place.verse : 'Abra a Bíblia no seu ritmo','strong');
     areaBody.append(resume);
+    const quick = group(areaBody);
+    quick.classList.add('journey-quick');
+    quick.append(action('Ler a Bíblia', () => { area.close(); if (!reader.open) resumeBible(); }),
+        action('Buscar estudos', () => { goStudy(true); j('global-query').focus(); }));
     const planCard = areaCard('Leitura de 7 dias');
     const controls = group(planCard);
     preference(controls,'Plano', Object.entries(plans).map(([key,[label]]) => [key,label]), journey.plan || 'oracao', value => {
@@ -437,7 +451,7 @@ j('audio-timer').addEventListener('change', event => {
 const cardDialog = j('share-card');
 const cardCanvas = j('card-canvas');
 let cardContent, cardPages = [], cardIndex = 0, cardRevision = 0;
-let recording, recordPending = false, recordingPreview;
+let voiceWorker, voiceJob, narrationPreview;
 const cardBackgrounds = {
     biblia: ['#153729','#fff9ed','./assets/hero.webp'],
     luz: ['#291b10','#fff4d8','./assets/prayer.webp'],
@@ -460,7 +474,7 @@ function openShare(title, content) {
     cardContent = {title, content};
     cardIndex = 0;
     j('card-status').textContent = '';
-    j('card-audio').textContent = 'Gravar áudio';
+    resetGeneratedAudio();
     if (!cardDialog.open) cardDialog.showModal();
     prepareCard();
 }
@@ -615,55 +629,72 @@ j('card-text').addEventListener('click',async () => {
     }
     await copyPlain(value,j('card-status'));
 });
-j('card-audio').addEventListener('click',async () => {
-    if (recordPending) return;
-    if (recording?.state === 'recording') { recording.stop(); return; }
+function resetGeneratedAudio() {
+    if (voiceJob) {
+        clearTimeout(voiceJob.timeout);
+        voiceJob = undefined;
+        voiceWorker?.terminate();
+        voiceWorker = undefined;
+    }
+    if (narrationPreview) URL.revokeObjectURL(narrationPreview);
+    narrationPreview = undefined;
+    j('card-audio').textContent = 'Gerar áudio narrado';
+    j('card-audio').disabled = false;
+}
+function generateAudio() {
+    if (!cardContent || voiceJob) return;
     const status = j('card-status');
-    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
-        status.textContent = 'Gravação de voz indisponível neste navegador.';
+    if (!('Worker' in window) || !isSecureContext) {
+        status.textContent = 'Abra a Biblioteca pelo endereço publicado para gerar o áudio.';
         return;
     }
-    recordPending = true;
-    let stream;
-    try {
-        stream = await navigator.mediaDevices.getUserMedia({audio:true});
-        if (!cardDialog.open) { stream.getTracks().forEach(track => track.stop()); return; }
-        const recorder = new MediaRecorder(stream);
-        const chunks = [];
-        recording = recorder;
-        recorder.addEventListener('dataavailable',event => { if (event.data.size) chunks.push(event.data); });
-        recorder.addEventListener('stop',() => {
-            stream.getTracks().forEach(track => track.stop());
-            if (recording === recorder) recording = undefined;
-            j('card-audio').textContent = 'Gravar áudio';
-            if (!cardDialog.open || !chunks.length) return;
-            const type = recorder.mimeType || chunks[0].type || 'audio/webm';
-            const extension = type.includes('mp4') ? 'm4a' : type.includes('ogg') ? 'ogg' : 'webm';
-            const file = new File(chunks,'biblioteca-biblica.'+extension,{type});
-            if (recordingPreview) URL.revokeObjectURL(recordingPreview);
-            recordingPreview = URL.createObjectURL(file);
-            const player = document.createElement('audio');
-            player.controls = true;
-            player.src = recordingPreview;
-            status.replaceChildren('Gravação pronta. ',player,action('Compartilhar áudio',() => shareFile(file)),
-                action('Baixar áudio',() => downloadFile(file)));
-        });
-        recorder.addEventListener('error',() => {
-            stream.getTracks().forEach(track => track.stop());
-            status.textContent = 'A gravação foi interrompida.';
-        });
-        recorder.start();
-        j('card-audio').textContent = 'Finalizar gravação';
-        status.textContent = 'Gravando sua voz. Leia o texto e toque em Finalizar gravação.';
-    } catch {
-        stream?.getTracks().forEach(track => track.stop());
-        status.textContent = 'Não foi possível acessar o microfone. Confira a permissão do navegador.';
-    } finally { recordPending = false; }
+    if (cardContent.content.length > 24000) {
+        status.textContent = 'O texto é longo demais para um único áudio. Escolha uma oração, um capítulo ou um resumo.';
+        return;
+    }
+    resetGeneratedAudio();
+    stopAudio(false);
+    j('card-audio').disabled = true;
+    status.textContent = 'Preparando narração em português…';
+    const request = {text:cardContent.content, rate:rateInput.value};
+    try { voiceWorker ??= new Worker('./assets/voz-worker.js'); }
+    catch { resetGeneratedAudio(); status.textContent = 'Não foi possível iniciar a narração.'; return; }
+    const job = {};
+    voiceJob = job;
+    function finish(error, bytes) {
+        if (job !== voiceJob) return;
+        clearTimeout(job.timeout);
+        voiceJob = undefined;
+        j('card-audio').disabled = false;
+        if (error) {
+            if (voiceWorker) { voiceWorker.terminate(); voiceWorker = undefined; }
+            status.textContent = error;
+            return;
+        }
+        const file = new File([bytes],'biblioteca-biblica.wav',{type:'audio/wav'});
+        narrationPreview = URL.createObjectURL(file);
+        const player = document.createElement('audio');
+        player.controls = true;
+        player.preload = 'metadata';
+        player.src = narrationPreview;
+        status.replaceChildren('Áudio narrado pronto. ',player,action('Compartilhar áudio',() => shareFile(file)),
+            action('Baixar áudio',() => downloadFile(file)));
+        player.play().catch(() => {});
+    }
+    job.timeout = setTimeout(() => finish('O preparo demorou demais. Tente novamente com internet.'),60000);
+    voiceWorker.onmessage = ({data}) => finish(data.error,data.bytes);
+    voiceWorker.onerror = () => finish('Não foi possível carregar a voz exportável. Confira a conexão.');
+    voiceWorker.postMessage(request);
+}
+j('card-audio').addEventListener('click',generateAudio);
+j('audio-export').disabled = true;
+j('audio-export').addEventListener('click',() => {
+    if (!exportableNarration?.text.trim()) return;
+    openShare(exportableNarration.title,exportableNarration.text);
+    generateAudio();
 });
 cardDialog.addEventListener('close',() => {
-    if (recording?.state === 'recording') recording.stop();
-    if (recordingPreview) URL.revokeObjectURL(recordingPreview);
-    recordingPreview = undefined;
+    resetGeneratedAudio();
     cardRevision++; cardFile = undefined;
 });
 
@@ -690,10 +721,7 @@ document.querySelector('.study-topics').addEventListener('click', event => {
 });
 
 function selectStudySection(section) {
-    j('study').classList.remove('study-dashboard');
     const anchor = '#' + activeBook().key + '/' + section;
     if (location.hash === anchor) openRoute({focus:true}); else location.hash = anchor;
 }
-j('global-results').addEventListener('click', event => {
-    if (event.target.closest('a')) j('study').classList.remove('study-dashboard');
-});
+
