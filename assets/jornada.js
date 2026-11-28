@@ -696,8 +696,12 @@ j('card-audio').addEventListener('click',() => generateAudio());
 j('audio-preview').addEventListener('click',() => generateAudio(true));
 j('audio-export').disabled = true;
 j('audio-export').addEventListener('click',() => {
-    if (!exportableNarration?.text.trim()) return;
-    openShare(exportableNarration.title,exportableNarration.text);
+    const selection = reader.open && displayedBook && currentVerse ? {
+        title: displayedBook.label + ' ' + displayedChapter,
+        text: displayedVerses.filter(([number])=>number>=currentVerse).map(([,text])=>text).join('\n')
+    } : exportableNarration;
+    if (!selection?.text.trim()) return;
+    openShare(selection.title,selection.text);
     setShareTab('audio');
     generateAudio();
 });

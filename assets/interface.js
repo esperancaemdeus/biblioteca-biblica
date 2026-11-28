@@ -15,6 +15,7 @@
         const entry = enhanced.get(select);
         entry.text.textContent = select.selectedOptions[0]?.label || 'Selecionar';
         entry.button.setAttribute('aria-label',entry.label + ': ' + entry.text.textContent);
+        entry.button.title = entry.button.getAttribute('aria-label');
         entry.button.disabled = select.disabled || !select.options.length;
         if (active === select && picker.open) display();
     }

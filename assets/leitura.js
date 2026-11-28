@@ -55,14 +55,26 @@ if (speech) {
 function togglePanel(open) {
     panelOpen = open;
     readerEl('audio-panel').hidden = !open;
+    expand.hidden = open;
     expand.setAttribute('aria-expanded', String(open));
-    expand.setAttribute('aria-label', open ? 'Recolher controles' : 'Expandir controles');
-    expand.textContent = open ? '⌄' : '⌃';
+    audioDock.toggleAttribute('data-expanded',open);
 }
-expand.addEventListener('click', () => togglePanel(!panelOpen));
+expand.addEventListener('click', event => {
+    if (event.detail && expand.dataset.dragged) return;
+    togglePanel(true);
+    pauseButton.focus({preventScroll:true});
+});
+readerEl('audio-collapse').addEventListener('click', () => {
+    togglePanel(false);
+    expand.focus({preventScroll:true});
+});
 function playbackButton(playing) {
     pauseButton.textContent = playing ? 'Ⅱ' : '▶';
+    pauseButton.dataset.audioIcon = playing ? 'pause' : 'play';
     pauseButton.setAttribute('aria-label', playing ? 'Pausar' : narration?.paused ? 'Continuar' : 'Reproduzir');
+    pauseButton.title = pauseButton.getAttribute('aria-label');
+    audioDock.toggleAttribute('data-playing',playing);
+    readerEl('audio-stop').hidden = !narration;
     pauseButton.disabled = reader.open && !displayedVerses.length;
 }
 function stopAudio(hide = true) {
@@ -253,6 +265,10 @@ async function openBible(book, chapter = 1, verse = 1) {
     const ticket = ++readerTicket;
     displayedVerses = [];
     currentVerse = undefined;
+    exportableNarration = undefined;
+    readerEl('audio-export').disabled = true;
+    readerEl('audio-counter').textContent = '';
+    audioDock.style.setProperty('--audio-progress','0%');
     const target = Math.max(1, Math.min(book.chapters, Number(chapter) || 1));
     const chapterSelect = readerEl('bible-chapter');
     const title = book.label + ' ' + target;
@@ -332,6 +348,11 @@ function updateVerseControls() {
     seek.setAttribute('aria-valuetext', 'Versículo ' + currentVerse);
     progressBar.max = displayedVerses.length;
     progressBar.value = index + 1;
+    const fraction = displayedVerses.length === 1 ? 100 : index*100/(displayedVerses.length-1);
+    audioDock.style.setProperty('--audio-progress',fraction+'%');
+    seek.style.setProperty('--fill',fraction+'%');
+    readerEl('audio-counter').textContent = currentVerse + ' / ' + displayedVerses.at(-1)[0];
+    readerEl('audio-export').disabled = false;
     audioStatus.textContent = 'Versículo ' + currentVerse + ' de ' + displayedVerses.at(-1)[0];
     readerEl('audio-prev').disabled = index === 0;
     readerEl('audio-next').disabled = index === displayedVerses.length - 1;
@@ -380,6 +401,8 @@ reader.addEventListener('close', () => {
     stopAudio();
     readerEl('audio-verses').hidden = true;
     progressBar.hidden = true;
+    audioDock.style.setProperty('--audio-progress','0%');
+    togglePanel(false);
     audioHome.insertBefore(audioDock, reader);
     if (location.hash.split('/')[1] === 'biblia' && displayedBook) history.replaceState(null, '', '#' + displayedBook.key);
 });
