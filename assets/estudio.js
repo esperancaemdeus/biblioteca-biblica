@@ -108,8 +108,22 @@ function studyContextActions(parent, book, chapter) {
     if (chapter > 1) controls.append(action('← Capítulo anterior',() => jumpChapter(chapter-1)));
     if (chapter < book.chapters) controls.append(action('Próximo capítulo →',() => jumpChapter(chapter+1)));
 }
+function editorialCollapsible(section,description) {
+    const heading = section.querySelector('h3');
+    const details = document.createElement('details');
+    const summary = document.createElement('summary');
+    const title = document.createElement('strong'); title.textContent = heading.textContent;
+    const caption = document.createElement('span'); caption.textContent = description;
+    summary.append(title,caption);
+    heading.remove();
+    const body = document.createElement('div'); body.className='editorial-detail';
+    while (section.firstChild) body.append(section.firstChild);
+    details.append(summary,body);
+    section.append(details);
+}
 function enrichChapterStudy(book,chapter,verse) {
     const reflection = areaCard('Perguntas para refletir');
+    reflection.dataset.editorialIcon = 'reflexao';
     const readings = questionsByPassage[book.key+'/'+chapter] || [
         'Que ideia, acontecimento ou imagem organiza este capítulo?',
         'Que versículo ajuda você a sustentar sua interpretação?',
@@ -118,12 +132,15 @@ function enrichChapterStudy(book,chapter,verse) {
     const list = document.createElement('ol');
     for (const prompt of readings) {const li=document.createElement('li');li.textContent=prompt;list.append(li);}
     reflection.append(list);
+    editorialCollapsible(reflection,'Observe o texto e pense em uma aplicação.');
     const notes = areaCard('Minha anotação');
+    notes.dataset.editorialIcon = 'nota';
     const number = verse || displayedVerses[0]?.[0] || 1;
     const record = journey.marks[markKey(book,chapter,number)] || {note:'',highlight:false,tags:[]};
     if (record.note) {const p=document.createElement('p');p.textContent=record.note;notes.append(p);}
     notes.append(action('Anotar sobre o versículo ' + number, () => openVerseNote(book,chapter,number,record,linkedStudy)),
         action('Comparar com outra passagem',() => openReadingTable({key:book.key,chapter,start:number,end:number})));
+    editorialCollapsible(notes,'Registre suas reflexões e aplicações.');
 }
 function addWeeklyCard(parent, plan) {
     const box = document.createElement('section');
@@ -176,6 +193,7 @@ async function resolveComparison(text) {
 }
 function openReadingTable(leftSeed, rightSeed, savedNote = '') {
     openArea('Mesa de leitura'); area.dataset.view='reading-table';
+    restoreNavigation();
     const first=leftSeed || {key:'salmos',chapter:23,start:1,end:4};
     const second=rightSeed || {key:'joao',chapter:10,start:11,end:16};
     const form=document.createElement('form');form.className='comparison-form';
@@ -189,6 +207,10 @@ function openReadingTable(leftSeed, rightSeed, savedNote = '') {
     const cards=document.createElement('div');cards.className='comparison-grid';
     const notes=document.createElement('textarea');notes.rows=3;notes.maxLength=2000;notes.value=savedNote;
     const noteLabel=document.createElement('label');noteLabel.className='studio-field';noteLabel.append('Nota da comparação',notes);
+    const passageControls=document.createElement('details'); passageControls.className='comparison-chooser';
+    const changeReferences=document.createElement('summary'); changeReferences.textContent='Alterar referências';
+    passageControls.append(changeReferences,form);
+    const theme = document.createElement('p'); theme.className = 'comparison-theme';
     let pair;
     const savePair=action('Guardar comparação',()=>{
         if (!pair) return;
@@ -231,15 +253,20 @@ function openReadingTable(leftSeed, rightSeed, savedNote = '') {
                 card.append(excerpt,action('Abrir na Bíblia',()=>goToBible(ref.key,ref.chapter,ref.start)));
                 cards.append(card);
             }
+            const labels = refs.map(reference => reference.key + '/' + reference.chapter);
+            theme.textContent = labels.includes('salmos/23') && labels.includes('joao/10') ? 'Tema · cuidado' : '';
+            theme.hidden = !theme.textContent;
             pair=refs;savePair.disabled=false;status.textContent='';
         }catch(error){if(ticket===request)status.textContent=error.message||'Não foi possível abrir a passagem.';}
     }
     form.addEventListener('submit',compare);
-    areaBody.append(form,status,cards,noteLabel,savePair,stored);
+    theme.hidden = true;
+    areaBody.append(theme,passageControls,status,cards,noteLabel,savePair,stored);
     showSaved();compare();
 }
 
 function setShareTab(active) {
+    studioEl('share-title').textContent = active === 'audio' ? 'Estúdio de áudio' : 'Compartilhar leitura';
     for (const button of document.querySelectorAll('[data-share-tab]')) button.setAttribute('aria-pressed',String(button.dataset.shareTab===active));
     for (const panel of document.querySelectorAll('[data-share-panel]')) panel.hidden = panel.dataset.sharePanel!==active;
 }
@@ -266,11 +293,50 @@ function renderStudioAudio(player,buffer,file) {
         for(let cursor=start;cursor<end;cursor+=Math.max(1,Math.floor((end-start)/220)))peak=Math.max(peak,Math.abs(pcm.getInt16(44+cursor*2,true))/32768);
         const bar=document.createElement('span');bar.style.setProperty('--amplitude',String(Math.max(.08,peak)));wave.append(bar);
     }
+    const transport = document.createElement('div');
+    transport.className = 'studio-transport';
+    const slider = document.createElement('input');
+    slider.type = 'range'; slider.min='0'; slider.max='0'; slider.step='.01'; slider.value='0';
+    slider.setAttribute('aria-label','Posição do áudio');
+    const times = document.createElement('div');
+    times.className = 'studio-times';
+    const elapsed = document.createElement('span'), total = document.createElement('span');
+    times.append(elapsed,total);
+    const buttons = document.createElement('div'); buttons.className = 'studio-playback';
+    function timeLabel(value) {
+        const seconds=Number.isFinite(value)?Math.floor(value):0;
+        return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+    }
+    const toggle = action('▶', () => {
+        if (player.paused) player.play().catch(()=>{studioEl('card-status').textContent='Toque novamente para reproduzir o áudio.';});
+        else player.pause();
+    });
+    toggle.className = 'studio-play';
+    const behind = action('↶ 10 s',()=>jump(-10)), ahead = action('10 s ↷',()=>jump(10));
+    behind.setAttribute('aria-label','Voltar 10 segundos');
+    ahead.setAttribute('aria-label','Avançar 10 segundos');
+    function jump(delta) {
+        if (Number.isFinite(player.duration)) player.currentTime=Math.max(0,Math.min(player.duration,player.currentTime+delta));
+    }
+    slider.addEventListener('input',()=>{if(Number.isFinite(player.duration))player.currentTime=Number(slider.value);});
+    buttons.append(behind,toggle,ahead);
+    transport.append(slider,times,buttons);
     function update(){
-        const fraction=Number.isFinite(player.duration)&&player.duration>0?player.currentTime/player.duration:0;
+        const available=Number.isFinite(player.duration)&&player.duration>0;
+        const fraction=available?player.currentTime/player.duration:0;
+        slider.disabled=!available;
+        slider.max=available?String(player.duration):'0';
+        slider.value=String(player.currentTime);
+        slider.style.setProperty('--fill',fraction*100+'%');
+        elapsed.textContent=timeLabel(player.currentTime);
+        total.textContent=timeLabel(player.duration);
+        toggle.textContent=player.paused?'▶':'Ⅱ';
+        toggle.setAttribute('aria-label',player.paused?'Reproduzir áudio':'Pausar áudio');
         [...wave.children].forEach((bar,i)=>bar.classList.toggle('heard',i/44<fraction));
     }
-    player.addEventListener('timeupdate',update);
-    output.append(wave,player);
+    for(const event of ['timeupdate','loadedmetadata','durationchange','pause','play','ended'])player.addEventListener(event,update);
+    player.hidden=true;
+    output.append(wave,transport,player);
+    update();
     if(file) group(output).append(action('Baixar áudio',()=>downloadFile(file)),action('Compartilhar áudio',()=>shareFile(file)));
 }

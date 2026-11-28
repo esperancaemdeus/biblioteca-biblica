@@ -48,7 +48,15 @@ function setArea(name) {
 }
 setArea('study');
 function restoreNavigation() {
-    if (area.open && ['journey','settings'].includes(area.dataset.view)) return;
+    if (cardDialog.open) {
+        if (navigation.parentNode !== cardDialog) cardDialog.append(navigation);
+        return;
+    }
+    if (area.open && ['journey','settings','chapter-study','reading-table','notebook'].includes(area.dataset.view)) {
+        if (navigation.parentNode !== area) area.append(navigation);
+        setArea(area.dataset.view === 'notebook' ? 'journey' : ['journey','settings'].includes(area.dataset.view) ? area.dataset.view : 'study');
+        return;
+    }
     if (reader.open) reader.querySelector('.reader-shell').append(navigation);
     else navHome.insertBefore(navigation, area);
     setArea(reader.open ? 'bible' : 'study');
@@ -77,6 +85,7 @@ function openArea(title) {
     j('area-title').textContent = title;
     areaBody.replaceChildren();
     if (!area.open) area.showModal();
+    restoreNavigation();
 }
 function appendTitle(parent, title, tag = 'h3') {
     const h = document.createElement(tag);
@@ -272,7 +281,12 @@ function renderJourney() {
         list.append(item);
     }
     details.append(list);
-    renderNotebook(areaCard('Caderno por tema'));
+    const notebook = areaCard('Caderno por tema');
+    notebook.append(action('Abrir caderno',() => {
+        openArea('Caderno por tema');area.dataset.view='notebook';restoreNavigation();
+        renderNotebook(areaBody);
+    }));
+    renderNotebook(notebook);
     areaBody.append(action('Mesa de leitura', () => openReadingTable()));
     if (saved.favorites.length) {
         appendTitle(areaBody,'Capítulos guardados');
@@ -289,7 +303,9 @@ async function linkedStudy() {
     const book = displayedBook, chapter = displayedChapter, verse = currentVerse;
     openArea('Estudo do capítulo');
     area.dataset.view = 'chapter-study';
+    restoreNavigation();
     appendTitle(areaBody, book.label + ' ' + chapter);
+    areaBody.lastElementChild.className = 'editorial-reference';
     const container = areaBody;
     const notice = document.createElement('p');
     notice.textContent = 'Carregando estudo…'; container.append(notice);
@@ -304,8 +320,10 @@ async function linkedStudy() {
     const passages = doc.querySelector('#passagens');
     if (card) {
         const context = areaCard('Leia no contexto');
+        context.dataset.editorialIcon = 'livro';
         const p = document.createElement('p'); p.textContent = card.querySelector('p')?.textContent; context.append(p);
         studyContextActions(context, book, chapter);
+        editorialCollapsible(context,'Veja o contexto e navegue entre os capítulos.');
     }
     const chapterReference = normalize(book.label) + ' ' + chapter + ':';
     const matchingPassages = Array.from(passages?.querySelectorAll('.passage-ref') || [])
@@ -335,7 +353,9 @@ async function linkedStudy() {
     }
     enrichChapterStudy(book,chapter,verse);
     const controls = group(container);
-    controls.append(action('Voltar ao versículo', () => { area.close(); highlightVerse(verse,true); }));
+    const backToVerse = action('Voltar à leitura', () => { area.close(); highlightVerse(verse,true); });
+    backToVerse.className = 'studio-primary editorial-return';
+    controls.append(backToVerse);
     for (const [section,label] of [[passages,'Passagens do livro'],[prayer,'Orações do livro']]) {
         if (section) controls.append(action(label, () => {
             goStudy(); location.hash = '#' + book.key + '/' + section.id;
@@ -344,6 +364,7 @@ async function linkedStudy() {
 }
 navigation.addEventListener('click', event => {
     const target = event.target.closest('[data-area]')?.dataset.area;
+    if (target && cardDialog.open) cardDialog.close();
     if (target === 'bible') { if (area.open) area.close(); if (!reader.open) resumeBible(); }
     if (target === 'study') goStudy(true);
     if (target === 'journey') renderJourney();
@@ -442,6 +463,7 @@ function openShare(title, content) {
     j('card-status').textContent = '';
     resetGeneratedAudio();
     if (!cardDialog.open) cardDialog.showModal();
+    restoreNavigation();
     j('share-reference').textContent = title;
     j('share-text-preview').value = content + '\n\n— ' + title;
     setShareTab('card');
@@ -651,7 +673,7 @@ function generateAudio(preview = false) {
         const file = new File([bytes],'biblioteca-biblica.wav',{type:'audio/wav'});
         narrationPreview = URL.createObjectURL(file);
         const player = document.createElement('audio');
-        player.controls = true;
+        player.controls = false;
         player.preload = 'metadata';
         player.src = narrationPreview;
         status.textContent = preview ? 'Prévia pronta.' : 'Áudio pronto · ' + voice + '.';
@@ -682,6 +704,7 @@ j('audio-export').addEventListener('click',() => {
 cardDialog.addEventListener('close',() => {
     resetGeneratedAudio();
     cardRevision++; cardFile = undefined;
+    restoreNavigation();
 });
 
 for (const shortcuts of document.querySelectorAll('.study-quick')) shortcuts.addEventListener('click', event => {
