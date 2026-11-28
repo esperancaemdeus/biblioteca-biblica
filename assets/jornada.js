@@ -169,13 +169,8 @@ function settings() {
         setShareTab('audio');
         j('audio-preview').click();
     }));
+    window.bibliotecaUpdates?.mount(areaCard('Atualizações'), areaCard('Leitura offline'));
     const storage = areaCard('Dados e backup');
-    const status = document.createElement('p');
-    status.textContent = j('offline-status').textContent || 'Preparação offline ainda não confirmada neste navegador.';
-    const watch = new MutationObserver(() => { status.textContent = j('offline-status').textContent; });
-    watch.observe(j('offline-status'), {childList:true});
-    area.addEventListener('close', () => watch.disconnect(), {once:true});
-    storage.append(status);
     group(storage).append(action('Exportar backup', () => j('export').click()), action('Importar backup', () => {
         area.close();
         goStudy();

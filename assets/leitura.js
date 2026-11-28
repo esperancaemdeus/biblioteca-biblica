@@ -325,6 +325,7 @@ async function openBible(book, chapter = 1, verse = 1) {
         readerEl('bible-next').disabled = target === book.chapters;
         const chosen = verseRows.has(Number(verse)) ? Number(verse) : verses[0][0];
         highlightVerse(chosen, chosen !== verses[0][0]);
+        window.bibliotecaUpdates?.readerOpened(lastRead, book.label);
     } catch {
         if (ticket === readerTicket && reader.open) status.textContent = 'Não foi possível carregar a Bíblia. Abra online uma vez e tente novamente.';
     }

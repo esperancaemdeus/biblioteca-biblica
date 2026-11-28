@@ -517,23 +517,6 @@ install.addEventListener('click', async () => {
     byId('install-help').showModal();
 });
 installState();
-if ('serviceWorker' in navigator && isSecureContext) {
-    const status = byId('offline-status');
-    navigator.serviceWorker.register('./sw.js').then(registration => {
-        function confirmOffline() { status.textContent = 'Biblioteca disponível offline neste navegador.'; }
-        if (registration.active) confirmOffline();
-        const pending = registration.installing || registration.waiting;
-        if (pending) pending.addEventListener('statechange', () => {
-            if (pending.state === 'activated') confirmOffline();
-            if (pending.state === 'redundant' && !registration.active) {
-                status.textContent = 'A preparação offline falhou. Reabra online para tentar novamente.';
-            }
-        });
-        navigator.serviceWorker.ready.then(confirmOffline);
-    }).catch(() => {
-        status.textContent = 'O modo offline não pôde ser preparado neste navegador.';
-    });
-}
 (async () => {
     try {
         books = await getJson('./catalogo.json');
