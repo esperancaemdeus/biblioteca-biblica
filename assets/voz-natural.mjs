@@ -138,7 +138,7 @@ function wav(frames, sampleRate) {
     return buffer;
 }
 
-export async function synthesize(text, rate, progress) {
+export async function synthesize(text, rate, progress, pause = 1) {
     engine ??= loadVoice(progress).catch(error => { engine = undefined; throw error; });
     const {ort,config,session,phonemizer,phonemes} = await engine;
     const frames = [];
@@ -160,7 +160,7 @@ export async function synthesize(text, rate, progress) {
             frames.push(softenFrame(output.data,sampleRate), new Float32Array(Math.round(sampleRate*.16)));
         }
         frames.pop();
-        frames.push(new Float32Array(Math.round(sampleRate*piece.pause)));
+        frames.push(new Float32Array(Math.round(sampleRate*piece.pause*Math.max(.65,Math.min(1.6,pause || 1)))));
     }
     return wav(frames,sampleRate);
 }

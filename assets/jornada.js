@@ -1,6 +1,6 @@
 const j = id => document.getElementById(id);
 const journeyKey = 'biblioteca-jornada-v4';
-let journey = {marks: {}, days: {}, theme: 'sepia', spacing: 'normal'};
+let journey = {marks: {}, days: {}, comparisons: [], theme: 'sepia', spacing: 'normal'};
 try { mergeJourneyBackup(JSON.parse(localStorage.getItem(journeyKey))); } catch {}
 function persistJourney() { try { localStorage.setItem(journeyKey, JSON.stringify(journey)); } catch {} }
 function readJourneyBackup() { return {...journey, lastRead, fontStep, voice:voiceInput.value, rate:rateInput.value}; }
@@ -8,12 +8,13 @@ function mergeJourneyBackup(input) {
     if (!input || typeof input !== 'object') return;
     for (const [key, value] of Object.entries(input.marks || {})) {
         if (/^[a-z0-9]+\/\d+\/\d+$/.test(key) && value && typeof value === 'object' && !Object.hasOwn(journey.marks, key)) {
-            journey.marks[key] = {highlight: value.highlight === true, note: typeof value.note === 'string' ? value.note.slice(0, 12000) : ''};
+            journey.marks[key] = {highlight: value.highlight === true, note: typeof value.note === 'string' ? value.note.slice(0, 12000) : '', tags: cleanTags(value.tags)};
         }
     }
     for (const [key, value] of Object.entries(input.days || {})) {
         if (/^[a-z]+-[1-7]$/.test(key) && value === true) journey.days[key] = true;
     }
+    mergeComparisons(input.comparisons);
     if (['light','sepia','dark'].includes(input.theme)) journey.theme = input.theme;
     if (['normal','amplo'].includes(input.spacing)) journey.spacing = input.spacing;
     if (['oracao','perdao','perseveranca'].includes(input.plan)) journey.plan = input.plan;
@@ -156,7 +157,8 @@ function settings() {
     tip.textContent = 'Gere um WAV em português para escutar, baixar ou enviar. O texto é processado neste aparelho.';
     exportAudio.append(tip, action('Testar áudio narrado', () => {
         openShare('Teste de narração','Bem-vindo à Biblioteca Bíblica. Você pode ouvir e compartilhar este áudio.');
-        j('card-audio').click();
+        setShareTab('audio');
+        j('audio-preview').click();
     }));
     const storage = areaCard('Dados e backup');
     const status = document.createElement('p');
@@ -238,6 +240,7 @@ function renderJourney() {
         journey.plan = value; persistJourney(); renderJourney();
     });
     const plan = journey.plan || 'oracao';
+    addWeeklyCard(planCard, plan);
     const days = plans[plan][1];
     const done = days.filter((_, i) => journey.days[plan + '-' + (i+1)]).length;
     const summary = document.createElement('p');
@@ -269,43 +272,8 @@ function renderJourney() {
         list.append(item);
     }
     details.append(list);
-    const notebook = areaCard('Meus versículos');
-    const tabs = group(notebook);
-    tabs.className = 'notebook-tabs';
-    const entries = document.createElement('div');
-    notebook.append(entries);
-    const filters = [['all','Todos'],['highlight','Destaques'],['note','Anotações']];
-    for (const [key,label] of filters) {
-        const tab = action(label, () => {
-            for (const button of tabs.children) button.setAttribute('aria-pressed',String(button === tab));
-            for (const item of entries.querySelectorAll('.v4-note')) item.hidden = key !== 'all' && item.dataset[key] !== 'true';
-            const empty = entries.querySelector('.notebook-empty');
-            empty.hidden = Array.from(entries.querySelectorAll('.v4-note')).some(item => !item.hidden);
-        });
-        tab.setAttribute('aria-pressed',String(key === 'all'));
-        tabs.append(tab);
-    }
-    let count = 0;
-    for (const [reference,data] of Object.entries(journey.marks)) {
-        if (!data.note && !data.highlight) continue;
-        const [key,chapter,verse] = reference.split('/');
-        const book = bookByKey.get(key);
-        if (!book) continue;
-        count++;
-        const item = document.createElement('div');
-        item.className = 'v4-note';
-        item.dataset.highlight = String(data.highlight);
-        item.dataset.note = String(!!data.note);
-        item.append(action((data.highlight ? '★ ' : '') + book.label + ' ' + chapter + ':' + verse, () => goToBible(key,+chapter,+verse)));
-        if (data.note) {
-            const note = document.createElement('p'); note.textContent = data.note; item.append(note);
-        }
-        entries.append(item);
-    }
-    const empty = document.createElement('p');
-    empty.className = 'notebook-empty'; empty.hidden = count > 0;
-    empty.textContent = 'Toque em um versículo para destacar ou escrever uma nota.';
-    entries.append(empty);
+    renderNotebook(areaCard('Caderno por tema'));
+    areaBody.append(action('Mesa de leitura', () => openReadingTable()));
     if (saved.favorites.length) {
         appendTitle(areaBody,'Capítulos guardados');
         for (const href of saved.favorites) {
@@ -319,7 +287,9 @@ function renderJourney() {
 async function linkedStudy() {
     if (!displayedBook || !displayedVerses.length) return;
     const book = displayedBook, chapter = displayedChapter, verse = currentVerse;
-    openArea('Estudo · ' + book.label + ' ' + chapter);
+    openArea('Estudo do capítulo');
+    area.dataset.view = 'chapter-study';
+    appendTitle(areaBody, book.label + ' ' + chapter);
     const container = areaBody;
     const notice = document.createElement('p');
     notice.textContent = 'Carregando estudo…'; container.append(notice);
@@ -333,8 +303,9 @@ async function linkedStudy() {
     const prayer = doc.querySelector('#oracoes');
     const passages = doc.querySelector('#passagens');
     if (card) {
-        appendTitle(container,'Resumo do capítulo');
-        const p = document.createElement('p'); p.textContent = card.querySelector('p')?.textContent; container.append(p);
+        const context = areaCard('Leia no contexto');
+        const p = document.createElement('p'); p.textContent = card.querySelector('p')?.textContent; context.append(p);
+        studyContextActions(context, book, chapter);
     }
     const chapterReference = normalize(book.label) + ' ' + chapter + ':';
     const matchingPassages = Array.from(passages?.querySelectorAll('.passage-ref') || [])
@@ -362,6 +333,7 @@ async function linkedStudy() {
             }));
         }
     }
+    enrichChapterStudy(book,chapter,verse);
     const controls = group(container);
     controls.append(action('Voltar ao versículo', () => { area.close(); highlightVerse(verse,true); }));
     for (const [section,label] of [[passages,'Passagens do livro'],[prayer,'Orações do livro']]) {
@@ -400,13 +372,7 @@ function showVerseActions(row, number, value) {
         highlight.textContent = record.highlight ? 'Remover destaque' : 'Destacar';
     });
     controls.append(action('Ouvir', () => speakFrom(number)), highlight, action('Anotar', () => {
-        openArea('Anotação · ' + title);
-        const field = document.createElement('textarea'); field.setAttribute('aria-label','Sua anotação');
-        field.maxLength = 12000; field.rows = 7; field.value = record.note;
-        areaBody.append(field, action('Salvar anotação', () => {
-            record.note = field.value.trim(); journey.marks[key] = record; persistJourney(); area.close();
-        }));
-        field.focus();
+        openVerseNote(book,chapter,number,record);
     }), action('Copiar', async () => { await copyPlain(value + ' — ' + title, j('bible-status')); }),
     action('Compartilhar', () => openShare(title,value)));
 }
@@ -476,6 +442,9 @@ function openShare(title, content) {
     j('card-status').textContent = '';
     resetGeneratedAudio();
     if (!cardDialog.open) cardDialog.showModal();
+    j('share-reference').textContent = title;
+    j('share-text-preview').value = content + '\n\n— ' + title;
+    setShareTab('card');
     prepareCard();
 }
 function wrapCardText(text, maxWidth, measure) {
@@ -531,7 +500,8 @@ async function prepareCard() {
     let size;
     let lines;
     let capacity;
-    for (size of [58,52,46,40,35]) {
+    const fonts = {normal:[58,52,46,40,35],grande:[68,62,56],compacta:[46,40,35]};
+    for (size of fonts[j('card-font').value]) {
         ctx.font = size + 'px Georgia';
         lines = wrapCardText(cardContent.content,W-192,measure);
         capacity = Math.max(1, Math.floor((H-headingHeight-120)/(size*1.38)));
@@ -558,7 +528,10 @@ async function prepareCard() {
         ctx.font = '700 30px system-ui';ctx.fillText('BIBLIOTECA BÍBLICA',W/2,128);
         ctx.font = '700 37px Georgia';titles.forEach((title,i) => ctx.fillText(title,W/2,192+i*48));
         ctx.font = size + 'px Georgia';
-        cardPages[cardIndex].forEach((line,i) => ctx.fillText(line,W/2,headingHeight+i*size*1.38));
+        const linesOnPage = cardPages[cardIndex];
+        const spare = Math.max(0,H-120-headingHeight-(linesOnPage.length-1)*size*1.38);
+        const ratio = {top:0,middle:.45,bottom:.82}[j('card-position').value];
+        linesOnPage.forEach((line,i) => ctx.fillText(line,W/2,headingHeight+spare*ratio+i*size*1.38));
         if (cardPages.length>1) {
             ctx.font = '26px system-ui';ctx.fillText((cardIndex+1)+' / '+cardPages.length,W/2,H-76);
         }
@@ -584,7 +557,7 @@ for (const option of j('card-theme').options) {
     swatch.dataset.theme = option.value;
     j('card-swatches').append(swatch);
 }
-for (const id of ['card-theme','card-format']) j(id).addEventListener('change',() => {cardIndex=0;prepareCard();});
+for (const id of ['card-theme','card-format','card-font','card-position']) j(id).addEventListener('change',() => {cardIndex=0;prepareCard();});
 j('card-prev').addEventListener('click',() => {if (cardIndex>0){cardIndex--;cardPaint?.();}});
 j('card-next').addEventListener('click',() => {if (cardIndex+1<cardPages.length){cardIndex++;cardPaint?.();}});
 function downloadFile(file) {
@@ -638,10 +611,12 @@ function resetGeneratedAudio() {
     }
     if (narrationPreview) URL.revokeObjectURL(narrationPreview);
     narrationPreview = undefined;
-    j('card-audio').textContent = 'Gerar áudio narrado';
+    j('studio-output').replaceChildren();
+    j('card-audio').textContent = 'Gerar áudio completo';
+    j('audio-preview').disabled = false;
     j('card-audio').disabled = false;
 }
-function generateAudio() {
+function generateAudio(preview = false) {
     if (!cardContent || voiceJob) return;
     const status = j('card-status');
     if (!('Worker' in window) || !isSecureContext) {
@@ -655,8 +630,9 @@ function generateAudio() {
     resetGeneratedAudio();
     stopAudio(false);
     j('card-audio').disabled = true;
+    j('audio-preview').disabled = true;
     status.textContent = 'Preparando a narração brasileira. O primeiro download pode levar alguns minutos.';
-    const request = {text:cardContent.content, rate:rateInput.value};
+    const request = {text:preview ? audioExcerpt(cardContent.content) : cardContent.content, rate:j('studio-rate').value, pause:j('studio-pause').value};
     try { voiceWorker ??= new Worker('./assets/voz-worker.js'); }
     catch { resetGeneratedAudio(); status.textContent = 'Não foi possível iniciar a narração.'; return; }
     const job = {};
@@ -666,6 +642,7 @@ function generateAudio() {
         clearTimeout(job.timeout);
         voiceJob = undefined;
         j('card-audio').disabled = false;
+        j('audio-preview').disabled = false;
         if (error) {
             if (voiceWorker) { voiceWorker.terminate(); voiceWorker = undefined; }
             status.textContent = error;
@@ -677,8 +654,8 @@ function generateAudio() {
         player.controls = true;
         player.preload = 'metadata';
         player.src = narrationPreview;
-        status.replaceChildren('Áudio pronto · ' + voice + '. ',player,action('Compartilhar áudio',() => shareFile(file)),
-            action('Baixar áudio',() => downloadFile(file)));
+        status.textContent = preview ? 'Prévia pronta.' : 'Áudio pronto · ' + voice + '.';
+        renderStudioAudio(player, bytes, preview ? undefined : file);
         player.play().catch(() => {});
     }
     function watch() {
@@ -693,11 +670,13 @@ function generateAudio() {
     voiceWorker.onerror = () => finish('Não foi possível carregar a voz exportável. Confira a conexão.');
     voiceWorker.postMessage(request);
 }
-j('card-audio').addEventListener('click',generateAudio);
+j('card-audio').addEventListener('click',() => generateAudio());
+j('audio-preview').addEventListener('click',() => generateAudio(true));
 j('audio-export').disabled = true;
 j('audio-export').addEventListener('click',() => {
     if (!exportableNarration?.text.trim()) return;
     openShare(exportableNarration.title,exportableNarration.text);
+    setShareTab('audio');
     generateAudio();
 });
 cardDialog.addEventListener('close',() => {

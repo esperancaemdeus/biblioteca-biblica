@@ -8,7 +8,7 @@ self.addEventListener('message', async ({data}) => {
     busy = true;
     try {
         const {synthesize} = await import('./voz-natural.mjs');
-        const bytes = await synthesize(data.text, Number(data.rate), progress => self.postMessage({progress}));
+        const bytes = await synthesize(data.text, Number(data.rate), progress => self.postMessage({progress}), Number(data.pause));
         self.postMessage({bytes,voice:'Português do Brasil'},[bytes]);
     } catch {
         self.postMessage({error:'A narração não pôde ser preparada. Confira a conexão e tente novamente.'});
