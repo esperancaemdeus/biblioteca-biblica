@@ -655,9 +655,8 @@ function generateAudio() {
     resetGeneratedAudio();
     stopAudio(false);
     j('card-audio').disabled = true;
-    status.textContent = exportVoice.value === 'leve' ? 'Preparando a voz leve…' :
-        'Preparando a voz brasileira. No primeiro uso, o download pode levar alguns minutos.';
-    const request = {text:cardContent.content, rate:rateInput.value, mode:exportVoice.value};
+    status.textContent = 'Preparando a narração brasileira. O primeiro download pode levar alguns minutos.';
+    const request = {text:cardContent.content, rate:rateInput.value};
     try { voiceWorker ??= new Worker('./assets/voz-worker.js'); }
     catch { resetGeneratedAudio(); status.textContent = 'Não foi possível iniciar a narração.'; return; }
     const job = {};
@@ -684,7 +683,7 @@ function generateAudio() {
     }
     function watch() {
         clearTimeout(job.timeout);
-        job.timeout = setTimeout(() => finish('O preparo demorou demais. Tente novamente ou escolha Voz leve.'),120000);
+        job.timeout = setTimeout(() => finish('O preparo demorou demais. Confira a conexão e tente novamente.'),120000);
     }
     watch();
     voiceWorker.onmessage = ({data}) => {
@@ -694,12 +693,6 @@ function generateAudio() {
     voiceWorker.onerror = () => finish('Não foi possível carregar a voz exportável. Confira a conexão.');
     voiceWorker.postMessage(request);
 }
-const exportVoice = document.createElement('select');
-exportVoice.replaceChildren(new Option('Voz brasileira natural','natural'),new Option('Voz leve · tom mais baixo','leve'));
-const exportVoiceLabel = document.createElement('label');
-exportVoiceLabel.textContent = 'Voz do áudio salvo ';
-exportVoiceLabel.append(exportVoice);
-j('card-audio').before(exportVoiceLabel);
 j('card-audio').addEventListener('click',generateAudio);
 j('audio-export').disabled = true;
 j('audio-export').addEventListener('click',() => {

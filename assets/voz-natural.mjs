@@ -58,16 +58,58 @@ async function loadVoice(progress) {
 
 function chunks(text) {
     const result = [];
-    for (const part of text.trim().split(/(?<=[.!?;])\s+|\n+/u)) {
-        let line = '';
-        for (const word of part.split(/\s+/u)) {
+    // Preserve punctuation and the user's paragraph breaks without reading decorative symbols.
+    const cleaned = text.normalize('NFC').replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu,'')
+        .replace(/[“”«»]/gu,'"').replace(/…/gu,'...').replace(/[\t ]+/gu,' ');
+    for (const paragraph of cleaned.split(/\n+/u)) {
+        let segment = '';
+        for (const word of paragraph.trim().split(/\s+/u)) {
             if (!word) continue;
-            if (line.length + word.length > 275 && line) {result.push(line); line = '';}
-            line += (line ? ' ' : '') + word;
+            if (segment && segment.length + word.length > 300) {
+                result.push({text:segment, pause:/[.!?;:]$/.test(segment) ? .24 : .07});
+                segment = '';
+            }
+            segment += (segment ? ' ' : '') + word;
+            if (segment.length >= 145 && /[.!?;:]$/.test(segment)) {
+                result.push({text:segment,pause:.24});
+                segment = '';
+            }
         }
-        if (line) result.push(line);
+        if (segment) result.push({text:segment,pause:.34});
+        else if (result.length) result.at(-1).pause = .34;
     }
     return result;
+}
+
+function softenFrame(source, sampleRate) {
+    let peak = 0;
+    for (const value of source) if (Number.isFinite(value)) peak = Math.max(peak,Math.abs(value));
+    if (peak < .0001) return new Float32Array();
+    // Keep room around consonants. Fade only the boundaries, not the words.
+    let start = 0, end = source.length;
+    const threshold = Math.max(.0005, peak*.009);
+    while (start < end && Math.abs(source[start]) < threshold) start++;
+    while (end > start && Math.abs(source[end-1]) < threshold) end--;
+    const margin = Math.round(sampleRate*.045);
+    const frame = Float32Array.from(source.subarray(Math.max(0,start-margin),Math.min(source.length,end+margin)), value => Number.isFinite(value) ? value : 0);
+    const fade = Math.max(1,Math.min(Math.round(sampleRate*.012),Math.floor(frame.length/2)));
+    for (let i = 0; i < fade; i++) {
+        frame[i] *= i/fade;
+        frame[frame.length-1-i] *= i/fade;
+    }
+    return frame;
+}
+
+function narrationGain(frames) {
+    let peak = 0, square = 0, active = 0;
+    for (const frame of frames) for (const sample of frame) {
+        const magnitude = Math.abs(sample);
+        peak = Math.max(peak,magnitude);
+        if (magnitude >= .012) { square += sample*sample; active++; }
+    }
+    if (!active || !peak) throw Error('A voz não produziu áudio');
+    // One gain for the entire reading, with headroom and no hard clipping.
+    return Math.min(1.3,.89/peak,.18/Math.sqrt(square/active));
 }
 
 function wav(frames, sampleRate) {
@@ -87,9 +129,10 @@ function wav(frames, sampleRate) {
     data.setUint16(34,16,true);
     data.setUint32(36,0x64617461);
     data.setUint32(40,count*2,true);
+    const gain = narrationGain(frames);
     let position = 44;
     for (const frame of frames) for (const value of frame) {
-        data.setInt16(position, Math.max(-32768, Math.min(32767, Math.round(value*32767))),true);
+        data.setInt16(position, Math.max(-32768, Math.min(32767, Math.round(value*gain*32767))),true);
         position += 2;
     }
     return buffer;
@@ -101,11 +144,12 @@ export async function synthesize(text, rate, progress) {
     const frames = [];
     const pieces = chunks(text);
     const sampleRate = config.audio.sample_rate;
-    const scales = [config.inference.noise_scale,config.inference.length_scale/Math.max(.75,Math.min(1.3,rate || 1)),config.inference.noise_w];
+    const scales = [config.inference.noise_scale*.9,config.inference.length_scale*1.07/Math.max(.75,Math.min(1.3,rate || 1)),config.inference.noise_w*.9];
+    if (!pieces.length) throw Error('Texto sem conteúdo narrável');
     for (const [index,piece] of pieces.entries()) {
         progress('Narrando trecho ' + (index+1) + ' de ' + pieces.length + '…');
         phonemes.length = 0;
-        phonemizer.callMain(['-l',config.espeak.voice,'--input',JSON.stringify([{text:piece}]),'--espeak_data','/espeak-ng-data']);
+        phonemizer.callMain(['-l',config.espeak.voice,'--input',JSON.stringify([{text:piece.text}]),'--espeak_data','/espeak-ng-data']);
         if (!phonemes.length) throw Error('Texto sem fonemas');
         for (const ids of phonemes) {
             const input = new ort.Tensor('int64',BigInt64Array.from(ids,BigInt),[1,ids.length]);
@@ -113,8 +157,10 @@ export async function synthesize(text, rate, progress) {
             const inputs = {input,input_lengths,scales:new ort.Tensor('float32',Float32Array.from(scales),[3])};
             if (session.inputNames.includes('sid')) inputs.sid = new ort.Tensor('int64',BigInt64Array.of(0n),[1]);
             const {output} = await session.run(inputs);
-            frames.push(Float32Array.from(output.data), new Float32Array(Math.round(sampleRate*.12)));
+            frames.push(softenFrame(output.data,sampleRate), new Float32Array(Math.round(sampleRate*.16)));
         }
+        frames.pop();
+        frames.push(new Float32Array(Math.round(sampleRate*piece.pause)));
     }
     return wav(frames,sampleRate);
 }
