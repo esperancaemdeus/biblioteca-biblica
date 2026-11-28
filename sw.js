@@ -1,11 +1,11 @@
-const version = '4.8';
+const version = '4.9';
 const scope = new URL(self.registration.scope);
 const prefix = 'biblioteca-biblica:' + scope.pathname + ':';
 const cacheName = prefix + version;
 const absolute = path => new URL(path, scope).href;
 const prepared = absolute("./.biblioteca-pacote");
 const shell = ['./', './index.html', './catalogo.json', './manifest.webmanifest',
-    './assets/app.css', './assets/app.js', './assets/leitura.js', './assets/jornada.js', './assets/estudio.js', './assets/interface.js', './assets/player-flutuante.js', './assets/atualizacoes.js', './assets/voz-worker.js', './assets/voz-natural.mjs', './biblia.json', './assets/hero.webp', './assets/prayer.webp', './assets/cartao-floresta.webp', './assets/cartao-marfim.webp',
+    './assets/app.css', './assets/app.js', './assets/leitura.js', './assets/jornada.js', './assets/estudio.js', './assets/interface.js', './assets/player-flutuante.js', './assets/atualizacoes.js', './assets/ilustracoes.js', './assets/jardim-amendoeiras.webp', './assets/voz-worker.js', './assets/voz-natural.mjs', './biblia.json', './assets/hero.webp', './assets/prayer.webp', './assets/cartao-floresta.webp', './assets/cartao-marfim.webp',
     './assets/icon-192.png', './assets/icon-512.png'];
 self.addEventListener('install', event => {
     event.waitUntil((async () => {
@@ -14,7 +14,9 @@ self.addEventListener('install', event => {
         const response = await fetch(catalogUrl, {cache: 'reload'});
         if (!response.ok) throw new Error('Catálogo indisponível');
         const catalog = await response.json();
-        const paths = [...shell.filter(path => path !== './catalogo.json'), ...catalog.map(book => './livros/' + book.key + '.json')];
+        const paths = [...shell.filter(path => path !== './catalogo.json'), ...catalog.flatMap(book => [
+            './livros/' + book.key + '.json', './assets/ilustracoes/' + book.key + '.webp'
+        ])];
         await cache.addAll(paths.map(path => new Request(absolute(path), {cache: 'reload'})));
         await cache.put(catalogUrl, new Response(JSON.stringify(catalog), {headers: {'Content-Type': 'application/json'}}));
         const page = await cache.match(absolute('./index.html'));
@@ -49,7 +51,8 @@ self.addEventListener('fetch', event => {
     if (request.method !== 'GET' || url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return;
     const relative = url.pathname.slice(scope.pathname.length);
     const inApp = /^(?:index\.html|biblia\.json|catalogo\.json|manifest\.webmanifest|assets\/[^/]+|livros\/[a-z0-9]+\.json)?$/.test(relative);
-    if (!inApp) return;
+    const illustration = /^assets\/ilustracoes\/[a-z0-9]+\.webp$/.test(relative);
+    if (!inApp && !illustration) return;
     event.respondWith((async () => {
         const cache = await caches.open(cacheName);
         const cached = await cache.match(request, {ignoreSearch: true});

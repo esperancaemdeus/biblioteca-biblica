@@ -429,3 +429,133 @@ body>.update-notice{
  color:inherit;background:transparent;font:650 .83rem system-ui,sans-serif;
 }
 .update-confirm .update-primary{background:#edce87;color:#17382d}
+
+/* Edição ilustrada */
+.biblical-art{display:block;position:relative;container-type:size;overflow:hidden;background:#294537}
+.biblical-art>span{
+ position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+ width:max(100cqw,112.5cqh);height:max(100cqh,88.889cqw);
+ background-size:400% 100%;background-repeat:no-repeat;
+}
+#book-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#book-list h3{grid-column:1/-1;margin-block:10px 2px}
+#book-list .book-link{
+ display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+ overflow:hidden;gap:0;padding:0 0 7px;text-align:center;background:#15382b;color:#fff4dc;
+ border:1px solid #ad8d53;border-radius:10px;font:600 clamp(.78rem,2vw,1rem)/1.2 Georgia,serif;
+}
+#book-list .book-link[aria-current=true]{outline:2px solid #d5ab5d;outline-offset:-2px;color:#ffe7a9}
+#book-list .biblical-art{height:auto;aspect-ratio:9/8;width:100%;margin-bottom:7px;border-bottom:1px solid #ad8d53}
+#book-cover-art .biblical-art{height:100%;width:100%;animation:illustration-arrive .55s ease-out both}
+.illustrated-chapters{margin:14px 0;padding:10px 14px;border:1px solid #ae946967;border-radius:14px;background:var(--edition-card,var(--paper))}
+.illustrated-chapters summary{cursor:pointer;font:700 1.35rem Georgia,serif}
+#illustrated-chapter-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-top:10px}
+#illustrated-chapter-list a{display:grid;place-items:center;min-height:42px;border:1px solid #ad8d5370;border-radius:8px;color:inherit;text-decoration:none;font-weight:700}
+#illustrated-chapter-list a:hover{background:#a3854e27}
+.prayer-card>.biblical-art{aspect-ratio:2.05;min-height:128px;border-radius:11px;margin:0 0 12px;animation:illustration-arrive .42s ease-out both}
+#card-swatches [hidden]{display:none!important}
+#card-swatches .biblical-art{height:28px;min-height:28px;width:100%;display:block}
+#card-swatches .biblical-art>span{width:max(100cqw,112.5cqh);height:max(100cqh,88.889cqw);border:0;border-radius:0}
+#app-area .appearance-themes button[data-theme-choice=almond]{
+ flex-basis:100%;text-align:left;min-height:64px;padding:10px 65px 10px 12px;
+ color:#4d2035;background:#f2dcd7 url('./jardim-amendoeiras.webp') no-repeat right center/auto 115%;
+ border:1px solid #a35867;font:700 1.06rem Georgia,serif
+}
+#app-area .appearance-themes button[data-theme-choice=almond][aria-pressed=true]{outline:2px solid #a35867;outline-offset:2px}
+.illustrated-motion{display:flex;align-items:center;gap:9px;margin-top:10px;cursor:pointer}
+.illustrated-motion input{appearance:auto;width:19px;height:19px;accent-color:#975364}
+@keyframes illustration-arrive{from{opacity:.25;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){
+ #book-cover-art .biblical-art,.prayer-card>.biblical-art{animation:none}
+}
+[data-bible-reduced-motion] *,[data-bible-reduced-motion] *::before,[data-bible-reduced-motion] *::after{
+ animation:none!important;transition:none!important;scroll-behavior:auto!important
+}
+:root[data-bible-theme=almond]{
+ --edition-cream:#fbf2eb;--edition-card:#fff8f3;--paper:#fff8f3;--ink:#4d2035;
+ --nav-gold:#9b425a;background:#fbf2eb;color:#4d2035;
+}
+[data-bible-theme=almond] body{background:#fbf2eb;color:#4d2035}
+[data-bible-theme=almond] #bible-reader{--reader-paper:#fff8ef;--reader-ink:#4d2035}
+[data-bible-theme=almond] :is(.site-head,.reader-top,.area-head){
+ background:#eed5d2;color:#4d2035
+}
+[data-bible-theme=almond] :is(#app-area,#share-card,#app-picker) .area-head{background:#eed5d2;color:#4d2035}
+[data-bible-theme=almond] :is(#app-area,#share-card,#app-picker) .area-brand{color:#662f47}
+[data-bible-theme=almond] :is(.site-head,.reader-top) button{
+ background:#f7e4df;color:#4d2035;border-color:#9b5665
+}
+[data-bible-theme=almond] .site-head :is(.brand,.brand strong,.brand small){color:#4d2035}
+[data-bible-theme=almond] .reader-brand strong{color:#4d2035}
+[data-bible-theme=almond] .reader-brand{
+ background:#eed5d2 url('./jardim-amendoeiras.webp') no-repeat right 42px center/85px auto
+}
+[data-bible-theme=almond] .reader-paper{
+ background:#fff8ef url('./jardim-amendoeiras.webp') no-repeat right top/min(135px,30vw) auto
+}
+[data-bible-theme=almond] #bible-reader .verse-reading{color:#4d2035}
+[data-bible-theme=almond] #bible-reader :is(.verse-selected,.verse-reading:hover){background:#f0dcd9}
+[data-bible-theme=almond] :is(.reader-testament,.verse-number,.reader-ornament){color:#884659}
+[data-bible-theme=almond] :is(body,.reader-shell,#app-area,#share-card) #app-nav{
+ background:#f3deda;color:#4d2035;--icon-bg:#f3deda
+}
+[data-bible-theme=almond] :is(body,.reader-shell,#app-area,#share-card) #app-nav button[aria-current]{
+ color:#6d233d;background:#e9c4c8;border-radius:8px
+}
+[data-bible-theme=almond] :is(#app-area,.reader-fields) .picker-trigger{
+ background:#f5e2dc;color:#4d2035;border-color:#a25d6a
+}
+[data-bible-theme=almond] #book-list .book-link{background:#59283d;color:#fff5ec;border-color:#a96776}
+@media(max-width:660px){
+ #book-list{gap:10px}
+ #book-list .book-link{font-size:1.04rem}
+}
+@media print{#book-cover-art,.illustrated-chapters,.prayer-card>.biblical-art{display:none!important}}
+#inicio.cover{min-height:clamp(325px,48vw,535px)}
+#inicio.cover::after{background:linear-gradient(180deg,#10271e12 2%,#10271e19 26%,#10271ec9 63%,#10271efa 100%)}
+#inicio .cover-inner{width:100%;max-width:68ch}
+#inicio .cover-copy{max-width:62ch}
+#inicio .cover-actions #open-bible{background:#f0cb7a;color:#15382b;border-color:#f0cb7a;font-weight:750;order:-1}
+#inicio .cover-actions #begin{color:#fff4dc;background:#17382c;border-color:#e7c879}
+@media(max-width:660px){
+ #library.open{
+  inset:var(--head) 0 calc(60px + env(safe-area-inset-bottom));max-height:none;
+  border-radius:0;padding:14px;z-index:8;box-shadow:none
+ }
+ #library-heading{font:700 clamp(1.35rem,6vw,2rem)/1.1 Georgia,serif}
+ #book-list .biblical-art{aspect-ratio:9/8}
+ #inicio.cover{min-height:365px;padding:115px 18px 22px}
+}
+.illustrated-prayers{display:grid;gap:9px;margin:13px 0 19px}
+.illustrated-prayers a{
+ display:grid;align-items:end;min-height:112px;position:relative;isolation:isolate;
+ overflow:hidden;border:1px solid #b28c49;border-radius:11px;color:#fff4db;
+ background:#17382d;text-decoration:none
+}
+.illustrated-prayers a .biblical-art{position:absolute;inset:0;z-index:-2}
+.illustrated-prayers a::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#101b15ef,#101b1520 94%)}
+.illustrated-prayers a>span:last-child{padding:10px 11px;font:700 1.03rem/1.2 Georgia,serif}
+.illustrated-prayers a:focus-visible{outline:3px solid #ad6f1f;outline-offset:2px}
+@media(min-width:760px){.illustrated-prayers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print{.illustrated-prayers{display:none!important}}
+[data-bible-theme=almond] :is(.reader-brand,.reader-paper),
+#app-area .appearance-themes button[data-theme-choice=almond]{background-blend-mode:multiply}
+[data-bible-theme=almond] :is(.section-nav,.study-tools,.study-featured .study-quick){
+ background-color:#fbf2eb;color:#4d2035
+}
+[data-bible-theme=almond] :is(.reader-actions,.reader-shortcuts,#area-body) button:not([aria-pressed=true]):not(.studio-primary){
+ border-color:#b1868f;color:#4d2035
+}
+#book-list{grid-auto-rows:max-content}
+#book-list .book-link{min-height:0}
+#book-list .biblical-art{flex:none;height:auto;min-height:80px}
+[data-bible-theme=almond] .reader-paper{
+ position:relative;isolation:isolate;background:#fff8ef
+}
+[data-bible-theme=almond] .reader-paper::before{
+ content:"";position:absolute;inset:0 0 auto auto;width:clamp(70px,25vw,135px);height:106px;
+ background:url('./jardim-amendoeiras.webp') no-repeat right top/100% auto;
+ mask-image:linear-gradient(225deg,#000 12%,#0009 56%,transparent 86%);
+ z-index:-1;pointer-events:none
+}
+[data-bible-theme=almond] .reader-brand{background-size:60px auto}

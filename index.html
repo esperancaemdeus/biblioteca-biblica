@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta name="biblioteca-version" content="4.8">
+<meta name="biblioteca-version" content="4.9">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#193c32">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/icon-192.png"><link rel="icon" href="./assets/icon-192.png"><title>Biblioteca de Estudos Bíblicos</title>
 <link rel="stylesheet" href="./assets/app.css">
@@ -20,10 +20,13 @@
 <p class="feedback" id="library-status" role="status"></p><nav class="book-list" id="book-list" aria-label="Livros da Bíblia"></nav>
 </aside>
 <main class="workspace" id="study" tabindex="-1">
-<header class="cover" id="inicio"><img alt="" class="cover-photo" src="./assets/hero.webp"><div class="cover-inner">
+<header class="cover" id="inicio"><div id="book-cover-art" class="cover-photo" aria-hidden="true"></div><div class="cover-inner">
 <p class="overline" id="testament"></p><h1 id="book-title" tabindex="-1"></h1><p class="cover-copy" id="book-description"></p>
-<div class="cover-actions"><a class="primary" id="begin">Começar estudo ↓</a><a class="cover-secondary" id="prayers">Ir para as orações</a><button class="cover-secondary" type="button" id="open-bible">Abrir Bíblia</button><a class="cover-secondary" id="resume" hidden>Retomar leitura</a></div>
+<div class="cover-actions"><a class="primary" id="begin">Estudar</a><a class="cover-secondary" id="prayers">Ir para as orações</a><button class="cover-secondary" type="button" id="open-bible">Ler</button><a class="cover-secondary" id="resume" hidden>Retomar leitura</a></div>
 </div></header>
+<details id="illustrated-chapters" class="illustrated-chapters" hidden>
+<summary>Capítulos</summary><div id="illustrated-chapter-list"></div>
+</details>
 <nav class="section-nav" aria-label="Seções do livro"><div class="section-links" id="section-links"></div></nav>
 <p class="feedback" id="load-status" role="status"></p><p class="feedback" id="offline-status" role="status"></p>
 <details class="study-tools" id="personal"><summary>Meu estudo</summary><div class="tool-actions"><button id="export">Exportar backup</button><button id="import-button" type="button">Importar backup</button><input id="import" type="file" accept=".json,application/json" hidden><button id="text-size">Aumentar texto</button></div><progress id="reading-progress" aria-label="Capítulos lidos"></progress><p id="reading-summary"></p><p class="feedback" id="personal-status" role="status"></p><div id="favorites" class="tool-actions"></div></details>
@@ -47,7 +50,7 @@
 <button type="button" data-share-tab="card" aria-pressed="true">Cartão</button><button type="button" data-share-tab="audio" aria-pressed="false">Áudio</button><button type="button" data-share-tab="text" aria-pressed="false">Texto</button></div>
 <section data-share-panel="card">
 <div id="card-swatches" aria-label="Fundos do cartão"></div>
-<div class="v4-controls card-controls"><label>Fundo <select id="card-theme"><option value="biblia">Bíblia aberta</option><option value="luz">Lamparina</option><option value="verde">Verde floresta</option><option value="marfim">Marfim</option></select></label>
+<div class="v4-controls card-controls"><label>Fundo <select id="card-theme"><option value="ilustracao" hidden disabled>Ilustração da oração</option><option value="biblia">Bíblia aberta</option><option value="luz">Lamparina</option><option value="verde">Verde floresta</option><option value="marfim">Marfim</option></select></label>
 <label>Formato <select id="card-format" aria-label="Formato"><option value="square">Quadrado</option><option value="story">Vertical</option></select></label>
 <label>Letra <select id="card-font" aria-label="Letra"><option value="normal">Normal</option><option value="grande">Grande</option><option value="compacta">Compacta</option></select></label>
 <label>Posição <select id="card-position" aria-label="Posição"><option value="top">Superior</option><option value="middle">Central</option><option value="bottom">Inferior</option></select></label>
@@ -98,6 +101,7 @@
 <div id="reader-audio"></div>
 <div id="reader-update-slot"></div>
 </div></dialog>
+<script src="./assets/ilustracoes.js" defer></script>
 <script src="./assets/leitura.js" defer></script>
 <script src="./assets/estudio.js" defer></script>
 <script src="./assets/jornada.js" defer></script>

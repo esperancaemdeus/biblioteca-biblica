@@ -15,7 +15,8 @@ function mergeJourneyBackup(input) {
         if (/^[a-z]+-[1-7]$/.test(key) && value === true) journey.days[key] = true;
     }
     mergeComparisons(input.comparisons);
-    if (['light','sepia','dark'].includes(input.theme)) journey.theme = input.theme;
+    if (['light','sepia','dark','almond'].includes(input.theme)) journey.theme = input.theme;
+    if (typeof input.reducedMotion === 'boolean') journey.reducedMotion = input.reducedMotion;
     if (['normal','amplo'].includes(input.spacing)) journey.spacing = input.spacing;
     if (['oracao','perdao','perseveranca'].includes(input.plan)) journey.plan = input.plan;
     if (!lastRead && input.lastRead && /^[a-z0-9]+$/.test(input.lastRead.book) &&
@@ -34,6 +35,7 @@ function mergeJourneyBackup(input) {
     applyAppearance();
 }
 function applyAppearance() {
+    document.documentElement.toggleAttribute('data-bible-reduced-motion', journey.reducedMotion === true);
     document.documentElement.dataset.bibleTheme = journey.theme;
     document.documentElement.dataset.bibleSpacing = journey.spacing;
 }
@@ -122,7 +124,7 @@ function settings() {
     area.append(navigation);
     const visual = areaCard('Aparência');
     const appearance = group(visual);
-    const themeOptions = [['light','Claro'],['sepia','Sépia'],['dark','Escuro']];
+    const themeOptions = [['light','Claro'],['sepia','Sépia'],['dark','Escuro'],['almond','Jardim de Amendoeiras']];
     const themes = group(appearance);
     themes.className = 'appearance-themes';
     for (const [key,label] of themeOptions) {
@@ -134,6 +136,25 @@ function settings() {
         item.dataset.themeChoice = key;
         themes.append(item);
     }
+    const motionLabel = document.createElement('label');
+    motionLabel.className = 'illustrated-motion';
+    const motion = document.createElement('input');
+    motion.type = 'checkbox';
+    const systemMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const reflectMotion = () => {
+        motion.checked = !!journey.reducedMotion || systemMotion.matches;
+        motion.disabled = systemMotion.matches;
+    };
+    reflectMotion();
+    systemMotion.addEventListener('change', reflectMotion);
+    area.addEventListener('close', () => systemMotion.removeEventListener('change', reflectMotion), {once:true});
+    motion.addEventListener('change', () => {
+        journey.reducedMotion = motion.checked;
+        applyAppearance();
+        persistJourney();
+    });
+    motionLabel.append(motion, 'Reduzir animações');
+    visual.append(motionLabel);
     preference(appearance, 'Espaçamento', [['normal','Normal'],['amplo','Amplo']], journey.spacing, value => {
         journey.spacing = value; applyAppearance(); persistJourney();
     });
@@ -435,6 +456,7 @@ const cardCanvas = j('card-canvas');
 let cardContent, cardPages = [], cardIndex = 0, cardRevision = 0;
 let voiceWorker, voiceJob, narrationPreview;
 const cardBackgrounds = {
+    ilustracao: ['#153729','#fff9ed'],
     biblia: ['#153729','#fff9ed','./assets/hero.webp'],
     luz: ['#291b10','#fff4d8','./assets/prayer.webp'],
     verde: ['#173a30','#fff8e8','./assets/cartao-floresta.webp'],
@@ -451,9 +473,20 @@ async function copyPlain(value, status) {
         field.select();
     }
 }
-function openShare(title, content) {
+function openShare(title, content, illustration) {
     if (!content.trim()) return;
-    cardContent = {title, content};
+    cardContent = {title, content, illustration};
+    const selection = j('card-theme');
+    const artOption = selection.querySelector('[value=ilustracao]');
+    artOption.hidden = artOption.disabled = !illustration;
+    const artSwatch = j('card-swatches').querySelector('[data-theme=ilustracao]');
+    artSwatch.hidden = !illustration;
+    artSwatch.replaceChildren('Ilustração da oração');
+    if (illustration) {
+        artSwatch.prepend(biblicalArt.frame(illustration, true));
+        selection.value = 'ilustracao';
+        j('card-format').value = 'story';
+    } else if (selection.value === 'ilustracao') selection.value = 'biblia';
     cardIndex = 0;
     j('card-status').textContent = '';
     resetGeneratedAudio();
@@ -496,7 +529,9 @@ async function prepareCard() {
     const W = 1080;
     const H = j('card-format').value === 'story' ? 1920 : 1080;
     const theme = j('card-theme').value;
-    const [background,ink,url] = cardBackgrounds[theme];
+    const [background,ink,regularUrl] = cardBackgrounds[theme];
+    const illustration = theme === 'ilustracao' ? cardContent.illustration : null;
+    const url = illustration?.url || regularUrl;
     for (const swatch of j('card-swatches').children) swatch.setAttribute('aria-pressed',String(swatch.dataset.theme === theme));
     let image;
     if (url) {
@@ -531,8 +566,12 @@ async function prepareCard() {
         ctx.fillStyle = background;
         ctx.fillRect(0,0,W,H);
         if (image) {
-            const scale = Math.max(W/image.width,H/image.height);
-            ctx.drawImage(image,(W-image.width*scale)/2,(H-image.height*scale)/2,image.width*scale,image.height*scale);
+            const sourceWidth = illustration ? image.width / 4 : image.width;
+            const sourceHeight = image.height;
+            const scale = Math.max(W/sourceWidth,H/sourceHeight);
+            const scaledWidth = sourceWidth * scale, scaledHeight = sourceHeight * scale;
+            ctx.drawImage(image, illustration ? illustration.index * sourceWidth : 0, 0, sourceWidth, sourceHeight,
+                (W-scaledWidth)/2,(H-scaledHeight)/2,scaledWidth,scaledHeight);
             const wash = ctx.createLinearGradient(0,0,0,H);
             const ivory = j('card-theme').value === 'marfim';
             wash.addColorStop(0,ivory ? 'rgba(250,241,223,.18)' : 'rgba(7,20,13,.39)');
@@ -570,7 +609,8 @@ for (const option of j('card-theme').options) {
     thumbnail.style.backgroundColor = color;
     if (url) thumbnail.style.backgroundImage = 'url("' + url + '")';
     thumbnail.setAttribute('aria-hidden','true');
-    swatch.prepend(thumbnail);
+    if (option.value !== 'ilustracao') swatch.prepend(thumbnail);
+    swatch.hidden = option.hidden;
     swatch.dataset.theme = option.value;
     j('card-swatches').append(swatch);
 }

@@ -40,6 +40,7 @@ function renderLibrary() {
     const priorScroll = bookList.scrollTop;
     const results = books.filter(book => (filter === 'all' || filter === book.testament) &&
         book.search.includes(query));
+    biblicalArt.release(bookList);
     bookList.replaceChildren();
     for (const testament of ['old', 'new']) {
         const group = results.filter(book => book.testament === testament);
@@ -49,6 +50,7 @@ function renderLibrary() {
         bookList.append(heading);
         for (const book of group) {
             const anchor = createLink(book.label, route(book.key), 'book-link');
+            anchor.prepend(biblicalArt.frame(biblicalArt.book(book.key)));
             if (book === selected) anchor.setAttribute('aria-current', 'true');
             bookList.append(anchor);
         }
@@ -103,6 +105,15 @@ function renderBook(book) {
     activeSection = undefined;
     byId('testament').textContent = book.testament === 'old' ? 'Antigo Testamento' : 'Novo Testamento';
     byId('book-title').textContent = book.label;
+    byId('book-cover-art').replaceChildren(biblicalArt.frame(biblicalArt.book(book.key), true));
+    const chapters = document.createDocumentFragment();
+    for (let number = 1; number <= book.chapters; number++) {
+        const link = createLink(String(number), route(book.key, 'biblia', number));
+        link.setAttribute('aria-label', 'Ler ' + book.label + ', capítulo ' + number);
+        chapters.append(link);
+    }
+    byId('illustrated-chapter-list').replaceChildren(chapters);
+    byId('illustrated-chapters').hidden = !book.chapters;
     byId('book-description').textContent = book.description;
     document.title = book.label + ' · Biblioteca de Estudos Bíblicos';
     byId('begin').href = route(book.key, book.sections[0].id);
@@ -116,17 +127,10 @@ function renderBook(book) {
     links.replaceChildren(...book.sections.map(section => createLink(section.label, route(book.key, section.id))));
     navLinks = Array.from(links.children);
     links.scrollLeft = 0;
+    biblicalArt.release(content);
     content.innerHTML = book.content;
     sections = book.sections.map(section => byId(section.id));
     for (const section of sections) section.setAttribute('tabindex', '-1');
-    const lamp = document.createElement('img');
-    lamp.className = 'prayer-banner';
-    lamp.alt = '';
-    lamp.width = 1000;
-    lamp.height = 120;
-    lamp.loading = 'lazy';
-    lamp.src = './assets/prayer.webp';
-    byId('oracoes').querySelector('h2').after(lamp);
     const chapterSection = book.sections.find(section => section.searchable);
     if (chapterSection) {
         const section = byId(chapterSection.id);
@@ -204,6 +208,7 @@ async function openRoute(options = {}) {
     }
     if (location.hash && key !== book.key) history.replaceState(null, '', route(book.key));
     if (sectionId === 'biblia') { openBible(book, Number(chapterId) || 1, Number(verseId) || 1); return; }
+    if (reader.open) reader.close();
     const section = sections.find(item => item.id === sectionId);
     const chapter = section && /^\d+$/.test(chapterId || '') && byId('capitulo-' + chapterId);
     if (chapter?.hidden) {
@@ -225,7 +230,7 @@ async function openRoute(options = {}) {
         }
         highlight(section);
     } else {
-        scrollTo({top: 0, behavior: changed || options.instant || reduceMotion.matches ? 'instant' : 'smooth'});
+        scrollTo({top: 0, behavior: changed || options.instant || reduceMotion.matches || document.documentElement.hasAttribute('data-bible-reduced-motion') ? 'instant' : 'smooth'});
     }
     if (changed && options.focus) {
         content.classList.remove('changed');

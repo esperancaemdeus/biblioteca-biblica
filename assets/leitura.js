@@ -200,16 +200,29 @@ function enhanceAudio(book, studySections) {
         const text = () => Array.from(section.querySelectorAll('p, blockquote')).filter(el => !el.querySelector('p')).map(el => el.textContent.trim()).filter(Boolean).join('\n\n');
         heading.after(action('Compartilhar mensagem', () => openShare(heading.textContent, text())));
     }
+    const prayerGallery = document.createElement('nav');
+    prayerGallery.className = 'illustrated-prayers';
+    prayerGallery.setAttribute('aria-label', 'Orações de ' + book.label);
     for (const [index,prayer] of Array.from(document.querySelectorAll('#book-content .prayer-card')).entries()) {
         prayer.id = 'oracao-' + (index + 1);
         prayer.tabIndex = -1;
         const heading = prayer.querySelector('h3');
         const title = heading?.textContent.trim() || 'Oração';
-        prayer.append(action('Compartilhar oração', () => openShare(title, Array.from(prayer.querySelectorAll('p')).filter(p => !p.classList.contains('inspiration')).map(p => p.textContent).join('\n\n'))));
+        const art = biblicalArt.prayer(book.key, index + 1);
+        if (art) {
+            const link = createLink('', route(book.key, 'oracoes', prayer.id));
+            const caption = document.createElement('span');
+            caption.textContent = title.replace(/^(?:🙏\s*|Oração\s+\d+\s*[—–-]\s*)/iu, '');
+            link.append(biblicalArt.frame(art), caption);
+            prayerGallery.append(link);
+            prayer.prepend(biblicalArt.frame(art));
+        }
+        prayer.append(action('Compartilhar oração', () => openShare(title, Array.from(prayer.querySelectorAll('p')).filter(p => !p.classList.contains('inspiration')).map(p => p.textContent).join('\n\n'), art)));
         prayer.append(audioButton('Ouvir oração', title, () => Array.from(prayer.querySelectorAll('p'))
             .filter(paragraph => !paragraph.classList.contains('inspiration'))
             .map(paragraph => paragraph.textContent)));
     }
+    if (prayerGallery.children.length) document.querySelector('#oracoes h2')?.after(prayerGallery);
 }
 function fetchBible() {
     biblePayload ??= fetch('./biblia.json').then(response => {
