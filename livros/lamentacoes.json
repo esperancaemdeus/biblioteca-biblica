@@ -1,0 +1,46 @@
+{
+  "key": "lamentacoes",
+  "label": "Lamentações",
+  "testament": "old",
+  "description": "Cinco poemas dão voz à dor da destruição de Jerusalém. A cidade personificada, a memória da devastação e as orações comunitárias permitem lamentar a perda e pedir restauração.",
+  "sections": [
+    {
+      "id": "visao-geral",
+      "label": "Visão geral",
+      "searchable": false
+    },
+    {
+      "id": "capitulos",
+      "label": "Capítulos",
+      "searchable": true
+    },
+    {
+      "id": "ensinamentos",
+      "label": "Ensinamentos",
+      "searchable": false
+    },
+    {
+      "id": "oracoes",
+      "label": "Orações",
+      "searchable": false
+    },
+    {
+      "id": "passagens",
+      "label": "Passagens",
+      "searchable": false
+    },
+    {
+      "id": "plano",
+      "label": "Plano de leitura",
+      "searchable": false
+    },
+    {
+      "id": "reflexao",
+      "label": "Reflexão",
+      "searchable": false
+    }
+  ],
+  "search": "lamentacoes ",
+  "content": "<section class=\"section\" id=\"visao-geral\"><div class=\"section-kicker\">CAPÍTULO 01</div><h2>Visão geral — Lamentações</h2><p class=\"lead\">Cinco poemas dão voz à dor da destruição de Jerusalém. A cidade personificada, a memória da devastação e as orações comunitárias permitem lamentar a perda e pedir restauração.</p><p class=\"sublead\">Mensagem principal</p><blockquote class=\"highlight\">A esperança pode ser confessada dentro do lamento, enquanto a comunidade ainda aguarda consolo.</blockquote></section>\n<section class=\"section\" id=\"capitulos\"><div class=\"section-kicker\">CAPÍTULO 02</div><h2>Resumo por capítulo — Lamentações</h2><div class=\"search-row\"><input type=\"search\" placeholder=\"Número ou assunto\" aria-label=\"Buscar no resumo\"><span class=\"search-note\" data-chapter-status=\"\" role=\"status\"></span></div><p class=\"lead\">Acompanhe a sequência do livro ou use a busca para localizar um assunto.</p><div class=\"range-heading\"><span class=\"range-number\">CAPÍTULO 1</span><h3>Lamentações 1</h3></div><div class=\"psalm-grid\"><article class=\"psalm-card\" data-search=\"1 jerusalém é apresentada como viúva solitária e suplica que o senhor veja sua dor.\"><div class=\"psalm-num\">1</div><p>Jerusalém é apresentada como viúva solitária e suplica que o Senhor veja sua dor.</p></article></div><div class=\"range-heading\"><span class=\"range-number\">CAPÍTULO 2</span><h3>Lamentações 2</h3></div><div class=\"psalm-grid\"><article class=\"psalm-card\" data-search=\"2 o poema descreve a destruição da cidade e do templo e convoca a clamar pelas crianças.\"><div class=\"psalm-num\">2</div><p>O poema descreve a destruição da cidade e do templo e convoca a clamar pelas crianças.</p></article></div><div class=\"range-heading\"><span class=\"range-number\">CAPÍTULO 3</span><h3>Lamentações 3</h3></div><div class=\"psalm-grid\"><article class=\"psalm-card\" data-search=\"3 um sofredor recorda as misericórdias de deus, chama ao exame dos caminhos e pede socorro.\"><div class=\"psalm-num\">3</div><p>Um sofredor recorda as misericórdias de Deus, chama ao exame dos caminhos e pede socorro.</p></article></div><div class=\"range-heading\"><span class=\"range-number\">CAPÍTULO 4</span><h3>Lamentações 4</h3></div><div class=\"psalm-grid\"><article class=\"psalm-card\" data-search=\"4 o cerco revela fome extrema, humilhação e a culpa de profetas e sacerdotes.\"><div class=\"psalm-num\">4</div><p>O cerco revela fome extrema, humilhação e a culpa de profetas e sacerdotes.</p></article></div><div class=\"range-heading\"><span class=\"range-number\">CAPÍTULO 5</span><h3>Lamentações 5</h3></div><div class=\"psalm-grid\"><article class=\"psalm-card\" data-search=\"5 a comunidade lembra suas perdas e pede que deus renove seus dias.\"><div class=\"psalm-num\">5</div><p>A comunidade lembra suas perdas e pede que Deus renove seus dias.</p></article></div></section>\n<section class=\"section\" id=\"ensinamentos\"><div class=\"section-kicker\">CAPÍTULO 03</div><h2>Dez ensinamentos para a vida</h2><div class=\"number-item\"><span>1</span><p>Jerusalém expressa sua dor e pede que Deus veja sua aflição (1:16–20).</p></div><div class=\"number-item\"><span>2</span><p>No centro do lamento, o poeta traz à memória as misericórdias do Senhor (3:21–26).</p></div><div class=\"number-item\"><span>3</span><p>O povo reconhece o reinado de Deus e pede que ele o faça voltar (5:19–22).</p></div><div class=\"number-item\"><span>4</span><p>Reserve espaço para nomear a perda (1:1–5).</p></div><div class=\"number-item\"><span>5</span><p>Interceda por crianças e famílias atingidas pela calamidade (2:18–19).</p></div><div class=\"number-item\"><span>6</span><p>Examine sua participação em males sofridos pela comunidade (3:40–42).</p></div><div class=\"number-item\"><span>7</span><p>Leve a insegurança alimentar a sério (4:4–5).</p></div><div class=\"number-item\"><span>8</span><p>Atente à responsabilidade de líderes pelos danos do povo (4:12–13).</p></div><div class=\"number-item\"><span>9</span><p>Escute como a crise afetou pessoas de diferentes idades e posições (5:11–14).</p></div><div class=\"number-item\"><span>10</span><p>Leve a oração comunitária até as perguntas que continuam abertas (5:20–22).</p></div></section>\n<section class=\"section\" id=\"oracoes\"><div class=\"section-kicker\">CAPÍTULO 04</div><h2>Três orações inspiradas em Lamentações</h2><p class=\"lead\">Três orações autorais inspiradas em passagens do livro.</p><article class=\"prayer-card\"><div class=\"prayer-label\">ORAÇÃO 1</div><h3>🙏 Liberdade para lamentar</h3><p>Senhor meu Deus e meu Pai,</p><p>Recebe minhas lágrimas e as de quem perdeu seu lar ou sua família. Ensina-me a escutar sem diminuir a gravidade da dor.</p><p>Em nome de Jesus, amém!</p><p class=\"inspiration\">Inspirada em Lamentações 1:16–20.</p></article><article class=\"prayer-card\"><div class=\"prayer-label\">ORAÇÃO 2</div><h3>🙏 Esperança no sofrimento</h3><p>Senhor meu Deus e meu Pai,</p><p>Traz à minha memória tua bondade quando eu só conseguir enxergar a perda. Dá-me esperança para atravessar o dia de hoje.</p><p>Em nome de Jesus, amém!</p><p class=\"inspiration\">Inspirada em Lamentações 3:21–26.</p></article><article class=\"prayer-card\"><div class=\"prayer-label\">ORAÇÃO 3</div><h3>🙏 Restauração comunitária</h3><p>Senhor meu Deus e meu Pai,</p><p>Restaura nossa comunidade onde a injustiça rompeu vínculos. Dá-nos arrependimento para assumir responsabilidades e perseverança para reparar o que for possível.</p><p>Em nome de Jesus, amém!</p><p class=\"inspiration\">Inspirada em Lamentações 5:19–22.</p></article></section>\n<section class=\"section\" id=\"passagens\"><div class=\"section-kicker\">CAPÍTULO 05</div><h2>Três passagens para guardar no coração</h2><p class=\"lead\">Leia estas passagens na sua Bíblia. Os destaques abaixo apresentam paráfrases.</p><div class=\"passage-ref\">Lamentações 1:16–20 · Liberdade para lamentar</div><blockquote class=\"verse\">Jerusalém expressa sua dor e pede que Deus veja sua aflição.</blockquote><div class=\"passage-ref\">Lamentações 3:21–26 · Esperança no sofrimento</div><blockquote class=\"verse\">No centro do lamento, o poeta traz à memória as misericórdias do Senhor.</blockquote><div class=\"passage-ref\">Lamentações 5:19–22 · Restauração comunitária</div><blockquote class=\"verse\">O povo reconhece o reinado de Deus e pede que ele o faça voltar.</blockquote></section>\n<section class=\"section\" id=\"plano\"><div class=\"section-kicker\">CAPÍTULO 06</div><h2>Plano de leitura — Lamentações</h2><p class=\"lead\">Leia as etapas na ordem. Use o resumo do capítulo para situar cada capítulo.</p><div class=\"table-wrap\"><table class=\"reading-table\"><thead><tr><th>Dia</th><th>Capítulos</th><th>Ponto de partida</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>Jerusalém é apresentada como viúva solitária e suplica que o Senhor veja sua dor.</td></tr><tr><td>2</td><td>2</td><td>O poema descreve a destruição da cidade e do templo e convoca a clamar pelas crianças.</td></tr><tr><td>3</td><td>3</td><td>Um sofredor recorda as misericórdias de Deus, chama ao exame dos caminhos e pede socorro.</td></tr><tr><td>4</td><td>4</td><td>O cerco revela fome extrema, humilhação e a culpa de profetas e sacerdotes.</td></tr><tr><td>5</td><td>5</td><td>A comunidade lembra suas perdas e pede que Deus renove seus dias.</td></tr></tbody></table></div><p>Ao terminar cada etapa, anote o que mudou no desenrolar do livro, releia a passagem que mais chamou sua atenção e registre como pretende responder ao que leu.</p></section>\n<section class=\"section\" id=\"reflexao\"><div class=\"section-kicker\">CAPÍTULO 07</div><h2>Reflexão final</h2><p>A esperança pode ser confessada dentro do lamento, enquanto a comunidade ainda aguarda consolo.</p><div class=\"message-card\"><span class=\"message-icon\">✧</span><h3>Uma mensagem para sua vida</h3><p>Leve a oração comunitária até as perguntas que continuam abertas (5:20–22).</p></div><p class=\"final-reflection\">Releia Lamentações 5:19–22 e pense em um gesto concreto que você pode fazer nesta semana em resposta ao texto.</p></section>",
+  "chapters": 5
+}

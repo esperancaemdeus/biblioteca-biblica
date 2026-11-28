@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#193c32">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/icon-192.png"><link rel="icon" href="./assets/icon-192.png"><title>Biblioteca de Estudos Bíblicos</title>
+<link rel="stylesheet" href="./assets/app.css">
+</head>
+<body>
+<a class="skip" href="#study">Pular para o estudo</a>
+<header class="site-head"><div class="head-inner">
+<a class="brand" href="#genesis"><span class="brand-mark" aria-hidden="true">✦</span><span><strong>Biblioteca Bíblica</strong><small>66 livros para estudar</small></span></a>
+<div class="head-actions"><button class="outline" id="install" type="button">Instalar</button><button class="outline mobile-library" id="library-button" aria-controls="library" aria-expanded="false">Livros</button><button class="outline print" id="print">Imprimir / PDF</button></div>
+</div><div class="progress" aria-hidden="true"><span></span></div></header>
+<div class="shell">
+<aside class="library" id="library" aria-labelledby="library-heading">
+<h2 id="library-heading">Livros da Bíblia</h2>
+<input type="search" id="book-search" placeholder="Buscar um livro..." aria-label="Buscar um livro">
+<div class="filters" role="group" aria-label="Filtrar por testamento"><button type="button" data-filter="all" aria-pressed="true">Todos</button><button type="button" data-filter="old" aria-pressed="false">Antigo</button><button type="button" data-filter="new" aria-pressed="false">Novo</button></div>
+<p class="feedback" id="library-status" role="status"></p><nav class="book-list" id="book-list" aria-label="Livros da Bíblia"></nav>
+</aside>
+<main class="workspace" id="study" tabindex="-1">
+<header class="cover" id="inicio"><img alt="" class="cover-photo" src="./assets/hero.webp"><div class="cover-inner">
+<p class="overline" id="testament"></p><h1 id="book-title" tabindex="-1"></h1><p class="cover-copy" id="book-description"></p>
+<div class="cover-actions"><a class="primary" id="begin">Começar estudo ↓</a><a class="cover-secondary" id="prayers">Ir para as orações</a><a class="cover-secondary" id="resume" hidden>Retomar leitura</a></div>
+</div></header>
+<nav class="section-nav" aria-label="Seções do livro"><div class="section-links" id="section-links"></div></nav>
+<p class="feedback" id="load-status" role="status"></p><p class="feedback" id="offline-status" role="status"></p>
+<details class="study-tools" id="personal"><summary>Meu estudo</summary><div class="tool-actions"><button id="export">Exportar backup</button><button id="import-button" type="button">Importar backup</button><input id="import" type="file" accept=".json,application/json" hidden><button id="text-size">Aumentar texto</button></div><progress id="reading-progress" aria-label="Capítulos lidos"></progress><p id="reading-summary"></p><p class="feedback" id="personal-status" role="status"></p><div id="favorites" class="tool-actions"></div></details>
+<details class="study-tools" id="global-search"><summary>Buscar em todos os estudos</summary><label for="global-query">Referência ou tema</label><form id="search-form"><input id="global-query" type="search" placeholder="Ex.: Mateus 6 ou esperança"><button>Buscar</button></form><p class="feedback" id="global-status" role="status"></p><div id="global-results"></div></details>
+<details class="study-tools" id="routes"><summary>Roteiros temáticos</summary><div id="routes-content"></div></details>
+<article class="study" id="book-content"></article>
+<nav class="book-step" id="book-step" aria-label="Livros vizinhos"></nav>
+<footer class="study-footer"><p>Biblioteca de Estudos Bíblicos</p><a id="back-top">Voltar ao início ↑</a></footer>
+<noscript>Ative o JavaScript do navegador para abrir os estudos.</noscript>
+</main>
+</div>
+<dialog id="install-help"><h2>Instalar Biblioteca Bíblica</h2><p>Android: no Chrome, abra o menu ⋮ e escolha Instalar aplicativo ou Adicionar à tela inicial.</p><p>iPhone: no Safari, toque em Compartilhar e depois em Adicionar à Tela de Início.</p><p>Em navegadores sem instalação, você pode continuar usando o site.</p><form method="dialog"><button>Fechar</button></form></dialog>
+<script src="./assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,2982 @@
+[
+  {
+    "key": "genesis",
+    "label": "Gênesis",
+    "testament": "old",
+    "search": "genesis ",
+    "description": "Origens, promessas e o começo da história da redenção. Um estudo organizado para compreender a mensagem bíblica e aplicar seus ensinamentos à vida.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 50
+  },
+  {
+    "key": "exodo",
+    "label": "Êxodo",
+    "testament": "old",
+    "search": "exodo ",
+    "description": "Libertação, aliança e a presença de Deus. Um estudo organizado para compreender a mensagem bíblica e aplicar seus ensinamentos à vida.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 40
+  },
+  {
+    "key": "levitico",
+    "label": "Levítico",
+    "testament": "old",
+    "search": "levitico ",
+    "description": "Santidade, adoração e uma vida dedicada a Deus. Um estudo organizado para compreender a mensagem bíblica e aplicar seus ensinamentos à vida.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 27
+  },
+  {
+    "key": "numeros",
+    "label": "Números",
+    "testament": "old",
+    "search": "numeros ",
+    "description": "A caminhada no deserto e a fidelidade de Deus. Um estudo organizado para compreender a mensagem bíblica e aplicar seus ensinamentos à vida.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 36
+  },
+  {
+    "key": "deuteronomio",
+    "label": "Deuteronômio",
+    "testament": "old",
+    "search": "deuteronomio ",
+    "description": "Lembrar, amar e obedecer ao Senhor. Um estudo organizado para compreender a mensagem bíblica e aplicar seus ensinamentos à vida.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 34
+  },
+  {
+    "key": "josue",
+    "label": "Josué",
+    "testament": "old",
+    "search": "josue ",
+    "description": "Coragem, fidelidade e a conquista da promessa. Um estudo organizado para compreender a mensagem bíblica e aplicar seus ensinamentos à vida.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 24
+  },
+  {
+    "key": "juizes",
+    "label": "Juízes",
+    "testament": "old",
+    "search": "juizes ",
+    "description": "Ciclos de infidelidade, misericórdia e necessidade de direção. Um estudo organizado para compreender a mensagem bíblica e aplicar seus ensinamentos à vida.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 21
+  },
+  {
+    "key": "rute",
+    "label": "Rute",
+    "testament": "old",
+    "search": "rute ",
+    "description": "Um estudo organizado para compreender os acontecimentos, reconhecer os ensinamentos bíblicos e aplicar a Palavra de Deus à vida.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 4
+  },
+  {
+    "key": "1samuel",
+    "label": "1 Samuel",
+    "testament": "old",
+    "search": "1 samuel ",
+    "description": "Um estudo organizado para compreender os acontecimentos, reconhecer os ensinamentos bíblicos e aplicar a Palavra de Deus à vida.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 31
+  },
+  {
+    "key": "2samuel",
+    "label": "2 Samuel",
+    "testament": "old",
+    "search": "2 samuel ",
+    "description": "Um estudo organizado para compreender os acontecimentos, reconhecer os ensinamentos bíblicos e aplicar a Palavra de Deus à vida.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 24
+  },
+  {
+    "key": "1reis",
+    "label": "1 Reis",
+    "testament": "old",
+    "search": "1 reis ",
+    "description": "Um estudo organizado para compreender os acontecimentos, reconhecer os ensinamentos bíblicos e aplicar a Palavra de Deus à vida.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 22
+  },
+  {
+    "key": "2reis",
+    "label": "2 Reis",
+    "testament": "old",
+    "search": "2 reis ",
+    "description": "Um estudo organizado para compreender os acontecimentos, reconhecer os ensinamentos bíblicos e aplicar a Palavra de Deus à vida.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 25
+  },
+  {
+    "key": "1cronicas",
+    "label": "1 Crônicas",
+    "testament": "old",
+    "search": "1 cronicas ",
+    "description": "Um estudo organizado para compreender os acontecimentos, reconhecer os ensinamentos bíblicos e aplicar a Palavra de Deus à vida.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 29
+  },
+  {
+    "key": "2cronicas",
+    "label": "2 Crônicas",
+    "testament": "old",
+    "search": "2 cronicas ",
+    "description": "Um estudo organizado para compreender os acontecimentos, reconhecer os ensinamentos bíblicos e aplicar a Palavra de Deus à vida.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 36
+  },
+  {
+    "key": "esdras",
+    "label": "Esdras",
+    "testament": "old",
+    "search": "esdras ",
+    "description": "Um estudo organizado para compreender os acontecimentos, reconhecer os ensinamentos bíblicos e aplicar a Palavra de Deus à vida.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 10
+  },
+  {
+    "key": "neemias",
+    "label": "Neemias",
+    "testament": "old",
+    "search": "neemias ",
+    "description": "Um estudo organizado para compreender os acontecimentos, reconhecer os ensinamentos bíblicos e aplicar a Palavra de Deus à vida.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 13
+  },
+  {
+    "key": "esther",
+    "label": "Ester",
+    "testament": "old",
+    "search": "ester esther",
+    "description": "Um estudo organizado para compreender os acontecimentos, reconhecer os ensinamentos bíblicos e aplicar a Palavra de Deus à vida.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 10
+  },
+  {
+    "key": "jo",
+    "label": "Jó",
+    "testament": "old",
+    "search": "jo ",
+    "description": "Um estudo completo sobre sofrimento, confiança em Deus, integridade e restauração. Conheça os 42 capítulos, reflita sobre as principais lições e fortaleça sua caminhada espiritual.",
+    "sections": [
+      {
+        "id": "mensagem",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "mensagem-principal",
+        "label": "Mensagem central",
+        "searchable": false
+      },
+      {
+        "id": "capitulos-42",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 42
+  },
+  {
+    "key": "salmos",
+    "label": "Salmos",
+    "testament": "old",
+    "search": "salmos ",
+    "description": "Uma jornada pelos 150 salmos para fortalecer a fé, encontrar direção e se aproximar de Deus em todas as fases da vida.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "temas",
+        "label": "Temas",
+        "searchable": false
+      },
+      {
+        "id": "150-salmos",
+        "label": "Salmos",
+        "searchable": true
+      },
+      {
+        "id": "salmos-especiais",
+        "label": "Salmos especiais",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 150
+  },
+  {
+    "key": "proverbios",
+    "label": "Provérbios",
+    "testament": "old",
+    "search": "proverbios ",
+    "description": "Um estudo completo sobre os ensinamentos de Provérbios: fé, escolhas, caráter, família, trabalho, relacionamentos e a direção de Deus. Conheça os 31 capítulos, reflita sobre as principais lições e fortaleça sua caminhada espiritual.",
+    "sections": [
+      {
+        "id": "mensagem",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "31-capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 31
+  },
+  {
+    "key": "eclesiastes",
+    "label": "Eclesiastes",
+    "testament": "old",
+    "search": "eclesiastes ",
+    "description": "O Pregador examina o trabalho, o prazer, a sabedoria e a morte à luz da transitoriedade da vida. Sua investigação reúne perguntas difíceis e convites a receber com gratidão os bens cotidianos.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 12
+  },
+  {
+    "key": "canticos",
+    "label": "Cânticos",
+    "testament": "old",
+    "search": "canticos cantares cantico dos canticos salomao",
+    "description": "Também chamado Cântico dos Cânticos ou Cantares, o livro reúne poemas de desejo, admiração, busca e alegria entre os amantes. As imagens de jardins, vinhas e perfumes celebram a beleza do amor humano.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 8
+  },
+  {
+    "key": "isaias",
+    "label": "Isaías",
+    "testament": "old",
+    "search": "isaias ",
+    "description": "A profecia reúne denúncias contra a injustiça, anúncios de juízo e promessas de consolo. A história de Ezequias funciona como transição entre a ameaça assíria e a perspectiva do exílio e da restauração.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 66
+  },
+  {
+    "key": "jeremias",
+    "label": "Jeremias",
+    "testament": "old",
+    "search": "jeremias ",
+    "description": "Jeremias anuncia juízo a Judá antes e durante a queda de Jerusalém. Entre conflitos com reis e profetas, lágrimas e sinais públicos, ele transmite promessas de regresso e de renovação da aliança.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 52
+  },
+  {
+    "key": "lamentacoes",
+    "label": "Lamentações",
+    "testament": "old",
+    "search": "lamentacoes ",
+    "description": "Cinco poemas dão voz à dor da destruição de Jerusalém. A cidade personificada, a memória da devastação e as orações comunitárias permitem lamentar a perda e pedir restauração.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 5
+  },
+  {
+    "key": "ezequiel",
+    "label": "Ezequiel",
+    "testament": "old",
+    "search": "ezequiel ",
+    "description": "Entre os exilados da Babilônia, Ezequiel recebe visões e transmite mensagens por meio de parábolas, oráculos e ações simbólicas. A saída da glória do templo e seu retorno marcam a passagem do juízo à restauração.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 48
+  },
+  {
+    "key": "daniel",
+    "label": "Daniel",
+    "testament": "old",
+    "search": "daniel ",
+    "description": "Daniel reúne relatos de judeus na corte estrangeira e visões sobre reinos, perseguição e livramento. Os capítulos 1–6 destacam a fidelidade no exílio. Os capítulos 7–12 recorrem a figuras e números do gênero apocalíptico.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 12
+  },
+  {
+    "key": "oseias",
+    "label": "Oseias",
+    "testament": "old",
+    "search": "oseias ",
+    "description": "A experiência familiar de Oseias serve de figura para a relação do Senhor com Israel. O livro expõe idolatria, violência e alianças políticas instáveis, mas também retrata o amor que chama o povo de volta.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 14
+  },
+  {
+    "key": "joel",
+    "label": "Joel",
+    "testament": "old",
+    "search": "joel ",
+    "description": "Uma devastação de gafanhotos abre caminho para refletir sobre o dia do Senhor, o arrependimento, a restauração e o derramamento do Espírito.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 3
+  },
+  {
+    "key": "amos",
+    "label": "Amós",
+    "testament": "old",
+    "search": "amos ",
+    "description": "Amós anuncia juízo às nações e confronta Israel em meio à prosperidade. Luxo, comércio fraudulento e culto público são examinados à luz da justiça de Deus.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 9
+  },
+  {
+    "key": "obadias",
+    "label": "Obadias",
+    "testament": "old",
+    "search": "obadias ",
+    "description": "O profeta denuncia Edom por se aproveitar da calamidade de Jerusalém. O discurso passa da falsa segurança de Edom ao dia do Senhor e à restauração em Sião.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 1
+  },
+  {
+    "key": "jonas",
+    "label": "Jonas",
+    "testament": "old",
+    "search": "jonas ",
+    "description": "Jonas foge da missão de ir a Nínive e acaba anunciando a mensagem à cidade. O arrependimento dos ninivitas expõe a resistência do profeta à misericórdia concedida a outros.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 4
+  },
+  {
+    "key": "miqueias",
+    "label": "Miqueias",
+    "testament": "old",
+    "search": "miqueias ",
+    "description": "Miqueias denuncia a exploração da terra e a corrupção de líderes em Samaria e Jerusalém. Entre anúncios de juízo estão promessas de paz, reunião do povo e liderança vinda de Belém.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 7
+  },
+  {
+    "key": "naum",
+    "label": "Naum",
+    "testament": "old",
+    "search": "naum ",
+    "description": "Naum anuncia a queda de Nínive, centro de um império opressor. A poesia descreve o colapso da cidade e sua violência, alternando a perspectiva dos opressores com a dos que aguardam alívio.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 3
+  },
+  {
+    "key": "habacuque",
+    "label": "Habacuque",
+    "testament": "old",
+    "search": "habacuque ",
+    "description": "O profeta pergunta por que Deus tolera a violência e por que empregaria os caldeus para julgá-la. O diálogo avança até uma oração que recorda os atos divinos e confessa confiança em meio à escassez.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 3
+  },
+  {
+    "key": "sofonias",
+    "label": "Sofonias",
+    "testament": "old",
+    "search": "sofonias ",
+    "description": "A proximidade do dia do Senhor estrutura mensagens contra Judá e outras nações. A parte final descreve uma comunidade humilde e a alegria de Deus com a restauração de seu povo.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 3
+  },
+  {
+    "key": "ageu",
+    "label": "Ageu",
+    "testament": "old",
+    "search": "ageu ",
+    "description": "Após o exílio, Ageu transmite mensagens que incentivam a reconstrução do templo. Ele questiona prioridades, encoraja quem compara a obra ao passado e encerra com uma promessa a Zorobabel.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 2
+  },
+  {
+    "key": "zacarias",
+    "label": "Zacarias",
+    "testament": "old",
+    "search": "zacarias ",
+    "description": "Visões, sinais e oráculos acompanham a restauração da comunidade após o exílio, a reconstrução do templo e a esperança de um rei humilde. As imagens finais contemplam conflitos, purificação e o Senhor reinando.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 14
+  },
+  {
+    "key": "malaquias",
+    "label": "Malaquias",
+    "testament": "old",
+    "search": "malaquias ",
+    "description": "O livro organiza o confronto entre Deus e a comunidade em perguntas e respostas. Sacrifícios defeituosos, infidelidade e exploração são examinados junto com a promessa do mensageiro e do dia do Senhor.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 4
+  },
+  {
+    "key": "mateus",
+    "label": "Mateus",
+    "testament": "new",
+    "search": "mateus ",
+    "description": "Mateus apresenta Jesus como Messias, filho de Davi e de Abraão. Ensinos sobre o Reino dos céus alternam com curas, controvérsias e o caminho para a cruz, até a ressurreição e o envio dos discípulos.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 28
+  },
+  {
+    "key": "marcos",
+    "label": "Marcos",
+    "testament": "new",
+    "search": "marcos ",
+    "description": "Marcos narra com ritmo rápido o anúncio do Reino e as ações de Jesus, seguidos pela viagem a Jerusalém e pela paixão. O caminho de Pedro e dos demais mostra a dificuldade de compreender um Messias que serve e sofre.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 16
+  },
+  {
+    "key": "lucas",
+    "label": "Lucas",
+    "testament": "new",
+    "search": "lucas ",
+    "description": "Lucas acompanha Jesus desde os anúncios de nascimento até a ressurreição e a ascensão. O evangelho dá atenção à oração, à ação do Espírito, às refeições e ao acolhimento de pessoas que viviam à margem.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 24
+  },
+  {
+    "key": "joao",
+    "label": "João",
+    "testament": "new",
+    "search": "joao ",
+    "description": "João apresenta Jesus como o Verbo feito carne e organiza sua narrativa em torno de sinais, encontros e discursos. A despedida dos discípulos prepara a paixão, a ressurreição e o testemunho relatado no encerramento.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 21
+  },
+  {
+    "key": "atos",
+    "label": "Atos",
+    "testament": "new",
+    "search": "atos atos dos apostolos",
+    "description": "Atos dá continuidade à narrativa de Lucas e acompanha o testemunho sobre Jesus de Jerusalém a Roma. O Espírito capacita a comunidade, e a inclusão de gentios suscita discernimento, conflitos e novas formas de comunhão.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 28
+  },
+  {
+    "key": "romanos",
+    "label": "Romanos",
+    "testament": "new",
+    "search": "romanos ",
+    "description": "Paulo escreve a comunidades de Roma sobre o evangelho, a condição humana, a justificação pela fé e a vida no Espírito. A relação entre Israel e os gentios prepara orientações para uma convivência de serviço e acolhimento.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 16
+  },
+  {
+    "key": "1corintios",
+    "label": "1 Coríntios",
+    "testament": "new",
+    "search": "1 corintios ",
+    "description": "Paulo responde a notícias e perguntas da comunidade de Corinto sobre divisões, sexualidade, liberdade, assembleias, dons e ressurreição. A cruz de Cristo redefine poder e sabedoria no trato com essas questões.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 16
+  },
+  {
+    "key": "2corintios",
+    "label": "2 Coríntios",
+    "testament": "new",
+    "search": "2 corintios ",
+    "description": "Paulo aborda aflição, reconciliação, generosidade e os conflitos em torno de seu ministério. Sua defesa do apostolado destaca fragilidade, serviço e dependência de Cristo.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 13
+  },
+  {
+    "key": "galatas",
+    "label": "Gálatas",
+    "testament": "new",
+    "search": "galatas ",
+    "description": "Paulo enfrenta a pressão para que gentios sejam circuncidados e assumam a lei como condição de pertencimento. A carta passa por sua trajetória, pela promessa a Abraão e pela vida orientada pelo Espírito.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 6
+  },
+  {
+    "key": "efesios",
+    "label": "Efésios",
+    "testament": "new",
+    "search": "efesios ",
+    "description": "A carta celebra o propósito de Deus em Cristo e a formação de um só povo reconciliado. A segunda parte trata da unidade, do modo de falar, da vida doméstica e da resistência espiritual.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 6
+  },
+  {
+    "key": "filipenses",
+    "label": "Filipenses",
+    "testament": "new",
+    "search": "filipenses ",
+    "description": "Da prisão, Paulo agradece a parceria dos filipenses e escreve sobre alegria, unidade e perseverança. O exemplo de Cristo, que se humilha e é exaltado, orienta a vida comunitária.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 4
+  },
+  {
+    "key": "colossenses",
+    "label": "Colossenses",
+    "testament": "new",
+    "search": "colossenses ",
+    "description": "A carta exalta a primazia de Cristo na criação e na reconciliação e encoraja a comunidade a permanecer nele. Suas orientações ligam essa convicção à fala, ao perdão, à oração e à vida doméstica.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 4
+  },
+  {
+    "key": "1tessalonicenses",
+    "label": "1 Tessalonicenses",
+    "testament": "new",
+    "search": "1 tessalonicenses ",
+    "description": "Paulo, Silvano e Timóteo encorajam uma igreja jovem que enfrenta oposição. A notícia trazida por Timóteo suscita gratidão, e a carta responde a preocupações sobre os mortos e a vinda de Jesus.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 5
+  },
+  {
+    "key": "2tessalonicenses",
+    "label": "2 Tessalonicenses",
+    "testament": "new",
+    "search": "2 tessalonicenses ",
+    "description": "A carta encoraja uma comunidade perseguida, corrige alarmes sobre o dia do Senhor e enfrenta a ociosidade que prejudica a convivência.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 3
+  },
+  {
+    "key": "1timoteo",
+    "label": "1 Timóteo",
+    "testament": "new",
+    "search": "1 timoteo ",
+    "description": "Dirigida a Timóteo, a carta trata de falsos ensinos, oração, liderança e cuidado com diferentes membros da comunidade. O uso do dinheiro e o caráter dos responsáveis são questões importantes.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 6
+  },
+  {
+    "key": "2timoteo",
+    "label": "2 Timóteo",
+    "testament": "new",
+    "search": "2 timoteo ",
+    "description": "Apresentada como exortação de Paulo em prisão, a carta incentiva Timóteo a guardar o evangelho e transmiti-lo fielmente. Pedidos pessoais e notícias de colaboradores dão forma concreta à perseverança descrita.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 4
+  },
+  {
+    "key": "tito",
+    "label": "Tito",
+    "testament": "new",
+    "search": "tito ",
+    "description": "A carta orienta Tito a organizar as comunidades em Creta, estabelecer presbíteros e ensinar diferentes grupos. Seu fundamento para as boas obras é a graça e a misericórdia de Deus.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 3
+  },
+  {
+    "key": "filemom",
+    "label": "Filemom",
+    "testament": "new",
+    "search": "filemom filemon",
+    "description": "Paulo escreve a Filemom a respeito de Onésimo, pessoa escravizada que se tornou próxima de Paulo durante sua prisão. A carta pede que ele seja recebido como irmão amado e oferece assumir eventual dívida.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 1
+  },
+  {
+    "key": "hebreus",
+    "label": "Hebreus",
+    "testament": "new",
+    "search": "hebreus ",
+    "description": "O escrito apresenta Jesus como Filho e sumo sacerdote e lê o santuário e os sacrifícios à luz de sua obra. Exposições e advertências se alternam para encorajar uma comunidade ameaçada pelo cansaço.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 13
+  },
+  {
+    "key": "tiago",
+    "label": "Tiago",
+    "testament": "new",
+    "search": "tiago ",
+    "description": "Tiago reúne orientações sobre provações, parcialidade, fala, riqueza e oração. Seu ensino examina como a fé aparece nas escolhas comuns da comunidade.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 5
+  },
+  {
+    "key": "1pedro",
+    "label": "1 Pedro",
+    "testament": "new",
+    "search": "1 pedro ",
+    "description": "A carta se dirige a comunidades que vivem como estrangeiras e enfrentam hostilidade. A esperança da ressurreição sustenta orientações para uma vida santa, um testemunho respeitoso e o cuidado comunitário.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 5
+  },
+  {
+    "key": "2pedro",
+    "label": "2 Pedro",
+    "testament": "new",
+    "search": "2 pedro ",
+    "description": "A carta encoraja o crescimento nas virtudes, reafirma a confiança no testemunho sobre Cristo e denuncia mestres que exploram a comunidade. Também responde aos que zombam da promessa da vinda do Senhor.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 3
+  },
+  {
+    "key": "1joao",
+    "label": "1 João",
+    "testament": "new",
+    "search": "1 joao ",
+    "description": "A carta relaciona comunhão com Deus, confissão do pecado, fé em Jesus Cristo e amor fraterno. Seus contrastes entre luz e trevas expõem a distância entre professar a fé e viver de acordo com ela.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 5
+  },
+  {
+    "key": "2joao",
+    "label": "2 João",
+    "testament": "new",
+    "search": "2 joao ",
+    "description": "O presbítero escreve à senhora eleita e a seus filhos, expressão que costuma ser entendida como referência a uma comunidade e seus membros. A carta une o amor ao discernimento diante de ensinos que negam Jesus Cristo vindo em carne.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 1
+  },
+  {
+    "key": "3joao",
+    "label": "3 João",
+    "testament": "new",
+    "search": "3 joao ",
+    "description": "O presbítero elogia Gaio por receber irmãos viajantes, confronta a atitude de Diótrefes e recomenda Demétrio. A breve carta mostra como hospitalidade e liderança afetam a missão cristã.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 1
+  },
+  {
+    "key": "judas",
+    "label": "Judas",
+    "testament": "new",
+    "search": "judas ",
+    "description": "Judas exorta a comunidade a defender a fé diante de pessoas cuja conduta ele considera destrutiva. Exemplos de juízo são seguidos de orientações para orar, permanecer no amor de Deus e exercer misericórdia com discernimento.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 1
+  },
+  {
+    "key": "apocalipse",
+    "label": "Apocalipse",
+    "testament": "new",
+    "search": "apocalipse revelacao",
+    "description": "João comunica visões a sete igrejas da Ásia. Cartas, selos, trombetas, taças e contrastes entre cidades descrevem o conflito entre forças opressoras e o reinado de Deus e do Cordeiro, culminando na nova criação.",
+    "sections": [
+      {
+        "id": "visao-geral",
+        "label": "Visão geral",
+        "searchable": false
+      },
+      {
+        "id": "capitulos",
+        "label": "Capítulos",
+        "searchable": true
+      },
+      {
+        "id": "ensinamentos",
+        "label": "Ensinamentos",
+        "searchable": false
+      },
+      {
+        "id": "oracoes",
+        "label": "Orações",
+        "searchable": false
+      },
+      {
+        "id": "passagens",
+        "label": "Passagens",
+        "searchable": false
+      },
+      {
+        "id": "plano",
+        "label": "Plano de leitura",
+        "searchable": false
+      },
+      {
+        "id": "reflexao",
+        "label": "Reflexão",
+        "searchable": false
+      }
+    ],
+    "chapters": 22
+  }
+]
