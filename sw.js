@@ -1,4 +1,4 @@
-const version = '5.1';
+const version = '5.2';
 const scope = new URL(self.registration.scope);
 const prefix = 'biblioteca-biblica:' + scope.pathname + ':';
 const cacheName = prefix + version;

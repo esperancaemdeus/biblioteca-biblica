@@ -698,3 +698,29 @@ body>.update-notice{
 .bible-about-list details[open] summary span:last-child{transform:rotate(90deg)}
 .bible-about-list details p{padding:0 10px}
 @media(max-width:360px){#bible-reader .reader-shortcuts button{width:31px}#bible-reader .reader-shortcuts svg{width:18px}}
+
+/* Conteúdo dos painéis dentro da largura disponível. */
+#app-area:is([data-view=reading-table],[data-view=bible-about]) #area-body{
+ min-width:0;max-width:100%;overflow-x:hidden;overflow-y:auto;overflow-wrap:anywhere
+}
+#app-area[data-view=reading-table] .comparison-theme{
+ width:auto;max-width:100%;border-radius:12px;white-space:normal;line-height:1.45
+}
+#app-area[data-view=reading-table] :is(.comparison-form,.comparison-grid,.studio-field,.area-card,.comparison-text,.v4-controls){
+ min-width:0;max-width:100%
+}
+#app-area[data-view=reading-table] :is(.comparison-form input,textarea){box-sizing:border-box;width:100%;min-width:0;max-width:100%}
+#app-area[data-view=reading-table] .v4-controls button{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#app-area[data-view=bible-about] .project-credit{
+ margin:0 0 16px;border-inline-start:4px solid #bc9350
+}
+.project-credit strong{display:block;font:700 1.24rem Georgia,serif}
+.project-credit p{margin:.25rem 0 0}
+.bible-about-list :is(a,summary){grid-template-columns:24px minmax(0,1fr) 20px}
+@media(max-width:660px){
+ #app-area[data-view=bible-about]{
+  width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0
+ }
+ #app-area[data-view=reading-table] :is(.comparison-form,.comparison-grid){grid-template-columns:minmax(0,1fr)}
+ #app-area[data-view=reading-table] .comparison-text{max-height:none;overflow:visible}
+}

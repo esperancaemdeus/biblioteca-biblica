@@ -90,6 +90,7 @@ function openArea(title) {
     area.dataset.view = '';
     j('area-title').textContent = title;
     areaBody.replaceChildren();
+    areaBody.scrollTo({top:0,left:0,behavior:'instant'});
     if (!area.open) area.showModal();
     restoreNavigation();
 }
@@ -429,7 +430,13 @@ function openBibleAbout() {
             rows.append(details);
         }
     }
-    areaBody.append(rows,action('Voltar aos Ajustes',settings));
+    const project = areaCard('Criador do projeto');
+    project.classList.add('project-credit');
+    appendTitle(project,'NetGames Mundial','strong');
+    appendTitle(project,'Conhecido como Jose Willame','p');
+    const edition = document.createElement('h3');
+    edition.textContent = 'Texto bíblico';
+    areaBody.append(edition,rows,action('Voltar aos Ajustes',settings));
 }
 function applyVerseMark(row, book, chapter, verse) {
     const mark = journey.marks[markKey(book, chapter, verse)];

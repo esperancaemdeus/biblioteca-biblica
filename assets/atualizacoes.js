@@ -95,7 +95,7 @@
         controls.append(install, check);
         const changes = element('details', '', 'update-changes');
         const list = element('ul');
-        for (const entry of ['Seletor ilustrado de livros', 'Grade de capítulos', 'Marcações em cinco cores', 'Créditos em Sobre a Bíblia']) {
+        for (const entry of ['Correção do corte lateral no Estudo lado a lado', 'Tela Sobre a Bíblia adaptada ao celular', 'Crédito do criador do projeto']) {
             list.append(element('li', entry));
         }
         changes.append(element('summary', 'O que mudou'), list);
